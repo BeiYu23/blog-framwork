@@ -1,0 +1,55 @@
+# build output
+dist/
+.sonda/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# private vault — plaintext of encrypted posts and their keys never leave the machine
+vault/
+*.secret.md
+
+# encrypted-post build output (regenerated from vault at build time)
+src/content/blog/**/_encrypted/
+
+# environment variables
+.env
+.env.production
+.env*.local
+
+# vercel
+.vercel
+.superset
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+.vscode/
+# …but a plugin project needs its launch/tasks config to be debuggable.
+!tools/*/.vscode/
+
+# Transformers.js model cache
+.cache/*
+# Keep OG data cache for Vercel builds
+!.cache/og-data.json
+
+# Backup files
+backups/
+
+# ---- local agent governance files (kept on disk, never pushed to remote) ----
+AGENTS.md
+todo.md
+
+# ---- local agent run logs ----
+.dsh-logs/

@@ -1,0 +1,164 @@
+---
+/**
+ * /someone — a small private site dedicated to one person.
+ *
+ * Not a category listing: a profile with a live "days together" counter, the memorial timeline, a
+ * photo shelf, and the posts filed under her category. Everything on the page is configured in
+ * `config/site.yaml` → `someoneSite:`, so the content is hers to edit, not a developer's.
+ */
+
+import ResponsiveImage from '@components/common/ResponsiveImage.astro';
+import FeaturedAvatarPair from '@components/home/FeaturedAvatarPair.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import Divider from '@components/ui/divider';
+import { CONTENT_PADDING } from '@constants/layout';
+import { siteConfig, someoneSiteConfig } from '@constants/site-config';
+import Layout from '@layouts/Layout.astro';
+import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { getSortedPosts } from '@lib/content';
+import { buildFeaturedCategory } from '@lib/content/featured-category';
+import { displayDate } from '@lib/date';
+import { getLqipStyle } from '@lib/lqip';
+import { withBase } from '@lib/utils';
+import { defaultLocale, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+const site = someoneSiteConfig;
+const feature = await buildFeaturedCategory(await getSortedPosts(locale), locale, 50);
+
+const title = `${site.name} | ${siteConfig.title}`;
+const description = site.bio[0] ?? `${site.name} 的小天地`;
+
+/** A milestone on today's month-and-day reads as "today"; the rest stay plain dates. */
+const todayKey = new Date().toISOString().slice(5, 10);
+const isToday = (date: string) => date.slice(5, 10) === todayKey;
+---
+
+<Layout locale={locale} title={title} description={description}>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover slot="cover" title={site.name} compact />
+    <HomeSider slot="sider" />
+
+    <div
+      class={`shadow-box bg-gradient-start flex min-w-0 w-full max-w-full flex-col gap-6 overflow-x-clip ${CONTENT_PADDING.standard}`}
+      data-someone-site
+    >
+      {
+        site.enabled ? (
+          <>
+            {/* ── Hero: the pair, her name, and the live days counter ── */}
+            <section class="someone-hero" data-days-root={site.since || undefined}>
+              <FeaturedAvatarPair avatar={undefined} counterpart={site.avatar} counterpartLabel={site.name} />
+              <h1 class="someone-hero-name">{site.name}</h1>
+              {site.since && (
+                <p class="someone-hero-counter">
+                  <span class="someone-hero-counter-label">在一起</span>
+                  <span class="someone-hero-counter-days" data-days-counter>
+                    {site.since}
+                  </span>
+                  <span class="someone-hero-counter-label">天</span>
+                </p>
+              )}
+              {site.since && (
+                <p class="someone-hero-since">
+                  自 {displayDate.date(site.since)} 起
+                  <span class="someone-hero-next" data-next-anniversary={site.since} />
+                </p>
+              )}
+            </section>
+
+            {site.bio.length > 0 && (
+              <section class="someone-bio">
+                {site.bio.map((line) => (
+                  <p>{line}</p>
+                ))}
+              </section>
+            )}
+
+            {/* ── 纪念：the memorial timeline ── */}
+            {site.milestones.length > 0 && (
+              <>
+                <Divider>纪念</Divider>
+                <section class="someone-timeline">
+                  {site.milestones.map((milestone) => (
+                    <div
+                      class:list={[
+                        'someone-timeline-item',
+                        isToday(milestone.date) && 'someone-timeline-today',
+                        milestone.date === site.since && 'someone-timeline-since',
+                      ]}
+                    >
+                      <span class="someone-timeline-dot" aria-hidden="true" />
+                      <time class="someone-timeline-date" datetime={milestone.date}>
+                        {displayDate.date(milestone.date)}
+                      </time>
+                      <span class="someone-timeline-title">{milestone.title}</span>
+                      <span class="someone-timeline-today-tag">{isToday(milestone.date) ? '今天' : ''}</span>
+                    </div>
+                  ))}
+                </section>
+              </>
+            )}
+
+            {/* ── 相册：the photo shelf, opens in the site lightbox ── */}
+            {site.photos.length > 0 && (
+              <>
+                <Divider>相册</Divider>
+                <section class="someone-gallery" data-gallery>
+                  {site.photos.map((photo, index) => (
+                    <button
+                      type="button"
+                      class="someone-gallery-item"
+                      data-gallery-index={index}
+                      data-gallery-src={withBase(photo.src)}
+                      data-gallery-alt={photo.caption || `${site.name} 的照片 ${index + 1}`}
+                      aria-label={`查看第 ${index + 1} 张照片`}
+                      style={getLqipStyle(photo.src)}
+                    >
+                      <ResponsiveImage
+                        src={photo.src}
+                        maxWidth={640}
+                        sizes="(max-width: 768px) 46vw, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        alt={photo.caption || `${site.name} 的照片 ${index + 1}`}
+                        class="h-full w-full object-cover"
+                      />
+                      {photo.caption && <span class="someone-gallery-caption">{photo.caption}</span>}
+                    </button>
+                  ))}
+                </section>
+              </>
+            )}
+
+            {/* ── 和她相关的文章 ── */}
+            <>
+              <Divider>和她相关的文章</Divider>
+              <section class="someone-posts">
+                {feature.posts.length > 0 ? (
+                  feature.posts.map((post, index) => (
+                    <a href={post.href} class="someone-post-row">
+                      <span class="someone-post-index">{String(index + 1).padStart(2, '0')}</span>
+                      <span class="someone-post-name">{post.title}</span>
+                      <span class="someone-post-date">{post.date}</span>
+                    </a>
+                  ))
+                ) : (
+                  <p class="someone-posts-empty">还没有写给她的话。</p>
+                )}
+              </section>
+            </>
+          </>
+        ) : null}
+    </div>
+  </TwoColumnLayout>
+</Layout>
+
+<script>
+  import '@scripts/someone-site';
+</script>

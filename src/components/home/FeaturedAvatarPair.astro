@@ -1,0 +1,52 @@
+---
+/**
+ * The pair of avatars for the featured category: mine, a link mark, then that category's.
+ *
+ * Shared by the homepage hero and the mobile drawer so the two cannot drift apart. Both avatars are
+ * the same size and shape, which is what makes them read as a pair rather than as an avatar and a
+ * decoration.
+ */
+
+import ResponsiveImage from '@components/common/ResponsiveImage.astro';
+import { siteConfig } from '@constants/site-config';
+import { getLqipStyle } from '@lib/lqip';
+import { withBase } from '@lib/utils';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  /** My avatar. */
+  avatar?: string;
+  /** The featured category's avatar, if it has one. */
+  counterpart?: string;
+  /** Used as the fallback initial and the tooltip when there is no image. */
+  counterpartLabel: string;
+  /** Smaller rendering for the drawer. */
+  compact?: boolean;
+}
+
+const { avatar, counterpart, counterpartLabel, compact = false } = Astro.props;
+const mine = avatar ?? siteConfig.avatar ?? '/img/avatar.webp';
+---
+
+<div class:list={['showcase-hero-pair', compact && 'showcase-hero-pair-compact']}>
+  <span class="showcase-hero-avatar" style={getLqipStyle(mine)} title={siteConfig.title}>
+    <ResponsiveImage
+      src={mine}
+      maxWidth={320}
+      sizes={compact ? '76px' : '120px'}
+      loading="lazy"
+      alt={siteConfig.name ?? siteConfig.title}
+      class="h-full w-full object-cover"
+    />
+  </span>
+
+  <Icon name="ri:links-line" class="showcase-hero-link" aria-hidden="true" />
+
+  <span class="showcase-hero-avatar" style={counterpart ? getLqipStyle(counterpart) : undefined} title={counterpartLabel}>
+    {counterpart ? (
+      <img src={withBase(counterpart)} alt={counterpartLabel} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+    ) : (
+      <span class="showcase-hero-fallback" aria-hidden="true">{counterpartLabel.slice(0, 1)}</span>
+    )}
+  </span>
+</div>

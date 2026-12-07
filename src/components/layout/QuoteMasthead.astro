@@ -1,0 +1,27 @@
+---
+/**
+ * The one-line quote strip above the profile.
+ *
+ * Rendered as a sibling of `HomeInfo` rather than inside it, because of where it has to sit during
+ * scrolling: the profile stack is sticky and holds, and this strip is the one thing that should scroll
+ * up and leave. Nesting it inside the sticky box would carry it along forever.
+ */
+
+import { Icon } from 'astro-icon/components';
+import { getLocaleFromUrl, t } from '@/i18n';
+
+const locale = getLocaleFromUrl(Astro.url.pathname);
+---
+
+<div class="home-masthead" data-quote-root>
+  <Icon name="ri:double-quotes-l" class="home-masthead-icon" aria-hidden="true" />
+  <span class="home-masthead-viewport">
+    <span class="home-masthead-track" data-quote-track>
+      <span class="home-masthead-item">{t(locale, 'homeInfo.quoteFallback')}</span>
+    </span>
+  </span>
+</div>
+
+<script>
+  import '@scripts/quote-masthead';
+</script>

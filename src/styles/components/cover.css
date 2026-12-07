@@ -1,0 +1,670 @@
+/* Use the stable small viewport for cover geometry and scroll depth so mobile
+   browser controls cannot move the article or retime the cover's parallax. */
+
+/*
+  Light-weight scrim: the artwork stays vivid at the edges while a soft pool of shade
+  behind the title and under the navigation keeps white text legible.
+  `--scrim-strength` (0…1, from `hero.scrim`) scales the whole shade; unset means 1.
+*/
+.cover-scrim {
+  --scrim: 24 10 22;
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 44%, rgb(var(--scrim) / calc(0.34 * var(--scrim-strength, 1))), transparent 72%),
+    linear-gradient(to bottom, rgb(var(--scrim) / calc(0.38 * var(--scrim-strength, 1))), rgb(var(--scrim) / 0) 24%),
+    rgb(var(--scrim) / calc(0.14 * var(--scrim-strength, 1)));
+}
+
+.dark .cover-scrim {
+  --scrim: 16 10 30;
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 44%, rgb(var(--scrim) / calc(0.42 * var(--scrim-strength, 1))), transparent 72%),
+    linear-gradient(to bottom, rgb(var(--scrim) / calc(0.46 * var(--scrim-strength, 1))), rgb(var(--scrim) / 0) 26%),
+    rgb(var(--scrim) / calc(0.3 * var(--scrim-strength, 1)));
+}
+
+/*
+  Full-screen hero (`hero.fullScreen`): the artwork is pinned to the viewport and the page's
+  content sheet scrolls up over it. The cover is out of flow, so `.cover-sheet` in
+  TwoColumnLayout starts one screen down.
+*/
+.cover-hero-full {
+  /* Below the fixed header (z-30) so the navigation stays legible on top of the photo. */
+  z-index: 0;
+}
+
+.cover-hero-full .cover-hero-art {
+  /* The wrapper sets `min-h-60` for the band banner; a pinned layer fills the viewport instead. */
+  min-height: 0;
+  height: 100%;
+}
+
+/*
+  Glass surfaces. The sheet has no surface of its own, so the pinned photo stays visible behind
+  the whole page and reads as its background rather than as a header image. Everything that
+  holds text becomes frosted glass: the artwork shows through without costing readability.
+*/
+[data-hero-full-screen] {
+  --surface-glass: color-mix(in oklab, var(--gradient-bg-start) 78%, transparent);
+  --surface-glass-card: color-mix(in oklab, var(--gradient-bg-start) 74%, transparent);
+}
+
+/*
+  Content surfaces, split by what is actually inside them.
+
+  - An index page's column holds cards that carry their own surface, so the column itself is
+    cleared: the photo shows through the gaps between cards, which is the point of the layout.
+  - An article (or any prose page) has no cards — the text sits directly in the column, so the
+    column keeps a frosted surface. Clearing it would put body text on a photograph.
+*/
+[data-hero-full-screen] .cover-sheet .bg-gradient-start {
+  background: transparent;
+  box-shadow: none;
+  /*
+    One left gutter for every content panel in the site — home, article, index pages. It is the same
+    1.75rem the article panel keeps from the sider, so switching pages never shifts the column.
+  */
+  margin-left: 1.75rem;
+  width: calc(100% - 1.75rem);
+  max-width: calc(100% - 1.75rem);
+}
+
+@media (768px >= width) {
+  [data-hero-full-screen] .cover-sheet .bg-gradient-start {
+    /*
+      Below 768px the sider is gone, so the left gutter it was reserving has nothing to clear — and
+      keeping it made the panel sit off-centre, flush against one edge with a gap on the other.
+
+      Centring with a symmetric margin instead: the panel keeps the same breathing room on both sides,
+      which is what a narrow single-column layout needs.
+    */
+    margin-inline: 1rem;
+    width: auto;
+    max-width: none;
+  }
+}
+
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) {
+  background: var(--surface-glass);
+  box-shadow: 0 1rem 3rem -1.5rem rgb(20 8 20 / 0.25);
+  border-radius: 1rem;
+  /*
+    The gap to the sider. This is the page's *outer* rhythm and has to stay wider than everything
+    inside the panel, or the layout reads wrong: the panel looks crammed against the sider while
+    the text floats loose inside it.
+
+    Sizing: 1.75rem (28px) here against the panel's 1.25rem (20px) padding. The body's own 1.5rem
+    is the heading label gutter and sits *inside* that, so the steps still narrow as they go in —
+    while the panel stays close enough to the sider to read as one composition.
+
+    A plain `margin-right` cannot also do the right-hand inset: the panel is `max-width: 100%` with
+    `border-box`, so a margin that would push it past the parent gets clamped and the box overruns
+    anyway. Sizing against the parent's width works instead.
+  */
+  margin-left: 1.75rem;
+  width: calc(100% - 1.75rem);
+  max-width: calc(100% - 1.75rem);
+}
+
+@media (768px >= width) {
+  [data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) {
+    /* Same reasoning as the base panel above: no sider to clear, so the gutters match. */
+    margin-inline: 1rem;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  [data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) {
+    backdrop-filter: blur(18px) saturate(1.25);
+  }
+}
+
+/*
+  Inside the article column, the blocks have to read as *one* surface with the panel, not as a card
+  floating in a wide empty box: the panel's inner padding is therefore deliberately smaller than the
+  gap between the panel and the sider. Outer 2rem > inner 1.25rem keeps the nesting legible.
+*/
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) {
+  gap: 0.875rem;
+  padding: 1.25rem;
+}
+
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > :is(nav, .prose, .colophon-seal) {
+  border-radius: 0.75rem;
+}
+
+/*
+  The body fills the panel's content box: no measure cap, no centring. A cap here would recreate the
+  exact problem this layout was fixed for — text inset far from the panel edge it belongs to, with
+  the outer gap to the sider looking tighter than the space inside. Line length is kept sane by the
+  panel width plus its padding, not by a separate max-width.
+*/
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > nav,
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > .prose,
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > .colophon-seal {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/*
+  The body sits directly on the panel, with no surface of its own.
+
+  Painting a second, slightly more opaque white inside the panel produced two stacked sheets — a
+  visible seam and double rounding, where one surface was doing the job. The panel is the single
+  reading surface; the body only needs a gutter for the heading level labels.
+*/
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > .prose {
+  background: none;
+  /*
+    Side padding is sized to the heading level labels, not to taste. `markdown.css` draws them as
+    an absolutely positioned `::before` at `left: -1.5em` (≈18px at the theme's 12px mono size), so
+    anything narrower clips the "H2" tag into a sliver. 1.5rem (24px) clears it with room to spare,
+    and the level label then sits in a real gutter instead of hanging off the edge.
+  */
+  padding: 1.25rem 1.5rem;
+}
+
+/*
+  Narrow screens: tighten the inner gutters so the text keeps its measure.
+
+  At 390px the panel is ~358px wide; 24px of body padding on each side plus 20px of panel padding left
+  about 270px of text, which is close to a third of the line-length a comfortable read wants. The
+  heading-label gutter is the only hard floor (18px), so the body padding comes down to just above it
+  and the panel's own padding shrinks too.
+*/
+@media (768px >= width) {
+  [data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) {
+    padding: 1rem 0.875rem;
+  }
+
+  [data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > .prose {
+    padding: 0.75rem 1.25rem 1rem;
+  }
+}
+
+/* Prose elements keep their own breakpoints; this only rescues the panel's inner gutter. */
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > .prose > :first-child {
+  margin-top: 0;
+}
+
+/*
+  /someone gets the same glass panel as article pages. It has no `.prose` inside — its sections are
+  bespoke — so the `:has(.prose)` rules above never matched and the page rendered straight onto the
+  artwork, with the counter illegible against the blossoms. One consolidated block gives it the
+  article panel's surface, gutters and blur without dragging prose typography along.
+*/
+[data-hero-full-screen] .cover-sheet .bg-gradient-start[data-someone-site] {
+  background: var(--surface-glass);
+  box-shadow: 0 1rem 3rem -1.5rem rgb(20 8 20 / 0.25);
+  border-radius: 1rem;
+  gap: 0.875rem;
+  padding: 1.25rem;
+  margin-left: 1.75rem;
+  width: calc(100% - 1.75rem);
+  max-width: calc(100% - 1.75rem);
+}
+
+@media (768px >= width) {
+  [data-hero-full-screen] .cover-sheet .bg-gradient-start[data-someone-site] {
+    margin-inline: 1rem;
+    width: auto;
+    max-width: none;
+    padding: 1rem 0.875rem;
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  [data-hero-full-screen] .cover-sheet .bg-gradient-start[data-someone-site] {
+    backdrop-filter: blur(18px) saturate(1.25);
+  }
+}
+
+/* The breadcrumb row and the colophon seal are chrome; they align to the body, not beside it. */
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > nav {
+  padding-inline: 0.25rem;
+}
+
+[data-hero-full-screen] .cover-sheet .bg-gradient-start:has(.prose) > .colophon-seal {
+  margin-top: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--gradient-bg-start) 58%, transparent);
+}
+
+[data-hero-full-screen] .cover-sheet .index-surface {
+  background: var(--surface-glass);
+  box-shadow: 0 1rem 3rem -1.5rem rgb(20 8 20 / 0.25);
+  /*
+    The same 1.75rem gap the article panel keeps from the sider. Without it the index panels started
+    flush against the sider while article pages had a gutter, so the two page families did not line
+    up on the same grid.
+  */
+  margin-left: 1.75rem;
+  width: calc(100% - 1.75rem);
+  max-width: calc(100% - 1.75rem);
+}
+
+@media (768px >= width) {
+  [data-hero-full-screen] .cover-sheet .index-surface {
+    /* No sider to clear at this width, so both sides get the same gutter. */
+    margin-inline: 1rem;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  [data-hero-full-screen] .cover-sheet :is(.bg-gradient-start:has(.prose), .index-surface) {
+    backdrop-filter: blur(18px) saturate(1.25);
+  }
+}
+
+/*
+  The tail of the page has two different kinds of block, so they get two different treatments.
+
+  - Related/random posts (`.post-footer`) are a content section with the same weight as the cards
+    above, so they keep the frosted card surface.
+  - The site footer is chrome, not content: it stays fully transparent so the artwork runs
+    unbroken to the very end of the page, with only a text shadow for legibility.
+*/
+[data-hero-full-screen] .cover-sheet .two-column-content > div > .post-footer {
+  padding: 2rem 2.5rem;
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+  background: var(--surface-glass);
+  /*
+    Align with the cards above. `TwoColumnLayout` renders this block as a sibling of the page's own
+    content column, not inside it, so it misses that column's inset and starts further left.
+    Re-apply the same inset here so every card on the page shares one edge.
+  */
+  margin-inline: 2.5rem;
+  max-width: none;
+}
+
+@media (768px >= width) {
+  [data-hero-full-screen] .cover-sheet .two-column-content > div > .post-footer {
+    /*
+      Must equal the article panel's gutter above (1rem), not the column's own `px-6`: the two blocks
+      sit one under the other and any difference shows up as a visible step in the right edge. The
+      panel sets the page's edge here because it is the dominant surface.
+    */
+    margin-inline: 1rem;
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  [data-hero-full-screen] .cover-sheet .two-column-content > div > .post-footer {
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+
+/* A wider gap between the two lists, and a slower rhythm down each one. */
+[data-hero-full-screen] .cover-sheet .two-column-content > div > .post-footer {
+  column-gap: 3rem;
+}
+
+[data-hero-full-screen] .cover-sheet .two-column-content > div > .post-footer :is(h2) {
+  margin-bottom: 0.75rem;
+}
+
+[data-hero-full-screen] .cover-sheet .two-column-content > div > footer {
+  padding: 1.5rem;
+  margin-top: 1rem;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/*
+  Those blocks sit on a busy photograph, where flat body text loses contrast. A soft shadow under
+  the glyphs (the same trick the cover title uses) keeps them readable without painting a panel.
+*/
+[data-hero-full-screen] .cover-sheet .two-column-content > div > :is(.post-footer, footer) {
+  text-shadow: 0 1px 2px rgb(20 8 20 / 0.45);
+}
+
+.dark[data-hero-full-screen] .cover-sheet .two-column-content > div > :is(.post-footer, footer) {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
+}
+
+/*
+  The muted greys the theme uses for metadata (index numbers, word counts) are tuned for a paper
+  background; over a photo they disappear. Lift them to a readable tone while staying secondary.
+*/
+[data-hero-full-screen]
+  .cover-sheet
+  .two-column-content
+  > div
+  > :is(.post-footer, footer)
+  :is(.text-muted-foreground, .text-foreground\/30, .text-foreground\/80) {
+  color: hsl(var(--foreground) / 0.82);
+  text-shadow: 0 1px 3px rgb(20 8 20 / 0.55);
+}
+
+.dark[data-hero-full-screen]
+  .cover-sheet
+  .two-column-content
+  > div
+  > :is(.post-footer, footer)
+  :is(.text-muted-foreground, .text-foreground\/30, .text-foreground\/80) {
+  color: hsl(var(--foreground) / 0.85);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+}
+
+/*
+  Article cards and category cards: the leaf surfaces, one step more transparent than the panel
+  they sit in so the photo keeps modulating down the page. `dark:bg-card` in the component is a
+  more specific Tailwind variant, hence the matching dark rule below.
+*/
+[data-hero-full-screen] .cover-sheet :is(.post-item-card) {
+  background: var(--surface-glass-card);
+}
+
+[data-hero-full-screen] .cover-sheet .category-card-face {
+  background: var(--surface-glass-card);
+}
+
+.dark[data-hero-full-screen] .cover-sheet :is(.post-item-card, .category-card-face) {
+  background: color-mix(in oklab, var(--gradient-bg-start) 62%, transparent);
+}
+
+[data-hero-full-screen] .cover-sheet :is(.sider-column, .drawer-sider) {
+  /* The sider normally stands straight on the page background; over a photo it needs the glass. */
+  --sider-surface: var(--surface-glass);
+}
+
+/*
+  Full-screen hero: the sider becomes a card sized by its content, not a viewport-tall column.
+
+  By default the column is `height: 100vh` with absolutely positioned panels inside, so its inner
+  scroller can follow the header. That is right for an opaque paper column, but as a glass card it
+  turns into a tall slab running to the bottom edge of the screen.
+  Three coordinated changes make it hug its content instead:
+  1. height follows the content, with a ceiling so it still scrolls when it would overflow;
+  2. panels go back into flow, so they contribute height (they have to be in flow for `auto` to
+     mean anything);
+  3. the column gets a top offset that lines its card up with the first content card beside it.
+
+  The `body:has(...)` duplicate is not redundant: HomeSider.astro swaps `height: 100vh` back in when
+  the header slides away, and that selector carries an id inside `:has()`, so it outranks the plain
+  one. Repeating the same guard here keeps the height pinned to the content while scrolling.
+*/
+@media (width > 992px) {
+  /*
+    The sider column has exactly two shapes, chosen by what it contains — never by which page it is
+    on. Keying off the markup is what keeps every page consistent: home, about, friends, categories,
+    tags, archives and the 404 all render the profile stack, so all of them behave identically.
+
+      · `.home-info` present  → the profile stack: transparent column, blocks carry the surfaces.
+      · `.home-info` absent   → the table of contents: the column itself is the surface, because the
+                                outline rows have no card of their own.
+  */
+  [data-hero-full-screen] .cover-sheet .sider-column,
+  body:has(#site-header.-translate-y-full) [data-hero-full-screen] .cover-sheet .sider-column {
+    height: auto;
+    /*
+      No height ceiling, and no sticky. The stack is taller than the viewport; pinned, everything
+      below the fold becomes unreachable. Scrolling with the page lets every block be read.
+    */
+    max-height: none;
+    position: relative;
+    top: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── Default: the column is the surface (table of contents, series list) ─── */
+  [data-hero-full-screen] .cover-sheet .sider-column,
+  body:has(#site-header.-translate-y-full) [data-hero-full-screen] .cover-sheet .sider-column {
+    background: var(--surface-glass);
+    border-radius: 1rem;
+    padding: 0.75rem;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    [data-hero-full-screen] .cover-sheet .sider-column,
+    body:has(#site-header.-translate-y-full) [data-hero-full-screen] .cover-sheet .sider-column {
+      backdrop-filter: blur(18px) saturate(1.25);
+    }
+  }
+
+  /* ── Profile stack: the blocks are the surfaces, the column is just a column ─ */
+  [data-hero-full-screen] .cover-sheet .sider-column:has(.sider-slot[data-slot-type="info"]:not(.hidden)),
+  body:has(#site-header.-translate-y-full)
+    [data-hero-full-screen]
+    .cover-sheet
+    .sider-column:has(.sider-slot[data-slot-type="info"]:not(.hidden)) {
+    background: none;
+    border-radius: 0;
+    /* Must be cleared explicitly: the default rule above blurs the column, and a blur with no
+       surface would leave a glassy smear behind the blocks. */
+    backdrop-filter: none;
+    /* The utility gutter, minus the bottom padding the wrapper does not need. */
+    padding: 0 0.75rem;
+    /*
+      No offset: the masthead's top edge lands on the content panel's top edge, on every page. Any
+      per-page number here (2rem, 3rem, 7.5rem) only ever matched the page it was measured on and
+      left the rest misaligned — the sider should start where the content column starts.
+    */
+    margin-top: 0;
+  }
+
+  [data-hero-full-screen] .cover-sheet .sider-column :is(sider-content, .sider-slot) {
+    /* Panels are `position: absolute` by default so they can cross-fade over each other. */
+    position: relative;
+  }
+
+  /*
+    The inner scroller is no longer forced open here. `HomeSider.astro` now drops the pin for every
+    page, and decides the one case that still needs a scroll box (a long table of contents). Clearing
+    `overflow` unconditionally, as this rule used to, overrode that decision and left a long TOC
+    stretching the column past the article it describes.
+  */
+
+  [data-hero-full-screen] .cover-sheet .sider-column .sider-slot {
+    inset: auto;
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  /* Only the cards are glass; the panel between them is cleared to transparent above. */
+  [data-hero-full-screen] .cover-sheet :is(.drawer-sider, .post-item-card, .category-card-face) {
+    backdrop-filter: blur(18px) saturate(1.25);
+  }
+}
+
+@media (992px >= width) {
+  /* The drawer sider is a full-height sheet of its own; no rounding there. */
+  [data-hero-full-screen] .cover-sheet .drawer-sider {
+    border-radius: 0;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    /*
+      On a phone the glass spans the full width, so a large radius averages the photo into flat
+      white and the artwork stops reading as artwork. A shorter blur keeps its colour and shapes
+      while still lifting the text off it.
+    */
+    [data-hero-full-screen] .cover-sheet :is(.drawer-sider, .post-item-card, .category-card-face) {
+      backdrop-filter: blur(6px) saturate(1.15);
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /*
+    The band banner drifts and its title lifts away as it scrolls off. A pinned cover has no
+    scroll-off (the page scrolls over it instead), so the *drift* is suppressed: it would slide
+    the photo under a fixed frame and tear a bare edge into it. The title still fades away on
+    scroll, otherwise it would sit on top of the content that scrolls over the photo.
+  */
+  html:is([data-motion="lively"], [data-motion="subtle"]) .cover-hero-full #banner-box img {
+    animation: none;
+  }
+}
+
+/*
+  Section titles ("置顶文章", "文章列表") sit directly on the photo once the panel is cleared, so
+  they get a soft pill behind them to stay readable over a busy image. Only the title, not the
+  full-width rule, so the divider still reads as a line across the artwork.
+*/
+[data-hero-full-screen] .cover-sheet .section-divider-title {
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  background: var(--surface-glass-card);
+  box-shadow: 0 0.5rem 1.5rem -0.75rem rgb(20 8 20 / 0.35);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  [data-hero-full-screen] .cover-sheet .section-divider-title {
+    backdrop-filter: blur(10px) saturate(1.2);
+  }
+}
+
+/*
+  The title must not outlive the first screen. `cover-copy-out` is a scroll-timeline animation
+  that is only defined under `@supports (animation-timeline: scroll())` above, so browsers
+  without it need this explicit fade — driven by the `is-past` class from Cover.astro.
+*/
+.cover-hero-full .cover-copy {
+  transition: opacity 260ms linear;
+}
+
+.cover-hero-full.is-past .cover-copy {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover-copy {
+  --rise-y: 1.75rem;
+  --rise-blur: 10px;
+  --rise-delay: 120ms;
+  --stagger: 110ms;
+}
+
+.cover-copy :is(h1, h2) {
+  text-shadow:
+    0 0.15rem 0.35rem rgb(28 8 20 / 0.45),
+    0 0.4rem 1.6rem rgb(233 84 107 / 0.35);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:is([data-motion="lively"], [data-motion="subtle"]) .cover-copy .motion-rise {
+    animation-name: motion-rise-focus;
+  }
+
+  html:is([data-motion="lively"], [data-motion="subtle"]) .cover-hero .wave-wrap {
+    animation: cover-tide calc(var(--dur-enter) * 1.4) var(--ease-out-expo) both;
+    animation-delay: 80ms;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* The banner drifts slower than the page and the title lifts away as the cover scrolls off. */
+    html:is([data-motion="lively"], [data-motion="subtle"]) :is(#banner-box, .series-cover-art) img {
+      animation: cover-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+
+    html:is([data-motion="lively"], [data-motion="subtle"]) .cover-copy {
+      animation: cover-copy-out linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 50svh;
+    }
+  }
+}
+
+@keyframes cover-tide {
+  from {
+    translate: 0 calc(45% * var(--motion-travel));
+  }
+}
+
+@keyframes cover-drift {
+  to {
+    translate: 0 calc(26svh * var(--motion-travel));
+  }
+}
+
+@keyframes cover-copy-out {
+  to {
+    opacity: 0;
+    translate: 0 calc(-9svh * var(--motion-travel));
+  }
+}
+
+/* Series cover description (SeriesCover.astro): a quiet light subtitle over the cover, not body prose. */
+.series-cover-description {
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 1px 2px rgb(20 8 20 / 0.55),
+    0 0 1.25rem rgb(20 8 20 / 0.35);
+  text-wrap: pretty;
+}
+
+.series-cover-description :is(p, li) {
+  margin: 0;
+  color: inherit;
+}
+
+.series-cover-description p + p {
+  margin-top: 0.375rem;
+}
+
+.series-cover-description a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-underline-offset: 0.2em;
+}
+
+.series-cover-description code {
+  padding: 0.05em 0.35em;
+  border-radius: 0.3em;
+  background: rgb(255 255 255 / 0.16);
+  color: inherit;
+  font-size: 0.9em;
+}
+
+/* Series links: frosted chips that warm to the accent on hover; no scale, the cover is already busy. */
+.series-cover-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 0.8125rem;
+  backdrop-filter: blur(8px);
+  transition:
+    background-color var(--dur-fast) var(--ease-out-quart),
+    border-color var(--dur-fast) var(--ease-out-quart);
+}
+
+.series-cover-link:is(:hover, :focus-visible) {
+  border-color: rgb(255 255 255 / 0.55);
+  background: color-mix(in oklab, hsl(var(--primary)) 45%, transparent);
+}
+
+.series-cover-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (768px >= width) {
+  .series-cover-link {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .series-cover-description {
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+}

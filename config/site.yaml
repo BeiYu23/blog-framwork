@@ -944,25 +944,25 @@ dev:
 someoneSite:
   enabled: true
   name: 她
-  avatar: /img/avatar.webp
+  avatar: /img/images/16.webp
   since: 2026-01-01
   birthday: ''
   bio:
-    - 这里有关于她的一切。
-    - 把那些舍不得忘掉的时刻，都留在这里。
+    - 这里是示例内容。
+    - 把想说的话写在这里。
   photos:
-    - src: /img/cover/1.webp
-      caption: '
-    - src: /img/cover/1.webp
-      caption: '
-    - src: /img/cover/1.webp
-      caption: '
-    - src: /img/cover/1.webp
-      caption: '
-    - src: /img/cover/1.webp
-      caption: '
-    - src: /img/cover/1.webp
-      caption: '
+    - src: /img/images/1.webp
+      caption: ''
+    - src: /img/images/5.webp
+      caption: ''
+    - src: /img/images/9.webp
+      caption: ''
+    - src: /img/images/13.webp
+      caption: ''
+    - src: /img/images/17.webp
+      caption: ''
+    - src: /img/images/21.webp
+      caption: ''
   milestones:
     - date: 2026-01-01
       title: 在一起

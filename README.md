@@ -116,8 +116,8 @@ pnpm dev
 
 ## 部署
 
-> **本仓库不部署任何站点。** 它是框架：`.github/workflows/build.yml` 只验证构建、类型、lint 与测试，
-> 不发布。克隆本仓库的人用它搭自己的博客，部署到自己选的托管上。
+> **本仓库不含任何 CI，也不部署站点。** 它是框架：克隆的人用它搭自己的博客，
+> 由自己的托管平台（EdgeOne / Vercel / GitHub Pages…）触发构建和发布。
 
 ```bash
 pnpm build
@@ -156,8 +156,8 @@ pnpm build
 
 把 `dist/` 发布到 GitHub Pages 项目页时，站点跑在 `/<仓库名>/` 子路径下：
 
-- 需要一个部署流水线：`.github/workflows/build.yml` 里已有完整的构建步骤，在它后面接上
-  `actions/configure-pages` → `actions/upload-pages-artifact` → `actions/deploy-pages` 即可。
+- 本仓库不提供流水线。在你自己的仓库里写一个：checkout → pnpm install → `pnpm build` →
+  `actions/upload-pages-artifact`（`path: dist`）→ `actions/deploy-pages`。
 - **仓库设置必须做一次**：Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
 - 所有站内绝对路径必须经 `withBase()` / `import.meta.env.BASE_URL`，否则 Pages 上会 404。
 

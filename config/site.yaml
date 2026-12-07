@@ -19,8 +19,10 @@ site:
   avatar: /img/avatar.webp # 网站头像
   showLogo: false # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
   author: Koharu # 作者名称
-  # 站点 URL 用于 RSS 和 SEO：GitHub Pages 项目页地址，只写站点根、不要拼 base 子路径
-  url: https://beiyu23.github.io/blog-framwork
+  # 站点 URL 用于 RSS 和 SEO：只写站点根，不要拼 base 子路径。
+  # 框架示例用占位域名；换成你自己的。GitHub Pages 项目页填 https://<user>.github.io/<repo>，
+  # base 会从路径段自动推导，不需要另外设 PUBLIC_BASE_PATH。
+  url: https://blog.example.com
   defaultOgImage: /img/avatar.webp # 默认 Open Graph 图片
   startYear: 2026 # 建站年份
   timezone: Asia/Shanghai # 时区配置 (IANA 格式)，用于日期显示和处理

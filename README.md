@@ -116,6 +116,9 @@ pnpm dev
 
 ## 部署
 
+> **本仓库不部署任何站点。** 它是框架：`.github/workflows/build.yml` 只验证构建、类型、lint 与测试，
+> 不发布。克隆本仓库的人用它搭自己的博客，部署到自己选的托管上。
+
 ```bash
 pnpm build
 pnpm preview
@@ -131,13 +134,13 @@ pnpm preview
 | `PUBLIC_BASE_PATH` | 决定站内链接的前缀（Astro `base`） | 从 `site` 的路径段自动推导 |
 
 因为 `PUBLIC_BASE_PATH` 不设时会从 `SITE_URL`（或 YAML 的 `site.url`）的路径段推导，
-所以 `https://user.github.io/blog-framwork` 会自动得到 `/blog-framwork/` 前缀，不会出现
-「HTML 里写 `/blog-framwork/x`、canonical 却写域名根」那种不一致。
+所以 `https://user.github.io/my-blog` 会自动得到 `/my-blog/` 前缀，不会出现
+「HTML 里写 `/my-blog/x`、canonical 却写域名根」那种不一致。
 
 ```bash
-# GitHub Pages 项目页（子路径 /blog-framwork/）
-MSYS2_ENV_CONV_EXCL=PUBLIC_BASE_PATH PUBLIC_BASE_PATH=/blog-framwork/ \
-  SITE_URL=https://beiyu23.github.io/blog-framwork pnpm build
+# GitHub Pages 项目页（子路径 /my-blog/）
+MSYS2_ENV_CONV_EXCL=PUBLIC_BASE_PATH PUBLIC_BASE_PATH=/my-blog/ \
+  SITE_URL=https://user.github.io/my-blog pnpm build
 
 # EdgeOne / Vercel / 自定义域名的独立站点（根路径 /）
 SITE_URL=https://blog.example.com pnpm build
@@ -149,11 +152,12 @@ pnpm build
 > Windows Git Bash 注意：用 `MSYS2_ENV_CONV_EXCL=PUBLIC_BASE_PATH` 豁免这个变量；
 > `MSYS_NO_PATHCONV=1` 会连 pnpm 自身的 shim 一起豁免，导致 pnpm 启动失败。
 
-### GitHub Pages（本项目默认形态）
+### GitHub Pages（自行部署时）
 
-本站默认以 **GitHub Pages 项目页**发布：`https://beiyu23.github.io/blog-framwork/`，站点跑在 `/blog-framwork/` 子路径下。
+把 `dist/` 发布到 GitHub Pages 项目页时，站点跑在 `/<仓库名>/` 子路径下：
 
-- 流水线：`.github/workflows/deploy.yml`，`push` 到 `main` 自动构建并发布（也可在 Actions 页手动触发 `workflow_dispatch`）。
+- 需要一个部署流水线：`.github/workflows/build.yml` 里已有完整的构建步骤，在它后面接上
+  `actions/configure-pages` → `actions/upload-pages-artifact` → `actions/deploy-pages` 即可。
 - **仓库设置必须做一次**：Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
 - 所有站内绝对路径必须经 `withBase()` / `import.meta.env.BASE_URL`，否则 Pages 上会 404。
 

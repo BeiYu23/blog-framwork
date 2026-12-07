@@ -1,0 +1,62 @@
+name: Build check
+
+# Proves the framework still builds. It does NOT deploy.
+#
+# A framework repository has no site to publish: whoever adopts this theme deploys their own copy,
+# to their own domain, from their own repository. A deploy job here would publish the sample content
+# to this repository's Pages on every push — content that belongs to nobody, on a URL nobody asked for.
+#
+# What this job is for: catching a broken build before someone clones the framework and discovers it
+# the hard way. `pnpm build` is the same command a user runs locally, including the non-interactive
+# `koharu migrate --check` step.
+#
+# To deploy your own site, copy this workflow into your repository and add the Pages steps — see
+# README.md → 部署.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # `pnpm build` = `generate:taxonomy` + `encrypt-post --all` + `koharu migrate --check` + `astro build`.
+      # `encrypt-post --all` finds no `vault/` in a fresh clone and exits cleanly, so no secret is needed here.
+      - name: Build
+        run: pnpm build
+
+      - name: Type check
+        run: pnpm check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Tests
+        run: pnpm test

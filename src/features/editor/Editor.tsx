@@ -132,7 +132,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
       const origin = new URL(event.origin);
       if (!['localhost', '127.0.0.1'].includes(origin.hostname) || origin.port !== '4322') return;
       if (
-        event.data?.type === 'koharu-cms-open' &&
+        event.data?.type === 'beiyu-cms-open' &&
         typeof event.data.source === 'string' &&
         typeof event.data.postId === 'string'
       ) {
@@ -151,7 +151,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
         if (typeof event.data.restoreDraftId === 'string' && restored?.filename !== event.data.postId) {
           setCMS(null);
           setError('无法恢复 CMS 草稿，当前原文已保留。请复制或下载后，从文章列表重新打开文件。');
-          window.parent.postMessage({ type: 'koharu-cms-detach', postId: event.data.postId }, event.origin);
+          window.parent.postMessage({ type: 'beiyu-cms-detach', postId: event.data.postId }, event.origin);
           return;
         }
         const opened =
@@ -167,9 +167,9 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
           setError('浏览器草稿保存失败，请及时复制或下载；刷新可能丢失未保存的修改。');
         }
         setStatus(restored === opened ? '已恢复 CMS 编辑草稿' : '已从 CMS 打开文章');
-        window.parent.postMessage({ type: 'koharu-cms-opened', postId: event.data.postId, draftId: opened.id }, event.origin);
+        window.parent.postMessage({ type: 'beiyu-cms-opened', postId: event.data.postId, draftId: opened.id }, event.origin);
       }
-      if (event.data?.type === 'koharu-cms-result') {
+      if (event.data?.type === 'beiyu-cms-result') {
         const pending = pendingSave.current;
         if (
           !pending ||
@@ -191,7 +191,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     window.addEventListener('message', receive);
     // Reloads can change document.referrer to this iframe. Only the non-sensitive ready notice is broadcast;
     // article messages above still require the local CMS origin and the actual parent window.
-    if (import.meta.env.DEV && window.parent !== window) window.parent.postMessage({ type: 'koharu-editor-ready' }, '*');
+    if (import.meta.env.DEV && window.parent !== window) window.parent.postMessage({ type: 'beiyu-editor-ready' }, '*');
     return () => window.removeEventListener('message', receive);
   }, [ogEndpoint]);
 
@@ -284,7 +284,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     }
   };
   const detachCMS = () => {
-    if (cms) window.parent.postMessage({ type: 'koharu-cms-detach', postId: cms.postId }, cms.origin);
+    if (cms) window.parent.postMessage({ type: 'beiyu-cms-detach', postId: cms.postId }, cms.origin);
     pendingSave.current = null;
     setCMS(null);
     setSaving(false);
@@ -408,7 +408,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     setSaving(true);
     setStatus('正在保存到博客…');
     setError('');
-    window.parent.postMessage({ type: 'koharu-cms-save', postId: cms.postId, requestId, source }, cms.origin);
+    window.parent.postMessage({ type: 'beiyu-cms-save', postId: cms.postId, requestId, source }, cms.origin);
   };
   const loadExample = async () => {
     const { default: source } = await import('./shoka-example.md?raw');
@@ -435,7 +435,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     >
       <header className="editor-header">
         <a className="editor-brand" href={withBase('/')} title="返回博客">
-          <span>Koharu</span>
+          <span>Beiyu</span>
           <small>写作室</small>
         </a>
         <div className="editor-document-name">

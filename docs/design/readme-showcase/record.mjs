@@ -17,7 +17,7 @@ import { scenes } from './scenes.mjs';
 
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const outDir = path.join(root, 'docs/assets/showcase');
-const framesRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'koharu-showcase-'));
+const framesRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-showcase-'));
 const PORT = 4392;
 const base = `http://localhost:${PORT}`;
 const only = process.argv.slice(2);

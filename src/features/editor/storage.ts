@@ -9,9 +9,9 @@ export interface EditorDraft {
 }
 
 export type DraftSummary = Omit<EditorDraft, 'source'>;
-const indexKey = 'koharu-editor:drafts:v1';
-const activeKey = 'koharu-editor:active:v1';
-const draftKey = (id: string) => `koharu-editor:draft:${id}`;
+const indexKey = 'beiyu-editor:drafts:v1';
+const activeKey = 'beiyu-editor:active:v1';
+const draftKey = (id: string) => `beiyu-editor:draft:${id}`;
 
 export function listDrafts(storage: Storage): DraftSummary[] {
   try {

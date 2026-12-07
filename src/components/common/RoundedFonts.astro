@@ -14,7 +14,7 @@ const fonts =
 const fontStylesheets = fonts.map(withBase);
 ---
 
-{fontStylesheets.map(href => <meta name="koharu-font" content={href} data-rounded-font />)}
+{fontStylesheets.map(href => <meta name="beiyu-font" content={href} data-rounded-font />)}
 <noscript>{fontStylesheets.map(href => <link rel="stylesheet" href={href} />)}</noscript>
 
 <script is:inline>
@@ -29,10 +29,10 @@ const fontStylesheets = fonts.map(withBase);
     const refreshed = new Set();
     // A copy of each stylesheet lets repeat visits register the faces before the first paint; the font
     // files themselves come from the HTTP cache. FontFaceSet entries also survive head swaps on navigation.
-    const storeKey = href => `koharu-rounded-font:${href}`;
+    const storeKey = href => `beiyu-rounded-font:${href}`;
     // v7.7.3 kept a list of warm stylesheets under this key; the stored copies replace it.
     try {
-      localStorage.removeItem('koharu-rounded-fonts');
+      localStorage.removeItem('beiyu-rounded-fonts');
     } catch {}
     const readStored = href => {
       try {

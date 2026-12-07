@@ -2,36 +2,36 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Box, render, Text, useApp } from 'ink';
 import { useState } from 'react';
-import { BackupApp } from './koharu/backup.js';
-import { CleanApp } from './koharu/clean.js';
-import { CycleSelect as Select } from './koharu/components';
-import { BACKUP_DIR } from './koharu/constants';
-import { GenerateApp } from './koharu/generate.js';
-import { HelpApp } from './koharu/help.js';
-import { ListApp } from './koharu/list.js';
-import { MigrateApp } from './koharu/migrate.js';
-import { NewApp } from './koharu/new.js';
-import { RestoreApp } from './koharu/restore.js';
-import { UpdateApp } from './koharu/update.js';
-import { getBackupList, parseArgs } from './koharu/utils';
+import { BackupApp } from './beiyu/backup.js';
+import { CleanApp } from './beiyu/clean.js';
+import { CycleSelect as Select } from './beiyu/components';
+import { BACKUP_DIR } from './beiyu/constants';
+import { GenerateApp } from './beiyu/generate.js';
+import { HelpApp } from './beiyu/help.js';
+import { ListApp } from './beiyu/list.js';
+import { MigrateApp } from './beiyu/migrate.js';
+import { NewApp } from './beiyu/new.js';
+import { RestoreApp } from './beiyu/restore.js';
+import { UpdateApp } from './beiyu/update.js';
+import { getBackupList, parseArgs } from './beiyu/utils';
 
 const args = parseArgs();
 
 // 显示帮助
 if (args.help) {
   console.log(`
-koharu - astro-koharu CLI
+beiyu - astro-beiyu CLI
 
 用法:
-  pnpm koharu              交互式主菜单
-  pnpm koharu backup       备份博客内容和配置
-  pnpm koharu restore      从备份恢复
-  pnpm koharu update       更新主题
-  pnpm koharu clean        清理旧备份
-  pnpm koharu list         查看所有备份
-  pnpm koharu generate     生成内容资产
-  pnpm koharu migrate      一键迁移历史文章数据
-  pnpm koharu new          新建内容
+  pnpm beiyu              交互式主菜单
+  pnpm beiyu backup       备份博客内容和配置
+  pnpm beiyu restore      从备份恢复
+  pnpm beiyu update       更新主题
+  pnpm beiyu clean        清理旧备份
+  pnpm beiyu list         查看所有备份
+  pnpm beiyu generate     生成内容资产
+  pnpm beiyu migrate      一键迁移历史文章数据
+  pnpm beiyu new          新建内容
 
 备份选项:
   --full                   完整备份（包含所有图片和资产）
@@ -54,17 +54,17 @@ koharu - astro-koharu CLI
   --keep N                 保留最近 N 个备份，删除其余
 
 生成选项:
-  pnpm koharu generate lqips        生成 LQIP 图片占位符
-  pnpm koharu generate similarities 生成相似度向量
-  pnpm koharu generate summaries    生成 AI 摘要
-  pnpm koharu generate all          生成全部
+  pnpm beiyu generate lqips        生成 LQIP 图片占位符
+  pnpm beiyu generate similarities 生成相似度向量
+  pnpm beiyu generate summaries    生成 AI 摘要
+  pnpm beiyu generate all          生成全部
   --model <name>                    指定 LLM 模型 (用于 summaries)
   --force                           强制重新生成 (用于 summaries)
 
 新建选项:
-  pnpm koharu new                   交互式选择内容类型
-  pnpm koharu new post              新建博客文章
-  pnpm koharu new friend            新建友情链接
+  pnpm beiyu new                   交互式选择内容类型
+  pnpm beiyu new post              新建博客文章
+  pnpm beiyu new friend            新建友情链接
 
 迁移选项:
   --dry-run                仅扫描并预览迁移内容
@@ -79,7 +79,7 @@ koharu - astro-koharu CLI
 
 type AppMode = 'menu' | 'backup' | 'restore' | 'update' | 'clean' | 'list' | 'help' | 'generate' | 'migrate' | 'new';
 
-function KoharuApp() {
+function BeiyuApp() {
   const { exit } = useApp();
   // 判断是否从主菜单进入（没有命令行参数）
   const [fromMenu] = useState(() => !args.command);
@@ -138,9 +138,9 @@ function KoharuApp() {
     <Box flexDirection="column" padding={1}>
       <Box marginBottom={1}>
         <Text bold color="magenta">
-          koharu
+          beiyu
         </Text>
-        <Text dimColor> - astro-koharu CLI</Text>
+        <Text dimColor> - astro-beiyu CLI</Text>
       </Box>
 
       {mode === 'menu' && (
@@ -224,4 +224,4 @@ function KoharuApp() {
   );
 }
 
-render(<KoharuApp />);
+render(<BeiyuApp />);

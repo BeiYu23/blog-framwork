@@ -9,7 +9,7 @@
  */
 
 import { viewsConfig } from '@constants/site-config';
-import { buildTagPath, getCategoryArr, translateCategoryName } from '@lib/content';
+import { buildCategoryPath, buildTagPath, getCategoryArr, translateCategoryName } from '@lib/content';
 import { getPostReadingTime } from '@lib/content/posts';
 import { displayDate } from '@lib/date';
 import { Icon } from 'astro-icon/components';
@@ -35,7 +35,9 @@ const readState = getPostReadingTime(post);
 
 const categoryArr = getCategoryArr(categories?.[0]);
 const categoryLabel = categoryArr?.length ? translateCategoryName(categoryArr[categoryArr.length - 1], locale) : undefined;
-const categoryHref = categoryArr?.length ? localizedPath(`/categories/${categoryArr.join('/')}`, locale) : undefined;
+// Goes through buildCategoryPath rather than joining the path here, so the featured category resolves
+// to its own site and this header cannot disagree with the cards and the category tree.
+const categoryHref = categoryArr?.length ? localizedPath(buildCategoryPath(categoryArr), locale) : undefined;
 
 const tagLinks = tags.filter(Boolean).map((tag) => ({
   name: tag,

@@ -1,6 +1,6 @@
 // Scenes for record.mjs: optional viewport / encode options, setup() before capture, run() while recording.
 // Selectors assume the demo site as shipped: default locale zh (labels like 「切换主题」「打开菜单」), the demo
-// nav (周刊 / 文章 / 友链 …) and demo posts such as astro-koharu-guide. Update them if the demo config changes.
+// nav (周刊 / 文章 / 友链 …) and demo posts such as astro-beiyu-guide. Update them if the demo config changes.
 const wheel = async (page, dy, ms) => {
   const steps = Math.max(1, Math.round(ms / 16));
   for (let i = 0; i < steps; i++) {
@@ -64,7 +64,7 @@ export const scenes = {
   toc: {
     encode: { maxSeconds: 10 },
     async setup(page, base) {
-      await ready(page, base + '/post/astro-koharu-guide');
+      await ready(page, base + '/post/astro-beiyu-guide');
       await page.mouse.wheel(0, 640);
       await page.waitForTimeout(1200);
     },

@@ -6,7 +6,7 @@
  */
 
 import { PAGINATION } from '@constants/layout';
-import { editorConfig, postActionsConfig } from '@lib/config/site';
+import { categoryMap, editorConfig, homeShowcaseConfig, postActionsConfig, someoneSiteConfig } from '@lib/config/site';
 import {
   getCategoryLinks,
   getCategoryList,
@@ -48,10 +48,26 @@ export const tagRoute = localePaths(async ({ locale }) => {
 
 export const categoryRoute = localePaths(async ({ locale }) => {
   const { categories } = await getCategoryList(locale);
-  return getCategoryLinks(categories, '').map((link) => {
-    const path = link.split('/').map(getCategoryNameByLink);
-    return { params: { slug: link }, props: { category: categoryAtPath(categories, path), path } };
-  });
+
+  /*
+    The featured category gets no listing page while her own site is switched on.
+
+    /someone already lists the same posts with her profile around them, so a category page would be the
+    same content with less context — and `buildCategoryPath` now sends every link to /someone, which
+    left the listing reachable only by typing the URL. Not generating it at all keeps it out of the
+    sitemap and the search index too.
+
+    Nested paths (`someone/notes`) are left alone: those are different categories that merely live under
+    the same parent. Turning `someoneSite.enabled` off restores the page without a code change.
+  */
+  const hiddenSlug = someoneSiteConfig.enabled ? categoryMap[homeShowcaseConfig.someoneCategory] : undefined;
+
+  return getCategoryLinks(categories, '')
+    .filter((link) => link !== hiddenSlug)
+    .map((link) => {
+      const path = link.split('/').map(getCategoryNameByLink);
+      return { params: { slug: link }, props: { category: categoryAtPath(categories, path), path } };
+    });
 });
 
 export const seriesRoute = localePaths(() =>

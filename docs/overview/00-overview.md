@@ -1,8 +1,8 @@
-# astro-koharu 项目总览
+# astro-beiyu 项目总览
 
 ## 项目简介
 
-astro-koharu 是一个基于 **Astro 7.x** 构建的现代化静态博客系统，从 Hexo 迁移而来，灵感源自 Shoka 主题。项目采用 React 实现交互组件，Tailwind CSS 进行样式设计，同时保持与原有 Hexo 博客内容的兼容性。
+astro-beiyu 是一个基于 **Astro 7.x** 构建的现代化静态博客系统，从 Hexo 迁移而来，灵感源自 Shoka 主题。项目采用 React 实现交互组件，Tailwind CSS 进行样式设计，同时保持与原有 Hexo 博客内容的兼容性。
 
 ### 项目特点
 
@@ -19,7 +19,7 @@ astro-koharu 是一个基于 **Astro 7.x** 构建的现代化静态博客系统�
 
 ```plain
 ┌─────────────────────────────────────────────────────────────┐
-│                        astro-koharu                         │
+│                        astro-beiyu                         │
 ├─────────────────────────────────────────────────────────────┤
 │  框架层                                                      │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
@@ -62,7 +62,7 @@ astro-koharu 是一个基于 **Astro 7.x** 构建的现代化静态博客系统�
 ## 目录结构
 
 ```plain
-astro-koharu/
+astro-beiyu/
 ├── public/                     # 静态资源（直接复制到构建目录）
 │   ├── favicon.ico
 │   ├── img/                    # 图片资源
@@ -161,7 +161,7 @@ astro-koharu/
 ```bash
 # 1. 克隆项目
 git clone <repo-url>
-cd astro-koharu
+cd astro-beiyu
 
 # 2. 安装依赖
 pnpm install
@@ -304,7 +304,7 @@ export const siteConfig = {
 
 ## 学习要点
 
-- astro-koharu 是一个从 Hexo 迁移到 Astro 的现代化博客项目
+- astro-beiyu 是一个从 Hexo 迁移到 Astro 的现代化博客项目
 - 采用 Astro Islands 架构，默认静态渲染，按需激活 React 组件
 - 项目结构清晰，按功能模块化组织
 - 使用 pnpm 作为包管理器，确保一致的依赖版本

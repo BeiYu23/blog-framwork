@@ -11,14 +11,14 @@
 # Site Basic Information
 # =============================================================================
 site:
-  title: Koharu Blog # 网站名称
-  alternate: Koharu # 网站英文名称 用于页脚、Logo、@ handle 等
+  title: BeiYu 的博客 # 网站名称
+  alternate: BeiYu # 网站英文名称 用于页脚、Logo、@ handle 等
   subtitle: Astro 博客框架 # 网站副标题
-  name: Koharu # 作者名称
+  name: BeiYu # 作者名称
   description: 基于 Astro 的博客框架示例站点 # 网站描述
   avatar: /img/avatar.webp # 网站头像
   showLogo: false # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
-  author: Koharu # 作者名称
+  author: BeiYu # 作者名称
   # 站点 URL 用于 RSS 和 SEO：只写站点根，不要拼 base 子路径。
   # 框架示例用占位域名；换成你自己的。GitHub Pages 项目页填 https://<user>.github.io/<repo>，
   # base 会从路径段自动推导，不需要另外设 PUBLIC_BASE_PATH。

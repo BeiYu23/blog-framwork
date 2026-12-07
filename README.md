@@ -1,10 +1,18 @@
-# astro-koharu
+# astro-beiyu
 
 **Language:** **中文** | [English](./docs/README.en.md) | [日本語](./docs/README.ja.md)
 
-![astro-koharu 粉蓝配色博客预览](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
+![astro-beiyu 粉蓝配色博客预览](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
 
 一个萌系 / 二次元 / 粉蓝配色的博客主题，适合 ACG、前端、手账向个人站，性能优异。
+
+> **本项目基于 [astro-koharu](https://github.com/cosZone/astro-koharu) 修改而来。**
+> 主题的设计与大部分能力来自上游。本仓库在其之上重命名了项目自有的 CLI 与标识，
+> 并新增了首页横板、[专属小站](#专属小站someone)、[加密文章](./docs/encrypted-posts.md)、
+> Blogify 插件等特性。上游许可证为 **AGPL-3.0**，详见 [LICENSE](./LICENSE)。
+>
+> 仍保留上游命名的只有外部依赖：`@coszone/koharu-astro`（npm 包）、
+> `koharu-suite`（可选的碎碎念服务）——它们不在本仓库内，改名会让依赖装不上。
 
 > 命名灵感来源于 “小春日和”（こはるびより）指的是晚秋到初冬这段时期，持续的一段似春天般温暖的晴天。也就是中文中的"小阳春"。
 
@@ -57,8 +65,9 @@
 | 舒适阅读 | 深浅主题、移动端章节标题与目录、阅读进度和时长；Pagefind 搜索、LQIP 图片占位；`motion` 提供三档动效、樱花效果，并尊重系统减少动态效果设置 |
 | 多语言发布 | 内置中文、英文、日文、韩文 UI 字典；内容翻译、语言切换、hreflang、按语言订阅 RSS；见 [i18n 配置](./src/content/blog/tools/astro-koharu-guide.md#多语言支持i18n) |
 | 和读者互动 | Waline / Giscus / Remark42 / Twikoo 评论、[友链分组](./docs/features/friend-link-groups.md)、公告、Umami 统计；可配置 BGM、Bangumi 收藏与圣诞效果 |
-| 生成内容资产 | [Koharu CLI](./docs/guides/koharu-cli.md)管理新建、备份、还原、更新和迁移；可生成 LQIP、语义相似度推荐与 AI 摘要 |
+| 生成内容资产 | [Beiyu CLI](./docs/guides/beiyu-cli.md)管理新建、备份、还原、更新和迁移；可生成 LQIP、语义相似度推荐与 AI 摘要 |
 | 扩展博客 | 整篇或局部 AES-256-GCM 加密；可选[碎碎念](./docs/features/moments.md)接入 koharu-suite 公开频道，提供详情、搜索、分页与 RSS |
+| 为一个人建站 | `/someone` 专属小站：资料、在一起天数、纪念时间线、相册、相关文章；该分类的所有入口自动指向它，见[专属小站](#专属小站someone) |
 
 ![功能概览：写作室边写边预览，文章页带目录与落款，文章操作可复制、下载 Markdown 并切换语言](./docs/assets/readme-feature-overview.zh.webp)
 
@@ -73,7 +82,7 @@
 安装后，在仓库根目录创建第一篇文章：
 
 ```bash
-pnpm koharu new post
+pnpm beiyu new post
 ```
 
 按提示输入标题、分类和标签，文章会写入 `src/content/blog/`。也可以直接新建 Markdown 文件：
@@ -82,14 +91,14 @@ pnpm koharu new post
 ---
 title: 我的第一篇文章
 date: 2026-10-09
-link: hello-koharu
+link: hello-beiyu
 tags: [生活]
 ---
 
 今天开始记录一点有意思的事。
 ```
 
-运行 `pnpm dev` 后打开 `http://localhost:4321/post/hello-koharu`。
+运行 `pnpm dev` 后打开 `http://localhost:4321/post/hello-beiyu`。
 
 想在浏览器里写作，在 `config/site.yaml` 中确认 `editor.enabled: true`，重启开发服务器后打开 `http://localhost:4321/editor/`。公开写作室将草稿存在当前浏览器；需要保存到博客文件时，在另一个终端运行：
 
@@ -99,18 +108,56 @@ pnpm cms
 
 打开 `http://localhost:4322`，在 CMS 中选择文章，进入同一个写作室编辑并保存。公开写作室与本地 CMS 的使用边界见[写作室指南](./docs/features/editor.md)。
 
+## 专属小站（`/someone`）
+
+给一个人建的小站：她的资料、在一起天数、纪念时间线、相册，以及和她相关的文章。
+它不是一个分类页，而是一个独立的页面，`/someone`。
+
+全部内容在 `config/site.yaml` 的 `someoneSite:` 段，改内容不用动代码：
+
+```yaml
+someoneSite:
+  enabled: true
+  name: 她
+  avatar: /img/images/16.webp
+  since: 2026-01-01 # 在一起的日子 → 「在一起 第 N 天」实时计数
+  birthday: ''
+  bio:
+    - 想对她说的话，一行一条
+  photos: # 相册，点击走全站灯箱（缩放 / 滑动 / 键盘导航）
+    - src: /img/images/1.webp
+      caption: ''
+  milestones: # 纪念日，自动按时间排序，当天高亮「今天」
+    - date: 2026-01-01
+      title: 在一起
+```
+
+### 该分类的入口全部指向小站
+
+被展示的那个分类（`homeShowcase.someoneCategory`，默认「某人」）的所有链接都会指向 `/someone`：
+
+- 文章页的分类面包屑
+- 文章卡片的分类标签
+- 分类树与分类列表页
+
+同时**不再生成** `/categories/<该分类>` 列表页 —— 小站已经列了同样的文章，还带她的资料；
+留着那个页面只会多一个只能手敲 URL 访问的重复内容，并进 sitemap 和搜索索引。
+
+这两条规则都挂在 `someoneSite.enabled` 上：把它改成 `false`，分类页和普通分类链接会一起恢复，不用改代码。
+嵌套分类（`<该分类>/notes`）不受影响，它们是另一个分类。
+
 ## 本地启动
 
 需要 **Node.js ≥ 22.20.0** 和 **pnpm 10.28.2**（以 [package.json](./package.json) 为准）。
 
 ```bash
-git clone https://github.com/cosZone/astro-koharu.git
-cd astro-koharu
+git clone https://github.com/BeiYu23/blog-framwork.git
+cd blog-framwork
 pnpm install
 pnpm dev
 ```
 
-访问 `http://localhost:4321`。根目录 workspace 同时安装主站和 CMS 的依赖，共用一份 lockfile；仅安装主站可用 `pnpm --filter astro-koharu install`，仅安装 CMS 可用 `pnpm cms:install`。
+访问 `http://localhost:4321`。根目录 workspace 同时安装主站和 CMS 的依赖，共用一份 lockfile；仅安装主站可用 `pnpm --filter astro-beiyu install`，仅安装 CMS 可用 `pnpm cms:install`。
 
 接着修改 [config/site.yaml](./config/site.yaml) 中的站点名称、作者、域名、头像与导航，用自己的内容替换示例文章。配置修改后需重启开发服务器或重新构建；步骤见[快速开始](./GETTING-STARTED.md)。
 
@@ -182,7 +229,7 @@ EdgeOne Pages（Makers）等平台给的是独立域名、站点在根路径，�
 | 静态博客（默认） | 将 `dist/` 部署到 Vercel、Netlify 或静态文件服务器；Docker 使用 nginx | 无需博客后端 |
 | 碎碎念（可选） | Astro Node standalone；Docker 使用 `pnpm docker:up:dynamic` | `moments.enabled: true`、公开 `KOHARU_SUITE_URL` 与可用的 koharu-suite 服务 |
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-koharu&repository-name=astro-koharu)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-beiyu&repository-name=astro-beiyu)
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/cosZone/astro-koharu)
 
 默认 Docker 部署：
@@ -201,13 +248,13 @@ pnpm docker:up
 | 站点信息、导航、评论、音乐、动效与可选功能 | [站点配置](./config/site.yaml)与[完整使用指南](./src/content/blog/tools/astro-koharu-guide.md) |
 | 分类、系列和落款的多语言文案 | [内容翻译配置](./config/i18n-content.yaml)；翻译文章放在 `src/content/blog/<locale>/` |
 | 写作室、文章属性、CMS 原文保存 | [写作室指南](./docs/features/editor.md) |
-| 备份、还原、更新、历史链接迁移与内容生成 | [Koharu CLI 指南](./docs/guides/koharu-cli.md) |
+| 备份、还原、更新、历史链接迁移与内容生成 | [Beiyu CLI 指南](./docs/guides/beiyu-cli.md) |
 | 碎碎念频道与动态部署 | [碎碎念指南](./docs/features/moments.md)与[部署指南](./docs/overview/11-deployment-adapters.md) |
 | 参与主题开发 | [贡献指南](./CONTRIBUTING.md) |
 
 ## 使用前了解
 
-- **升级旧版本**：旧文章的 `slug` 需要迁移为 `link`。更新进程退出后、启动或构建前，运行 `pnpm koharu migrate --dry-run` 和 `pnpm koharu migrate`；详见 [CLI 迁移说明](./docs/guides/koharu-cli.md#历史内容迁移)。
+- **升级旧版本**：旧文章的 `slug` 需要迁移为 `link`。更新进程退出后、启动或构建前，运行 `pnpm beiyu migrate --dry-run` 和 `pnpm beiyu migrate`；详见 [CLI 迁移说明](./docs/guides/beiyu-cli.md#历史内容迁移)。
 - **写作室与 CMS**：公开写作室不会发布到仓库，浏览器草稿应下载备份；本地 CMS 用于本机文件管理。写作室当前界面与语法说明为中文，图片通过 URL 插入。
 - **原文与加密**：启用文章操作时，公开 Markdown 包含 frontmatter；整篇加密或含加密块的文章不提供原文。AES-256-GCM 密码只在构建时用于加密，不传给客户端；读者需自行输入密码。
 - **外部服务**：评论、音乐 API、Bangumi、Umami 和链接抓取依赖各自服务；AI 摘要、语义向量是可选生成步骤。
@@ -237,7 +284,7 @@ pnpm docker:up
 - Markdown 增强 - 链接嵌入功能 - [示例](https://blog.cosine.ren/post/my-claude-code-record-2)
   ![链接嵌入功能](https://r2.cosine.ren/i/2026/01/6804aa167fd4cf7022a9b511d52017ce.webp)
 - Markdown 增强 - 使用 [@antv/infographic](https://github.com/antvis/Infographic) 创建各种精美的信息图表。
-  [Infographic 信息图指南](https://koharu.cosine.ren/post/infographic-guide)
+  [Infographic 信息图指南](https://beiyu.cosine.ren/post/infographic-guide)
   ![信息图语法](https://r2.cosine.ren/i/2026/01/581893e18557bcb837177cb2d6fb7af7.webp)
 - 有样式的 RSS 订阅源链接 - [示例](https://blog.cosine.ren/rss.xml)
   ![RSS 订阅源链接](https://r2.cosine.ren/i/2026/01/4476f67d1acea2e0991cc70d1d3cf6a1.webp)
@@ -260,7 +307,7 @@ pnpm docker:up
 
 使用字体[寒蝉全圆体](https://chinese-font.netlify.app/zh-cn/fonts/hcqyt/ChillRoundFRegular)
 
-感谢以下项目对 astro-koharu 的开发提供的灵感及参考：
+感谢以下项目对 astro-beiyu 的开发提供的灵感及参考：
 
 - [mx-space](https://github.com/mx-space)
 - [Hexo 主题 Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/)

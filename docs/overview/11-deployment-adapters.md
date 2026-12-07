@@ -1,6 +1,6 @@
 # Deployment Adapters
 
-astro-koharu 提供两条明确分离的部署路径：默认的 **static nginx** 与启用碎碎念时使用的
+astro-beiyu 提供两条明确分离的部署路径：默认的 **static nginx** 与启用碎碎念时使用的
 **dynamic Astro Node standalone**。默认仍是纯静态站；安装或升级代码不会自动开启动态能力。
 
 ## 模式对照
@@ -169,7 +169,7 @@ docker/
 
 ## 相关文档
 
-- [Koharu 双服务部署样例](../../deploy/koharu-stack/README.md)
+- [Beiyu 双服务部署样例](../../deploy/beiyu-stack/README.md)
 - [碎碎念配置与验收](../features/moments.md)
 - [Astro 静态部署](https://docs.astro.build/en/guides/deploy/)
 - [Astro Node adapter](https://docs.astro.build/en/guides/integrations-guide/node/)

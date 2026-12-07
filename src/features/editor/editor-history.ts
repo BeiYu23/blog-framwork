@@ -2,7 +2,7 @@ import { historyField } from '@codemirror/commands';
 import { EditorState, type EditorStateConfig } from '@codemirror/state';
 
 const fields = { history: historyField };
-const key = (draftId: string) => `koharu-editor:history:v1:${draftId}`;
+const key = (draftId: string) => `beiyu-editor:history:v1:${draftId}`;
 
 export function restoreEditorHistory(
   storage: Pick<Storage, 'getItem' | 'removeItem'>,

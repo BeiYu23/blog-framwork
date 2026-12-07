@@ -1,13 +1,13 @@
-name: koharu-blog
+name: beiyu-blog
 
 x-postgres-environment: &postgres-environment
-  POSTGRES_DB: ${POSTGRES_DB:-koharu}
+  POSTGRES_DB: ${POSTGRES_DB:-beiyu}
   POSTGRES_HOST: postgres
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
   POSTGRES_PORT: 5432
-  POSTGRES_USER: ${POSTGRES_USER:-koharu}
+  POSTGRES_USER: ${POSTGRES_USER:-beiyu}
 
-x-koharu-image: &koharu-image
+x-beiyu-image: &beiyu-image
   image: ${KOHARU_IMAGE:?Set KOHARU_IMAGE to an exact released tag in .env}
 
 x-default-logging: &default-logging
@@ -20,9 +20,9 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-koharu}
+      POSTGRES_DB: ${POSTGRES_DB:-beiyu}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      POSTGRES_USER: ${POSTGRES_USER:-koharu}
+      POSTGRES_USER: ${POSTGRES_USER:-beiyu}
     healthcheck:
       test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
@@ -34,7 +34,7 @@ services:
       - postgres-data:/var/lib/postgresql
 
   suite-migrate:
-    <<: *koharu-image
+    <<: *beiyu-image
     command: [node, dist/cli.js, migrate]
     depends_on:
       postgres:
@@ -46,7 +46,7 @@ services:
     restart: 'no'
 
   suite-server:
-    <<: *koharu-image
+    <<: *beiyu-image
     command: [node, dist/cli.js, serve]
     depends_on:
       suite-migrate:
@@ -58,7 +58,7 @@ services:
       BETTER_AUTH_URL: https://${SUITE_DOMAIN:?Set SUITE_DOMAIN in .env}
       MEDIA_CACHE_ENABLED: ${MEDIA_CACHE_ENABLED:-true}
       MEDIA_CACHE_MAX_BYTES: ${MEDIA_CACHE_MAX_BYTES:-5368709120}
-      MEDIA_CACHE_ROOT: /var/lib/koharu/media-cache
+      MEDIA_CACHE_ROOT: /var/lib/beiyu/media-cache
       PORT: 3000
       PUBLIC_CORS_ORIGINS: ${PUBLIC_CORS_ORIGINS:-}
       PUBLIC_RATE_LIMIT_MAX: ${PUBLIC_RATE_LIMIT_MAX:-120}
@@ -81,10 +81,10 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     volumes:
-      - media-cache-data:/var/lib/koharu/media-cache:ro
+      - media-cache-data:/var/lib/beiyu/media-cache:ro
 
   suite-worker:
-    <<: *koharu-image
+    <<: *beiyu-image
     command: [node, dist/cli.js, worker]
     depends_on:
       suite-migrate:
@@ -94,7 +94,7 @@ services:
       MEDIA_CACHE_DOWNLOAD_CONCURRENCY: ${MEDIA_CACHE_DOWNLOAD_CONCURRENCY:-2}
       MEDIA_CACHE_ENABLED: ${MEDIA_CACHE_ENABLED:-true}
       MEDIA_CACHE_MAX_BYTES: ${MEDIA_CACHE_MAX_BYTES:-5368709120}
-      MEDIA_CACHE_ROOT: /var/lib/koharu/media-cache
+      MEDIA_CACHE_ROOT: /var/lib/beiyu/media-cache
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in .env}
       TELEGRAM_WORKER_CONCURRENCY: ${TELEGRAM_WORKER_CONCURRENCY:-4}
     healthcheck:
@@ -108,10 +108,10 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     volumes:
-      - media-cache-data:/var/lib/koharu/media-cache
+      - media-cache-data:/var/lib/beiyu/media-cache
 
-  astro-koharu:
-    image: astro-koharu:${ASTRO_KOHARU_VERSION:?Set ASTRO_KOHARU_VERSION in .env}
+  astro-beiyu:
+    image: astro-beiyu:${ASTRO_KOHARU_VERSION:?Set ASTRO_KOHARU_VERSION in .env}
     build:
       context: ../..
       dockerfile: docker/Dockerfile

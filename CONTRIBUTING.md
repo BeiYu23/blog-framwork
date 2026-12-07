@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢你参与 astro-koharu。功能问题与建议可以提交到 [Issues](https://github.com/cosZone/astro-koharu/issues)。
+感谢你参与 astro-beiyu。功能问题与建议可以提交到 [Issues](https://github.com/cosZone/astro-koharu/issues)。
 
 ## 开始开发
 

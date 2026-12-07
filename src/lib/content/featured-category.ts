@@ -16,6 +16,7 @@ import { encodeSlug } from '@lib/route';
 import type { BlogPost } from 'types/blog';
 import { localizedPath } from '@/i18n';
 import type { Locale } from '@/i18n/types';
+import { buildCategoryPath } from './category-path';
 
 export interface FeaturedCategory {
   /** Display name, e.g. 「某人」. */
@@ -51,7 +52,9 @@ export function buildFeaturedCategory(posts: BlogPost[], locale: Locale, limit =
 
   return {
     label: translateCategoryName(name, locale),
-    href: slug ? localizedPath(`/categories/${slug}`, locale) : undefined,
+    // buildCategoryPath already sends this category to /someone when its site is on, so the two agree
+    // without this file repeating the rule.
+    href: slug ? localizedPath(buildCategoryPath(name), locale) : undefined,
     siteHref: localizedPath('/someone', locale),
     count: matching.length,
     avatar: matching.find((post) => post.data.cover)?.data.cover ?? pickPoolCover(randomCoverPool, name),

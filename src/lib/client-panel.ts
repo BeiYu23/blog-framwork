@@ -8,8 +8,8 @@ declare module 'astro' {
 
 /** Load closed global panels on demand; the existing stores own their state. */
 const panelDirective: ClientDirective = (load, options, island) => {
-  const openEvent = `koharu:${options.value}-open`;
-  const readyEvent = `koharu:${options.value}-ready`;
+  const openEvent = `beiyu:${options.value}-open`;
+  const readyEvent = `beiyu:${options.value}-ready`;
   let disposed = false;
   let started = false;
   let generation = 0;

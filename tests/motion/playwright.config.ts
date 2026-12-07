@@ -8,7 +8,7 @@ export default defineConfig({
   testDir,
   globalSetup: path.join(testDir, 'global-setup.ts'),
   testMatch: '*.spec.ts',
-  outputDir: process.env.MOTION_OUTPUT_DIR ?? '/tmp/astro-koharu-motion-results',
+  outputDir: process.env.MOTION_OUTPUT_DIR ?? '/tmp/astro-beiyu-motion-results',
   workers: 2,
   timeout: 45_000,
   expect: { timeout: 15_000 },

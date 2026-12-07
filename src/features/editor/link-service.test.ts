@@ -30,7 +30,7 @@ test('instances reject unsafe protocols, credentials, URL parameters and mixed c
 
 test('settings persist independently from source drafts and can reset to the deployment default', () => {
   const values = new Map<string, string>();
-  values.set('koharu-editor:draft:existing', 'original');
+  values.set('beiyu-editor:draft:existing', 'original');
   const storage = {
     getItem: (key: string) => values.get(key) ?? null,
     setItem: (key: string, value: string) => {
@@ -45,8 +45,8 @@ test('settings persist independently from source drafts and can reset to the dep
   assert.equal(readOGEndpoint(storage, page), endpoint);
   saveOGEndpoint(storage, null);
   assert.equal(readOGEndpoint(storage, page), null);
-  assert.equal(values.get('koharu-editor:draft:existing'), 'original');
-  storage.setItem('koharu-editor:og-endpoint:v1', 'javascript:alert(1)');
+  assert.equal(values.get('beiyu-editor:draft:existing'), 'original');
+  storage.setItem('beiyu-editor:og-endpoint:v1', 'javascript:alert(1)');
   assert.equal(readOGEndpoint(storage, page), null);
   assert.equal(
     readOGEndpoint(

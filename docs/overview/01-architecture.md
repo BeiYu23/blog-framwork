@@ -2,7 +2,7 @@
 
 ## Astro Islands 架构理念
 
-astro-koharu 采用 Astro 的 **Islands Architecture（群岛架构）**，这是理解整个项目的核心。
+astro-beiyu 采用 Astro 的 **Islands Architecture（群岛架构）**，这是理解整个项目的核心。
 
 ### 什么是 Islands 架构？
 
@@ -33,7 +33,7 @@ Islands 架构的理念是：**页面默认是静态 HTML，只有需要交互�
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### 在 astro-koharu 中的体现
+### 在 astro-beiyu 中的体现
 
 ```typescript
 // 静态 Astro 组件 - 不产生任何 JS

@@ -1,6 +1,6 @@
 # Astro 7 升级说明
 
-astro-koharu 使用 Astro 7、Vite 8 和 Rolldown，同时继续以纯静态构建作为默认交付方式。
+astro-beiyu 使用 Astro 7、Vite 8 和 Rolldown，同时继续以纯静态构建作为默认交付方式。
 本次升级不启用 koharu-suite、Live Collections、动态路由或 Node adapter。
 
 ## 用户需要知道的变化

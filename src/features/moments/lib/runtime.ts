@@ -42,7 +42,7 @@ export async function requestKoharu<T>(operation: string, request: () => Promise
     const result = await request();
     const durationMs = Math.round(performance.now() - startedAt);
     if (durationMs > SLOW_REQUEST_MS) {
-      console.warn(`[moments] Slow Koharu request: ${operation} (${durationMs}ms)`);
+      console.warn(`[moments] Slow Beiyu request: ${operation} (${durationMs}ms)`);
     }
     return result;
   } catch (error) {
@@ -50,7 +50,7 @@ export async function requestKoharu<T>(operation: string, request: () => Promise
     const detail = isKoharuError(error)
       ? `kind=${error.kind} status=${error.status ?? '-'} code=${error.code ?? '-'}`
       : `kind=unknown name=${error instanceof Error ? error.name : typeof error}`;
-    console.error(`[moments] Koharu request failed: ${operation} (${durationMs}ms, ${detail})`);
+    console.error(`[moments] Beiyu request failed: ${operation} (${durationMs}ms, ${detail})`);
     throw error;
   }
 }

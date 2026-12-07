@@ -65,8 +65,8 @@ test('corrupt cache entries are ignored and storage quota failures do not erase 
   };
   assert.throws(() => writeDraft(full, second));
   assert.equal(readDraft(storage, first.id)?.source, first.source);
-  storage.setItem('koharu-editor:draft:two', '{invalid');
+  storage.setItem('beiyu-editor:draft:two', '{invalid');
   assert.equal(readDraft(storage, 'two'), null);
-  storage.setItem('koharu-editor:drafts:v1', '{invalid');
+  storage.setItem('beiyu-editor:drafts:v1', '{invalid');
   assert.deepEqual(listDrafts(storage), []);
 });

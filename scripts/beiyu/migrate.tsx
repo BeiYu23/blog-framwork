@@ -148,8 +148,8 @@ export function MigrateApp({
                   <Text bold color="red">
                     内容尚未完成迁移，已阻止启动或构建
                   </Text>
-                  <Text color="yellow">{'  '}先预览: pnpm koharu migrate --dry-run</Text>
-                  <Text color="yellow">{'  '}再执行: pnpm koharu migrate</Text>
+                  <Text color="yellow">{'  '}先预览: pnpm beiyu migrate --dry-run</Text>
+                  <Text color="yellow">{'  '}再执行: pnpm beiyu migrate</Text>
                 </>
               )}
             </Box>

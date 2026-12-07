@@ -28,14 +28,14 @@ export function HelpApp({ showReturnHint = false, onComplete }: HelpAppProps) {
     <Box flexDirection="column">
       <Box flexDirection="column" marginBottom={1}>
         <Text bold>用法:</Text>
-        <Text> pnpm koharu 交互式主菜单</Text>
-        <Text> pnpm koharu new 新建内容</Text>
-        <Text> pnpm koharu backup 备份博客内容和配置</Text>
-        <Text> pnpm koharu restore 从备份恢复</Text>
-        <Text> pnpm koharu generate 生成内容资产</Text>
-        <Text> pnpm koharu migrate 一键迁移历史文章数据</Text>
-        <Text> pnpm koharu clean 清理旧备份</Text>
-        <Text> pnpm koharu list 查看所有备份</Text>
+        <Text> pnpm beiyu 交互式主菜单</Text>
+        <Text> pnpm beiyu new 新建内容</Text>
+        <Text> pnpm beiyu backup 备份博客内容和配置</Text>
+        <Text> pnpm beiyu restore 从备份恢复</Text>
+        <Text> pnpm beiyu generate 生成内容资产</Text>
+        <Text> pnpm beiyu migrate 一键迁移历史文章数据</Text>
+        <Text> pnpm beiyu clean 清理旧备份</Text>
+        <Text> pnpm beiyu list 查看所有备份</Text>
       </Box>
 
       <Box flexDirection="column" marginBottom={1}>
@@ -57,10 +57,10 @@ export function HelpApp({ showReturnHint = false, onComplete }: HelpAppProps) {
 
       <Box flexDirection="column" marginBottom={1}>
         <Text bold>生成选项:</Text>
-        <Text> pnpm koharu generate lqips 生成 LQIP 占位符</Text>
-        <Text> pnpm koharu generate similarities 生成相似度向量</Text>
-        <Text> pnpm koharu generate summaries 生成 AI 摘要</Text>
-        <Text> pnpm koharu generate all 生成全部</Text>
+        <Text> pnpm beiyu generate lqips 生成 LQIP 占位符</Text>
+        <Text> pnpm beiyu generate similarities 生成相似度向量</Text>
+        <Text> pnpm beiyu generate summaries 生成 AI 摘要</Text>
+        <Text> pnpm beiyu generate all 生成全部</Text>
         <Text> --model {'<name>'} 指定 LLM 模型</Text>
         <Text> --force 强制重新生成</Text>
       </Box>
@@ -84,9 +84,9 @@ export function HelpApp({ showReturnHint = false, onComplete }: HelpAppProps) {
 
       <Box flexDirection="column" marginBottom={1}>
         <Text bold>新建选项:</Text>
-        <Text> pnpm koharu new 交互式选择内容类型</Text>
-        <Text> pnpm koharu new post 新建博客文章</Text>
-        <Text> pnpm koharu new friend 新建友情链接</Text>
+        <Text> pnpm beiyu new 交互式选择内容类型</Text>
+        <Text> pnpm beiyu new post 新建博客文章</Text>
+        <Text> pnpm beiyu new friend 新建友情链接</Text>
       </Box>
 
       <Box flexDirection="column">

@@ -5,7 +5,7 @@ import { readKoharuSuiteUrl } from './features/moments/lib/runtime';
 
 export const collections = momentsConfig.enabled
   ? {
-      koharuChannels: defineLiveCollection({
+      beiyuChannels: defineLiveCollection({
         loader: koharuChannelsLoader({ baseUrl: readKoharuSuiteUrl() }),
       }),
     }

@@ -1,5 +1,5 @@
 {
-  "name": "koharu-editor-og-runtime",
+  "name": "beiyu-editor-og-runtime",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.2",

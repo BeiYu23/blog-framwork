@@ -1,4 +1,4 @@
-const key = 'koharu-editor:og-endpoint:v1';
+const key = 'beiyu-editor:og-endpoint:v1';
 
 /** A bare instance origin uses the shared service's standard route. */
 export function normalizeOGEndpoint(input: string, pageUrl: string): string {

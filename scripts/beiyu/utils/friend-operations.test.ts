@@ -15,7 +15,7 @@ const entry = {
 };
 
 async function withConfig(content: string, run: (file: string) => Promise<void>) {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'koharu-friend-groups-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'beiyu-friend-groups-'));
   const file = path.join(dir, 'site.yaml');
   try {
     await fs.writeFile(file, content);

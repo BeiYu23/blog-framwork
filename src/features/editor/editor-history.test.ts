@@ -57,7 +57,7 @@ test('history from another draft or a changed disk source is not restored', () =
 
 test('malformed or unavailable optional history never prevents opening source', () => {
   const cache = storage();
-  cache.setItem('koharu-editor:history:v1:broken', '{bad');
+  cache.setItem('beiyu-editor:history:v1:broken', '{bad');
   assert.equal(restoreEditorHistory(cache, 'broken', '正文', { extensions: history() }), null);
   const blocked = {
     getItem: () => {

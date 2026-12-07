@@ -146,7 +146,7 @@ export function RestoreApp({
     return (
       <Box flexDirection="column">
         <Text color="yellow">没有找到备份文件</Text>
-        <Text dimColor>使用 'pnpm koharu backup' 创建备份</Text>
+        <Text dimColor>使用 'pnpm beiyu backup' 创建备份</Text>
       </Box>
     );
   }
@@ -259,7 +259,7 @@ export function RestoreApp({
                   {'  '}- {issue.file}: {issue.message}
                 </Text>
               ))}
-              <Text color="yellow">修正后运行: pnpm koharu migrate</Text>
+              <Text color="yellow">修正后运行: pnpm beiyu migrate</Text>
             </Box>
           )}
           {dryRun && migration && migration.changes.length > 0 && migration.errors.length === 0 && (
@@ -287,7 +287,7 @@ export function RestoreApp({
           {!dryRun && (
             <Box flexDirection="column" marginTop={1}>
               {manifest?.type === 'basic' && (
-                <Text color="yellow">基础备份不含生成资产；文章有变化时请运行 pnpm koharu generate all</Text>
+                <Text color="yellow">基础备份不含生成资产；文章有变化时请运行 pnpm beiyu generate all</Text>
               )}
               <Text dimColor>后续步骤:</Text>
               <Text dimColor>{'  '}1. pnpm install # 安装依赖</Text>

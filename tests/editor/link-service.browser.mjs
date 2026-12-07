@@ -131,7 +131,7 @@ try {
     const preview = page.locator('iframe[title="实际博文实时预览"]').contentFrame();
     await expect(preview.locator('.link-preview-block h3')).toContainText('来自公开实例的链接卡片');
     await expect(preview.locator('.link-preview-block p')).toContainText('跨域抓取成功');
-    assert.equal(await page.evaluate(() => localStorage.getItem('koharu-editor:og-endpoint:v1')), endpoint);
+    assert.equal(await page.evaluate(() => localStorage.getItem('beiyu-editor:og-endpoint:v1')), endpoint);
     assert.equal(await copySource(page), source, 'instance changes never alter the Markdown export');
     if (mobile) {
       const rect = await page.getByRole('button', { name: '链接预览服务' }).boundingBox();
@@ -157,7 +157,7 @@ try {
       assert.ok(submit && submit.width >= 44 && submit.height >= 44);
     }
     await page.getByRole('button', { name: '恢复默认' }).click();
-    assert.equal(await page.evaluate(() => localStorage.getItem('koharu-editor:og-endpoint:v1')), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem('beiyu-editor:og-endpoint:v1')), null);
     await open();
     await expect(page.getByLabel('实例地址')).toHaveValue(new URL('/api/editor/og', origin).href);
     await page.getByRole('button', { name: '关闭面板', exact: true }).click();

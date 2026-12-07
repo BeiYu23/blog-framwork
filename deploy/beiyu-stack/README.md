@@ -1,10 +1,10 @@
-# Koharu 双服务部署样例
+# Beiyu 双服务部署样例
 
-这是一条面向个人博客的单机部署基线：一台 Linux VPS 同时运行 astro-koharu、koharu-suite、
+这是一条面向个人博客的单机部署基线：一台 Linux VPS 同时运行 astro-beiyu、koharu-suite、
 PostgreSQL 18 和 Caddy。Caddy 为博客与 suite 两个子域名自动申请 HTTPS 证书；数据库、suite 与 Astro
 端口只在 Docker 网络内开放。
 
-> 这份样例要求已经公开发布的 astro-koharu 与 koharu-suite 精确版本。首次公开版本发布完成前，
+> 这份样例要求已经公开发布的 astro-beiyu 与 koharu-suite 精确版本。首次公开版本发布完成前，
 > `.env.example` 中的版本号只是预定值，不能据此假定 GHCR 镜像已经存在。
 
 ## 你会得到什么
@@ -19,7 +19,7 @@ Telegram public channel
                               suite server
                                     │
                                     ▼
-Browser ──HTTPS──► Caddy ─────► astro-koharu
+Browser ──HTTPS──► Caddy ─────► astro-beiyu
              └───────────────► Owner Desk / public API
 ```
 
@@ -35,7 +35,7 @@ Browser ──HTTPS──► Caddy ─────► astro-koharu
 2. 把两个 DNS `A`/`AAAA` 记录指向这台主机，例如 `blog.example.com` 与 `suite.example.com`。
 3. 放行 80 和 443；不要把 3000、4321、5432 暴露到公网。
 4. 使用 BotFather 创建一个 Bot，把它设为所有目标**公开频道**的管理员。
-5. 从 astro-koharu 的精确 Release tag checkout，并在 `config/site.yaml` 开启 Moments。
+5. 从 astro-beiyu 的精确 Release tag checkout，并在 `config/site.yaml` 开启 Moments。
 
 ```yaml
 moments:
@@ -50,8 +50,8 @@ moments:
 在仓库根目录执行：
 
 ```bash
-cp deploy/koharu-stack/.env.example deploy/koharu-stack/.env
-chmod 600 deploy/koharu-stack/.env
+cp deploy/beiyu-stack/.env.example deploy/beiyu-stack/.env
+chmod 600 deploy/beiyu-stack/.env
 ```
 
 `chmod 600` 让 `.env` 只对当前服务器用户可读写，避免同一台主机上的其他普通用户直接读取密码和 Bot token。
@@ -73,8 +73,8 @@ openssl rand -hex 32
 先让 Compose 展开并检查变量；输出可能包含 secret，不要把完整结果贴到公开位置：
 
 ```bash
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml config --quiet
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml config --quiet
 ```
 
 ## 2. 初始化 suite
@@ -82,29 +82,29 @@ docker compose --env-file deploy/koharu-stack/.env \
 拉取镜像、启动 PostgreSQL 并运行 migration：
 
 ```bash
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml pull postgres suite-migrate suite-server suite-worker caddy
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml pull postgres suite-migrate suite-server suite-worker caddy
 
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml up -d postgres
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml up -d postgres
 
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml run --rm suite-migrate
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml run --rm suite-migrate
 ```
 
 添加第一个频道。即使频道链接里只看到一段正数，Telegram Bot API 使用的 channel ID 通常仍以 `-100` 开头：
 
 ```bash
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml run --rm --no-deps suite-worker \
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml run --rm --no-deps suite-worker \
   node dist/cli.js channel add --telegram-id=-1001234567890
 ```
 
 创建唯一 Owner；命令会交互式要求输入密码：
 
 ```bash
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml run --rm --no-deps suite-server \
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml run --rm --no-deps suite-server \
   node dist/cli.js owner create --email you@example.com
 ```
 
@@ -113,8 +113,8 @@ docker compose --env-file deploy/koharu-stack/.env \
 Astro 镜像会从当前 checkout 构建，因此包含你的文章与 `config/site.yaml`：
 
 ```bash
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml up -d --build
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml up -d --build
 ```
 
 Caddy 与 Astro 不等待 suite 或数据库健康后才启动：数据库临时不可用时，博客首页和反向代理仍能启动，
@@ -123,11 +123,11 @@ Caddy 与 Astro 不等待 suite 或数据库健康后才启动：数据库临时
 第一次启动时 Caddy 需要等待 DNS 生效并申请证书。查看状态与日志：
 
 ```bash
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml ps
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml ps
 
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml logs --tail=100 caddy suite-server suite-worker astro-koharu
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml logs --tail=100 caddy suite-server suite-worker astro-beiyu
 ```
 
 ## 4. 验收
@@ -138,7 +138,7 @@ docker compose --env-file deploy/koharu-stack/.env \
 ```bash
 BLOG_DOMAIN=blog.example.com \
 SUITE_DOMAIN=suite.example.com \
-./deploy/koharu-stack/smoke.sh
+./deploy/beiyu-stack/smoke.sh
 ```
 
 如果 `config/site.yaml` 使用了自定义路径，把同一个相对路径作为参数传入，例如：
@@ -146,7 +146,7 @@ SUITE_DOMAIN=suite.example.com \
 ```bash
 BLOG_DOMAIN=blog.example.com \
 SUITE_DOMAIN=suite.example.com \
-./deploy/koharu-stack/smoke.sh life/moments
+./deploy/beiyu-stack/smoke.sh life/moments
 ```
 
 然后人工完成一次最小链路：
@@ -180,10 +180,10 @@ Astro 在服务端读取 suite API，浏览器不直接执行跨域 API 请求�
 
 ```bash
 curl --fail https://suite.example.com/readyz
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml exec suite-worker node dist/cli.js health worker
-docker compose --env-file deploy/koharu-stack/.env \
-  -f deploy/koharu-stack/compose.yaml logs --tail=100 suite-server astro-koharu
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml exec suite-worker node dist/cli.js health worker
+docker compose --env-file deploy/beiyu-stack/.env \
+  -f deploy/beiyu-stack/compose.yaml logs --tail=100 suite-server astro-beiyu
 ```
 
 首页是已构建的静态内容，suite 故障只应影响 Moments 动态区域。

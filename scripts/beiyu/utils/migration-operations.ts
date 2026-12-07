@@ -8,7 +8,7 @@ import { load } from 'js-yaml';
 import { slugify } from 'transliteration';
 
 import { isBlogContentFile } from '../../../src/lib/content/glob';
-import { DEFAULT_WORKSPACE, type KoharuWorkspace, PROJECT_ROOT } from '../constants/paths';
+import { type BeiyuWorkspace, DEFAULT_WORKSPACE, PROJECT_ROOT } from '../constants/paths';
 
 export type ContentMigrationAction = 'add-link' | 'rename-slug' | 'remove-slug';
 
@@ -36,7 +36,7 @@ export interface ContentMigrationPlan {
 
 export interface ContentMigrationOptions {
   /** 迁移的目标工作区，默认当前项目 */
-  workspace?: KoharuWorkspace;
+  workspace?: BeiyuWorkspace;
   /** 覆盖 workspace 的内容目录（还原流程指向暂存副本） */
   contentDir?: string;
   /** 覆盖 workspace 的站点配置路径 */
@@ -478,7 +478,7 @@ function writeFileAtomically(filePath: string, expected: string, replacement: st
     throw new Error(`${displayPath(filePath)} 在扫描后发生变化，请重新运行迁移`);
   }
 
-  const tempPath = path.join(path.dirname(filePath), `.koharu-migrate-${process.pid}-${randomBytes(6).toString('hex')}.tmp`);
+  const tempPath = path.join(path.dirname(filePath), `.beiyu-migrate-${process.pid}-${randomBytes(6).toString('hex')}.tmp`);
   let tempHandle: number | null = null;
 
   try {

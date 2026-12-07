@@ -24,7 +24,7 @@ try {
       (message) => {
         document
           .querySelector('iframe[title="实际博文实时预览"]')
-          .contentWindow.postMessage({ type: 'koharu-preview-source', mode: 'body', ...message }, location.origin);
+          .contentWindow.postMessage({ type: 'beiyu-preview-source', mode: 'body', ...message }, location.origin);
       },
       { source, ogEndpoint },
     );

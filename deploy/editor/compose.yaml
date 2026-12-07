@@ -1,8 +1,8 @@
-name: koharu-editor
+name: beiyu-editor
 
 services:
   blog:
-    image: astro-koharu-editor-static:local
+    image: astro-beiyu-editor-static:local
     build:
       context: ../..
       dockerfile: docker/Dockerfile
@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   editor-og:
-    image: koharu-editor-og:local
+    image: beiyu-editor-og:local
     build:
       context: ../..
       dockerfile: deploy/editor/Dockerfile

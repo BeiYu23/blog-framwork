@@ -1,7 +1,7 @@
 // Backward-compatible alias for the content migration command.
 // Usage: pnpm save-slugs [--dry-run]
 
-import { runContentMigration } from './koharu/utils/migration-operations.js';
+import { runContentMigration } from './beiyu/utils/migration-operations.js';
 
 const dryRun = process.argv.includes('--dry-run');
 const plan = runContentMigration({ dryRun });

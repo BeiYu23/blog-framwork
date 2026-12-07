@@ -15,7 +15,7 @@ test('password posts never expose their source', () => {
 });
 
 test('posts with encrypted blocks never expose their source', () => {
-  const block = ['正文', '', ':::encrypted{password="koharu"}', '秘密', ':::'].join('\n');
+  const block = ['正文', '', ':::encrypted{password="beiyu"}', '秘密', ':::'].join('\n');
   assert.equal(isPostSourcePublic({}, block, false), false);
   assert.equal(isPostSourcePublic({}, '  ::::encrypted{password="x"}\n:::', true), false);
   assert.equal(isPostSourcePublic({}, '提到 :::encrypted 语法的正文', true), true);

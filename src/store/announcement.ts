@@ -30,10 +30,10 @@ export const announcementListOpen = atom<boolean>(false);
 
 if (typeof window !== 'undefined') {
   const notifyPanel = () => {
-    if (announcementListOpen.get()) window.dispatchEvent(new Event('koharu:announcement-open'));
+    if (announcementListOpen.get()) window.dispatchEvent(new Event('beiyu:announcement-open'));
   };
   announcementListOpen.listen(notifyPanel);
-  window.addEventListener('koharu:announcement-ready', notifyPanel);
+  window.addEventListener('beiyu:announcement-ready', notifyPanel);
 }
 
 /**
@@ -126,7 +126,7 @@ export function openAnnouncementList(): void {
   announcementListOpen.set(true);
   // A previous import may have failed while the store remained open. Every
   // explicit click must still reach the lazy owner so Astro can retry it.
-  if (wasOpen && typeof window !== 'undefined') window.dispatchEvent(new Event('koharu:announcement-open'));
+  if (wasOpen && typeof window !== 'undefined') window.dispatchEvent(new Event('beiyu:announcement-open'));
 }
 
 /**

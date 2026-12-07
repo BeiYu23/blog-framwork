@@ -1,5 +1,5 @@
 ---
-title: 开始使用 astro-koharu
+title: 开始使用 astro-beiyu
 link: life/getting-started
 date: 2026-01-01 09:00:00
 categories:

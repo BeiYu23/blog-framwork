@@ -16,8 +16,8 @@
       "similarity": 0.478
     },
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.449
     },
     {
@@ -28,8 +28,8 @@
   ],
   "getting-started": [
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.752
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "slug": "astro-6-migration",
-      "title": "从 Astro 5 到 Astro 6：astro-koharu 的一次完整迁移实录",
+      "title": "从 Astro 5 到 Astro 6：astro-beiyu 的一次完整迁移实录",
       "similarity": 0.576
     },
     {
@@ -53,10 +53,10 @@
       "similarity": 0.513
     }
   ],
-  "astro-koharu-guide": [
+  "astro-beiyu-guide": [
     {
       "slug": "getting-started",
-      "title": "欢迎使用 astro-koharu",
+      "title": "欢迎使用 astro-beiyu",
       "similarity": 0.752
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "slug": "astro-6-migration",
-      "title": "从 Astro 5 到 Astro 6：astro-koharu 的一次完整迁移实录",
+      "title": "从 Astro 5 到 Astro 6：astro-beiyu 的一次完整迁移实录",
       "similarity": 0.583
     },
     {
@@ -87,8 +87,8 @@
       "similarity": 0.564
     },
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.561
     },
     {
@@ -98,12 +98,12 @@
     },
     {
       "slug": "getting-started",
-      "title": "欢迎使用 astro-koharu",
+      "title": "欢迎使用 astro-beiyu",
       "similarity": 0.513
     },
     {
       "slug": "astro-6-migration",
-      "title": "从 Astro 5 到 Astro 6：astro-koharu 的一次完整迁移实录",
+      "title": "从 Astro 5 到 Astro 6：astro-beiyu 的一次完整迁移实录",
       "similarity": 0.467
     }
   ],
@@ -136,13 +136,13 @@
   ],
   "markdown-features": [
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.735
     },
     {
       "slug": "getting-started",
-      "title": "欢迎使用 astro-koharu",
+      "title": "欢迎使用 astro-beiyu",
       "similarity": 0.649
     },
     {
@@ -183,8 +183,8 @@
       "similarity": 0.477
     },
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.455
     }
   ],
@@ -222,8 +222,8 @@
       "similarity": 0.529
     },
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.527
     },
     {
@@ -244,13 +244,13 @@
   ],
   "theme-customization": [
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.7
     },
     {
       "slug": "getting-started",
-      "title": "欢迎使用 astro-koharu",
+      "title": "欢迎使用 astro-beiyu",
       "similarity": 0.675
     },
     {
@@ -271,8 +271,8 @@
   ],
   "infographic-guide": [
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.501
     },
     {
@@ -298,13 +298,13 @@
   ],
   "astro-6-migration": [
     {
-      "slug": "astro-koharu-guide",
-      "title": "astro-koharu 使用指南",
+      "slug": "astro-beiyu-guide",
+      "title": "astro-beiyu 使用指南",
       "similarity": 0.583
     },
     {
       "slug": "getting-started",
-      "title": "欢迎使用 astro-koharu",
+      "title": "欢迎使用 astro-beiyu",
       "similarity": 0.576
     },
     {

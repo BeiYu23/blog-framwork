@@ -148,10 +148,10 @@ const { html, contentId, collapsible = true, emptyLabel, expandLabel, collapseLa
       };
 
       // Restore collapsed tabindex values before spoiler replacement copies attributes.
-      this.addEventListener('koharu:before-spoiler-replace', () => this.restoreCollapsedInteractions(), {
+      this.addEventListener('beiyu:before-spoiler-replace', () => this.restoreCollapsedInteractions(), {
         signal: this.lifecycleController.signal,
       });
-      this.addEventListener('koharu:spoiler-replaced', scheduleUpdate, {
+      this.addEventListener('beiyu:spoiler-replaced', scheduleUpdate, {
         signal: this.lifecycleController.signal,
       });
 

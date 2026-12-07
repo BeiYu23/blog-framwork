@@ -1,6 +1,6 @@
 # 快速开始
 
-欢迎使用 astro-koharu 博客主题！本文档将帮助你在 5 分钟内启动你的博客。
+欢迎使用 astro-beiyu 博客主题！本文档将帮助你在 5 分钟内启动你的博客。
 
 ## 1. 环境准备
 
@@ -21,7 +21,7 @@ npm install -g pnpm
 ```bash
 # 方式一：克隆仓库
 git clone https://github.com/cosZone/astro-koharu.git
-cd astro-koharu
+cd astro-beiyu
 
 # 方式二：使用 GitHub 模板（推荐）
 # 点击仓库页面的 "Use this template" 按钮
@@ -144,7 +144,7 @@ categories:
 
 ### Vercel 一键部署（推荐）
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-koharu&repository-name=astro-koharu)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-beiyu&repository-name=astro-beiyu)
 
 1. 点击上方按钮
 2. 登录 GitHub 账号
@@ -175,7 +175,7 @@ open http://localhost:4321
 
 ```bash
 # 添加新图片/文章后，先本地运行：
-pnpm koharu generate all
+pnpm beiyu generate all
 
 # 然后提交更改
 git add src/assets/*.json
@@ -254,17 +254,17 @@ bgm:
 
 ### 内容生成（可选）
 
-使用 Koharu CLI 生成内容资产：
+使用 Beiyu CLI 生成内容资产：
 
 ```bash
 # 交互式选择生成类型
-pnpm koharu generate
+pnpm beiyu generate
 
 # 或直接指定类型
-pnpm koharu generate lqips        # 生成 LQIP 图片占位符，提升加载体验
-pnpm koharu generate similarities # 生成语义相似度向量，推荐相关文章
-pnpm koharu generate summaries    # 生成 AI 摘要
-pnpm koharu generate all          # 生成全部
+pnpm beiyu generate lqips        # 生成 LQIP 图片占位符，提升加载体验
+pnpm beiyu generate similarities # 生成语义相似度向量，推荐相关文章
+pnpm beiyu generate summaries    # 生成 AI 摘要
+pnpm beiyu generate all          # 生成全部
 ```
 
 ## 常用命令
@@ -275,14 +275,14 @@ pnpm koharu generate all          # 生成全部
 | `pnpm build`                | 构建生产版本                       |
 | `pnpm preview`              | 预览生产构建                       |
 | `pnpm lint`                 | 代码检查                           |
-| `pnpm koharu`               | 交互式 CLI 菜单                    |
-| `pnpm koharu backup`        | 备份博客内容（--full 完整备份）    |
-| `pnpm koharu restore`       | 从备份恢复（--latest 还原最新）    |
-| `pnpm koharu update`        | 更新主题（--check, --clean, --rebase 等）|
-| `pnpm koharu migrate`       | 迁移历史文章链接（--dry-run 预览） |
-| `pnpm koharu generate`      | 生成内容资产                       |
-| `pnpm koharu clean`         | 清理旧备份（--keep N 保留 N 个）   |
-| `pnpm koharu list`          | 查看所有备份                       |
+| `pnpm beiyu`               | 交互式 CLI 菜单                    |
+| `pnpm beiyu backup`        | 备份博客内容（--full 完整备份）    |
+| `pnpm beiyu restore`       | 从备份恢复（--latest 还原最新）    |
+| `pnpm beiyu update`        | 更新主题（--check, --clean, --rebase 等）|
+| `pnpm beiyu migrate`       | 迁移历史文章链接（--dry-run 预览） |
+| `pnpm beiyu generate`      | 生成内容资产                       |
+| `pnpm beiyu clean`         | 清理旧备份（--keep N 保留 N 个）   |
+| `pnpm beiyu list`          | 查看所有备份                       |
 
 ## 7. 更新主题
 
@@ -290,38 +290,38 @@ pnpm koharu generate all          # 生成全部
 
 ### 使用 CLI 更新（推荐）
 
-使用 Koharu CLI 一键更新主题，自动完成备份 → 拉取 → 合并 → 安装依赖的全流程：
+使用 Beiyu CLI 一键更新主题，自动完成备份 → 拉取 → 合并 → 安装依赖的全流程：
 
 ```bash
 # 完整更新流程（默认会先备份）
-pnpm koharu update
+pnpm beiyu update
 
 # 仅检查是否有更新
-pnpm koharu update --check
+pnpm beiyu update --check
 
 # 跳过备份直接更新
-pnpm koharu update --skip-backup
+pnpm beiyu update --skip-backup
 
 # clean 模式（零冲突，适合首次迁移或冲突较多时）
-pnpm koharu update --clean
+pnpm beiyu update --clean
 
 # rebase 模式（重写历史，适合熟悉 git 的用户）
-pnpm koharu update --rebase
+pnpm beiyu update --rebase
 
 # 预览操作（不实际执行）
-pnpm koharu update --dry-run
+pnpm beiyu update --dry-run
 
 # 更新到指定版本
-pnpm koharu update --tag v2.1.0
+pnpm beiyu update --tag v2.1.0
 ```
 
 **三种更新模式：**
 
 | 模式 | 命令 | 适合场景 | 备份 |
 |------|------|---------|------|
-| **默认** | `pnpm koharu update` | 日常更新 | 可选 |
-| **Clean** | `pnpm koharu update --clean` | 首次迁移、冲突较多 | 强制 |
-| **Rebase** | `pnpm koharu update --rebase` | 熟悉 git 的用户 | 强制 |
+| **默认** | `pnpm beiyu update` | 日常更新 | 可选 |
+| **Clean** | `pnpm beiyu update --clean` | 首次迁移、冲突较多 | 强制 |
+| **Rebase** | `pnpm beiyu update --rebase` | 熟悉 git 的用户 | 强制 |
 
 - **默认模式**：使用 `git merge` 合并上游更新。用户内容（博客文章、配置等）冲突会自动保留本地版本，仅主题文件冲突需手动解决。
 - **Clean 模式**：用上游最新版本替换所有主题文件，再从备份还原你的用户内容，实现零冲突。**注意：你对主题文件的自定义修改不会被保留。**
@@ -339,18 +339,18 @@ pnpm koharu update --tag v2.1.0
 7. 安装依赖
 
 升级到包含 Astro 6 的版本后，必须在启动开发服务器或构建前运行一次内容迁移。从旧版升级时，请等
-`pnpm koharu update` 的旧 CLI 进程完全退出后，再执行下面的新命令。正式迁移会先创建基础备份，且可重复执行：
+`pnpm beiyu update` 的旧 CLI 进程完全退出后，再执行下面的新命令。正式迁移会先创建基础备份，且可重复执行：
 
 ```bash
 # 先检查需要修改的文章
-pnpm koharu migrate --dry-run
+pnpm beiyu migrate --dry-run
 
 # 自动备份并执行迁移
-pnpm koharu migrate
+pnpm beiyu migrate
 ```
 
 已有 `link` 不会被改写；历史 `slug` 会转换为 `link`；缺少两者的文章会按原文件路径补充稳定链接。重复链接或无法安全处理的
-frontmatter 会阻止整个迁移，避免只改一半。使用 `pnpm koharu restore` 还原旧备份时会自动执行同一迁移。
+frontmatter 会阻止整个迁移，避免只改一半。使用 `pnpm beiyu restore` 还原旧备份时会自动执行同一迁移。
 `pnpm dev` 和 `pnpm build` 会先执行只读迁移检查；如果仍有待迁移内容，命令会停止并给出上述指引，不会修改文章。
 
 如果遇到合并冲突，CLI 会显示冲突文件列表并提供解决指引。用户内容的冲突会被自动解决（保留本地版本）。
@@ -361,7 +361,7 @@ frontmatter 会阻止整个迁移，避免只改一半。使用 `pnpm koharu res
 
 ```bash
 # 1. 先备份你的个人内容
-pnpm koharu backup --full
+pnpm beiyu backup --full
 
 # 2. 添加上游仓库（只需执行一次）
 git remote add upstream https://github.com/cosZone/astro-koharu.git
@@ -376,7 +376,7 @@ git merge upstream/main
 pnpm install
 
 # 6. 迁移历史文章链接（可先加 --dry-run 预览）
-pnpm koharu migrate
+pnpm beiyu migrate
 
 # 7. 测试是否正常
 pnpm dev
@@ -388,13 +388,13 @@ pnpm dev
 
 ```bash
 # 查看所有备份
-pnpm koharu list
+pnpm beiyu list
 
 # 预览将要还原的文件
-pnpm koharu restore --dry-run
+pnpm beiyu restore --dry-run
 
 # 还原最新备份
-pnpm koharu restore --latest
+pnpm beiyu restore --latest
 ```
 
 ### 更新后检查

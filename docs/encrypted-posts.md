@@ -118,7 +118,7 @@ description: "记一件不想公开的事"
 ## 构建时自动重新加密
 
 ```json
-"build": "pnpm generate:taxonomy && pnpm encrypt-post --all && pnpm koharu migrate --check && astro build"
+"build": "pnpm generate:taxonomy && pnpm encrypt-post --all && pnpm beiyu migrate --check && astro build"
 ```
 
 改了 vault 里的明文，`pnpm build` 会自动重新生成密文，不会忘记同步。

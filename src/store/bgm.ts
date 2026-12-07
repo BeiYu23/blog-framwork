@@ -9,10 +9,10 @@ export const $bgmPanelOpen = atom(false);
 
 if (typeof window !== 'undefined') {
   const notifyPanel = () => {
-    if ($bgmPanelOpen.get()) window.dispatchEvent(new Event('koharu:bgm-open'));
+    if ($bgmPanelOpen.get()) window.dispatchEvent(new Event('beiyu:bgm-open'));
   };
   $bgmPanelOpen.listen(notifyPanel);
-  window.addEventListener('koharu:bgm-ready', notifyPanel);
+  window.addEventListener('beiyu:bgm-ready', notifyPanel);
 }
 
 export function toggleBgmPanel() {

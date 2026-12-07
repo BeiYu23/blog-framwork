@@ -7,7 +7,7 @@ const baseURL = process.env.TOC_BASE_URL ?? 'http://127.0.0.1:4353';
 export default defineConfig({
   testDir: path.dirname(fileURLToPath(import.meta.url)),
   testMatch: '*.spec.ts',
-  outputDir: process.env.TOC_OUTPUT_DIR ?? '/tmp/astro-koharu-toc-results',
+  outputDir: process.env.TOC_OUTPUT_DIR ?? '/tmp/astro-beiyu-toc-results',
   workers: 2,
   timeout: 45_000,
   expect: { timeout: 10_000 },

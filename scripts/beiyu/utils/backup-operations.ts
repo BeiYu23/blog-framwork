@@ -6,8 +6,8 @@ import {
   BACKUP_ITEMS,
   BACKUP_SCHEMA_VERSION,
   type BackupItem,
+  type BeiyuWorkspace,
   DEFAULT_WORKSPACE,
-  type KoharuWorkspace,
   MANIFEST_NAME,
 } from '../constants';
 import { tarCreate } from './tar';
@@ -75,7 +75,7 @@ function validateBackupTree(sourcePath: string, itemSource: string): void {
 export function runBackup(
   isFullBackup: boolean,
   onProgress?: (results: BackupResult[]) => void,
-  workspace: KoharuWorkspace = DEFAULT_WORKSPACE,
+  workspace: BeiyuWorkspace = DEFAULT_WORKSPACE,
 ): BackupOutput {
   const { root, backupDir } = workspace;
   fs.mkdirSync(backupDir, { recursive: true, mode: 0o700 });

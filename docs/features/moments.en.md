@@ -7,7 +7,7 @@ read `KOHARU_SUITE_URL`, or register Moments routes.
 
 ## Enable Moments
 
-First expose koharu-suite through a public HTTPS origin reachable by both browsers and the astro-koharu Node
+First expose koharu-suite through a public HTTPS origin reachable by both browsers and the astro-beiyu Node
 container. Never put an admin token, database credentials, or a Docker-only hostname in this URL.
 
 Enable the feature in `config/site.yaml`:

@@ -94,7 +94,7 @@ const requestPage: RequestPage = async (url, addresses, signal) => {
       redirect: 'manual',
       signal,
       headers: {
-        'User-Agent': 'Koharu-LinkPreview/1.0',
+        'User-Agent': 'Beiyu-LinkPreview/1.0',
         Accept: 'text/html,application/xhtml+xml',
         'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
       },

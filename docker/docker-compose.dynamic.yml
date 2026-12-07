@@ -2,8 +2,8 @@
 # Run from the repository root with `pnpm docker:up:dynamic`.
 
 services:
-  astro-koharu:
-    image: astro-koharu:dynamic
+  astro-beiyu:
+    image: astro-beiyu:dynamic
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -24,8 +24,8 @@ services:
       start_period: 5s
       retries: 3
     networks:
-      - astro-koharu-network
+      - astro-beiyu-network
 
 networks:
-  astro-koharu-network:
+  astro-beiyu-network:
     driver: bridge

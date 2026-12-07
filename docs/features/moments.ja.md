@@ -6,7 +6,7 @@
 
 ## 有効化
 
-まず、ブラウザーと astro-koharu の Node コンテナの両方から到達できる公開 HTTPS origin で
+まず、ブラウザーと astro-beiyu の Node コンテナの両方から到達できる公開 HTTPS origin で
 koharu-suite を提供してください。管理 token、データベース認証情報、Docker 内だけのホスト名は指定しないでください。
 
 `config/site.yaml` で有効にします：

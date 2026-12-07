@@ -237,7 +237,7 @@ function createPrivateArchiveSnapshot(
   backupDir: string,
 ): { path: string; sourcePath: string; cleanup: () => void } {
   const resolved = validateBackupPath(filePath, backupDir);
-  const snapshotDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astro-koharu-backup-snapshot-'));
+  const snapshotDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astro-beiyu-backup-snapshot-'));
   const snapshotPath = path.join(snapshotDir, 'archive.tar.gz');
   let sourceHandle: number | null = null;
   let snapshotHandle: number | null = null;

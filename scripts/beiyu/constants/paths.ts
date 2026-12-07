@@ -16,7 +16,7 @@ export const SITE_CONFIG_PATH = path.join(PROJECT_ROOT, 'config/site.yaml');
 export const BLOG_CONTENT_PATH = path.join(PROJECT_ROOT, 'src/content/blog');
 
 /** Every root-relative location the backup/restore/migrate operations touch. */
-export interface KoharuWorkspace {
+export interface BeiyuWorkspace {
   root: string;
   backupDir: string;
   contentDir: string;
@@ -24,7 +24,7 @@ export interface KoharuWorkspace {
 }
 
 /** Derive a workspace from a project root; tests use a temporary root instead of the real project. */
-export function createWorkspace(root: string): KoharuWorkspace {
+export function createWorkspace(root: string): BeiyuWorkspace {
   const resolvedRoot = path.resolve(root);
   return {
     root: resolvedRoot,

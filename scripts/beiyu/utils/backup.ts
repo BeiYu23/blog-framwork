@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { BACKUP_FILE_EXTENSION, DEFAULT_WORKSPACE, type KoharuWorkspace } from '../constants';
+import { BACKUP_FILE_EXTENSION, type BeiyuWorkspace, DEFAULT_WORKSPACE } from '../constants';
 import { formatSize } from './format';
 import { tarExtractManifest } from './tar';
 import { validateBackupArchive } from './validation';
@@ -36,7 +36,7 @@ export function parseBackupManifest(manifest: string): { type: string; timestamp
 /**
  * 获取备份列表
  */
-export function getBackupList(workspace: KoharuWorkspace = DEFAULT_WORKSPACE): BackupInfo[] {
+export function getBackupList(workspace: BeiyuWorkspace = DEFAULT_WORKSPACE): BackupInfo[] {
   const { backupDir } = workspace;
   if (!fs.existsSync(backupDir)) {
     return [];
@@ -66,7 +66,7 @@ export function getBackupList(workspace: KoharuWorkspace = DEFAULT_WORKSPACE): B
 }
 
 /** Return only archives that are safe to offer in the restore picker. */
-export function getRestorableBackupList(workspace: KoharuWorkspace = DEFAULT_WORKSPACE): BackupInfo[] {
+export function getRestorableBackupList(workspace: BeiyuWorkspace = DEFAULT_WORKSPACE): BackupInfo[] {
   return getBackupList(workspace).filter((backup) => {
     try {
       validateBackupArchive(backup.path, workspace.backupDir);

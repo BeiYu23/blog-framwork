@@ -2,7 +2,7 @@
 
 ## 概述
 
-astro-beiyu 使用 **Tailwind CSS 4.x** 作为样式框架，结合**设计令牌系统**实现一致的视觉设计。
+astro-fantwo 使用 **Tailwind CSS 4.x** 作为样式框架，结合**设计令牌系统**实现一致的视觉设计。
 
 ### 样式系统架构
 

@@ -7,7 +7,7 @@ const baseURL = process.env.LIGHTBOX_BASE_URL ?? 'http://127.0.0.1:4347';
 export default defineConfig({
   testDir: path.dirname(fileURLToPath(import.meta.url)),
   testMatch: '*.spec.ts',
-  outputDir: process.env.LIGHTBOX_OUTPUT_DIR ?? '/tmp/astro-beiyu-lightbox-results',
+  outputDir: process.env.LIGHTBOX_OUTPUT_DIR ?? '/tmp/astro-fantwo-lightbox-results',
   workers: 2,
   timeout: 45_000,
   expect: { timeout: 10_000 },

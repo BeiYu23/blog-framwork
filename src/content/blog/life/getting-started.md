@@ -1,5 +1,5 @@
 ---
-title: 开始使用 astro-beiyu
+title: 开始使用 astro-fantwo
 link: life/getting-started
 date: 2026-01-01 09:00:00
 categories:

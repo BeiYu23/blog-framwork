@@ -148,10 +148,10 @@ const { html, contentId, collapsible = true, emptyLabel, expandLabel, collapseLa
       };
 
       // Restore collapsed tabindex values before spoiler replacement copies attributes.
-      this.addEventListener('beiyu:before-spoiler-replace', () => this.restoreCollapsedInteractions(), {
+      this.addEventListener('fantwo:before-spoiler-replace', () => this.restoreCollapsedInteractions(), {
         signal: this.lifecycleController.signal,
       });
-      this.addEventListener('beiyu:spoiler-replaced', scheduleUpdate, {
+      this.addEventListener('fantwo:spoiler-replaced', scheduleUpdate, {
         signal: this.lifecycleController.signal,
       });
 

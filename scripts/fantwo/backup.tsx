@@ -144,7 +144,7 @@ export function BackupApp({ initialFull = false, showReturnHint = false, onCompl
             </Text>
           )}
           <Box marginTop={1}>
-            <Text dimColor>提示: 更新主题后使用 'pnpm beiyu restore' 还原备份</Text>
+            <Text dimColor>提示: 更新主题后使用 'pnpm fantwo restore' 还原备份</Text>
           </Box>
           {showReturnHint && (
             <Box marginTop={1}>

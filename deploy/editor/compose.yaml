@@ -1,8 +1,8 @@
-name: beiyu-editor
+name: fantwo-editor
 
 services:
   blog:
-    image: astro-beiyu-editor-static:local
+    image: astro-fantwo-editor-static:local
     build:
       context: ../..
       dockerfile: docker/Dockerfile
@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   editor-og:
-    image: beiyu-editor-og:local
+    image: fantwo-editor-og:local
     build:
       context: ../..
       dockerfile: deploy/editor/Dockerfile

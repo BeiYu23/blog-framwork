@@ -8,7 +8,7 @@ import { CONTENT_DIR } from '../lib/paths';
 import { sourceReadHandler, sourceWriteHandler } from './source';
 
 async function fixture() {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'beiyu-cms-source-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'fantwo-cms-source-'));
   const contentRoot = path.join(root, CONTENT_DIR);
   await fs.mkdir(contentRoot, { recursive: true });
   const app = new Hono<{ Variables: { projectRoot: string } }>();

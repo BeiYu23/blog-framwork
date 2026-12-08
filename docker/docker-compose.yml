@@ -1,5 +1,5 @@
 # =============================================================================
-# Docker Compose for astro-beiyu
+# Docker Compose for astro-fantwo
 # =============================================================================
 # Usage:
 #   1. Copy ../.env.example to ../.env and fill in your values
@@ -12,8 +12,8 @@
 # =============================================================================
 
 services:
-  astro-beiyu:
-    image: astro-beiyu:latest
+  astro-fantwo:
+    image: astro-fantwo:latest
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -27,8 +27,8 @@ services:
       start_period: 5s
       retries: 3
     networks:
-      - astro-beiyu-network
+      - astro-fantwo-network
 
 networks:
-  astro-beiyu-network:
+  astro-fantwo-network:
     driver: bridge

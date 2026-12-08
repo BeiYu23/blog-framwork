@@ -11,9 +11,9 @@ const message = {
   channel,
   content: {
     kind: 'text',
-    text: 'Fixture hello from Beiyu Suite\nSafe linked article',
+    text: 'Fixture hello from Fantwo Suite\nSafe linked article',
     html:
-      'Fixture hello from <strong>Beiyu Suite</strong>\n' +
+      'Fixture hello from <strong>Fantwo Suite</strong>\n' +
       '<a href="https://example.com/search-rich-text" onclick="alert(1)">Safe linked article</a>',
     entities: [],
   },

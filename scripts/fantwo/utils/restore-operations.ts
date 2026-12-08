@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { type BackupItem, type BeiyuWorkspace, DEFAULT_WORKSPACE } from '../constants';
+import { type BackupItem, DEFAULT_WORKSPACE, type FantwoWorkspace } from '../constants';
 import { type ContentMigrationPlan, runContentMigration } from './migration-operations';
 import { tarExtract } from './tar';
 import { type ValidatedBackupArchive, withValidatedBackupArchiveSnapshot } from './validation';
@@ -29,7 +29,7 @@ export interface RestoreOutput {
 
 export interface RestoreOptions {
   /** 还原的目标工作区，默认当前项目 */
-  workspace?: BeiyuWorkspace;
+  workspace?: FantwoWorkspace;
 }
 
 interface RestoreItemPaths {
@@ -299,7 +299,7 @@ function extractValidatedBackupSnapshot(backupPath: string, tempDir: string, bac
 export function getRestorePreview(backupPath: string, options: RestoreOptions = {}): RestorePreview {
   const workspace = options.workspace ?? DEFAULT_WORKSPACE;
   const projectRoot = workspace.root;
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astro-beiyu-restore-preview-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astro-fantwo-restore-preview-'));
 
   try {
     const validated = extractValidatedBackupSnapshot(backupPath, tempDir, workspace.backupDir);
@@ -333,7 +333,7 @@ export function getRestorePreview(backupPath: string, options: RestoreOptions = 
 export function restoreBackup(backupPath: string, options: RestoreOptions = {}): RestoreOutput {
   const workspace = options.workspace ?? DEFAULT_WORKSPACE;
   const projectRoot = workspace.root;
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astro-beiyu-restore-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'astro-fantwo-restore-'));
   let transactionDir: string | null = null;
   let preserveTransaction = false;
 
@@ -349,7 +349,7 @@ export function restoreBackup(backupPath: string, options: RestoreOptions = {}):
     });
     if (restoreItems.length === 0) return { restoredFiles: [], migration: null };
 
-    const activeTransactionDir = fs.mkdtempSync(path.join(projectRoot, '.beiyu-restore-'));
+    const activeTransactionDir = fs.mkdtempSync(path.join(projectRoot, '.fantwo-restore-'));
     transactionDir = activeTransactionDir;
     fs.chmodSync(activeTransactionDir, 0o700);
     const candidates = restoreItems.map((restoreItem) => createRestoreCandidate(activeTransactionDir, restoreItem));

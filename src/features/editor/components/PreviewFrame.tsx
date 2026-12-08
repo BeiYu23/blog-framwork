@@ -17,8 +17,8 @@ export default function PreviewFrame({ source, mode = 'body', example = false, o
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow || event.origin !== window.location.origin) return;
-      if (event.data?.type === 'beiyu-preview-ready') setReady(true);
-      if (event.data?.type === 'beiyu-preview-result') {
+      if (event.data?.type === 'fantwo-preview-ready') setReady(true);
+      if (event.data?.type === 'fantwo-preview-result') {
         setError(event.data.error ?? '');
         if (example && typeof event.data.height === 'number' && frame.current)
           frame.current.style.height = `${Math.min(720, Math.max(120, event.data.height))}px`;
@@ -34,7 +34,7 @@ export default function PreviewFrame({ source, mode = 'body', example = false, o
       // Keep the caller frame: WebKit tail calls can misattribute the postMessage source.
       frame.current?.contentWindow?.postMessage(
         {
-          type: 'beiyu-preview-source',
+          type: 'fantwo-preview-source',
           source,
           mode,
           ogEndpoint,

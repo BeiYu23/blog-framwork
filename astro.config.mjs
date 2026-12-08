@@ -37,6 +37,7 @@ import { rehypeShokaAttrs } from './src/lib/markdown/rehype-shoka-attrs.ts';
 import { remarkEncryptedDirective } from './src/lib/markdown/remark-encrypted-directive.ts';
 import { remarkLinkEmbed } from './src/lib/markdown/remark-link-embed.ts';
 import { remarkLiteralDirectives } from './src/lib/markdown/remark-literal-directives.ts';
+import { remarkPrivateImageDirective } from './src/lib/markdown/remark-private-image-directive.ts';
 import { remarkIns, remarkMark } from './src/lib/markdown/remark-shoka-effects.ts';
 import { remarkShokaPreprocess } from './src/lib/markdown/remark-shoka-preprocess.ts';
 import { remarkShokaRuby } from './src/lib/markdown/remark-shoka-ruby.ts';
@@ -255,6 +256,8 @@ if (contentConfig.enableShokaContainers || contentConfig.enableShokaHexoTags || 
       enableSuperSub: contentConfig.enableShokaEffects,
       enableMath: contentConfig.enableMath,
       enableEncryptedBlock: contentConfig.enableEncryptedBlock,
+      // `:::private-image` is a directive too, so the re-parse pipeline must know it.
+      enablePrivateImage: true,
     },
   ]);
 }
@@ -269,9 +272,14 @@ if (contentConfig.enableShokaEffects) {
 // Encrypted block: remarkDirective is registered in BOTH places —
 // here for the main Astro pipeline (when remarkShokaPreprocess skips re-parse),
 // and inside remarkShokaPreprocess's re-parse pipeline (when it does re-parse).
+// Directives are registered once for the main pipeline (when remarkShokaPreprocess skips re-parse),
+// and inside remarkShokaPreprocess's re-parse pipeline (when it does re-parse). Registering the
+// parser twice here is harmless — the second attach is a no-op — but the converters must each be
+// attached once, or the second registration of the parser would reset the ones before it.
 if (contentConfig.enableEncryptedBlock) {
   remarkPlugins.push(remarkDirective, remarkLiteralDirectives, remarkEncryptedDirective);
 }
+remarkPlugins.push(remarkPrivateImageDirective);
 // Link embed is always on (existing feature)
 remarkPlugins.push([
   remarkLinkEmbed,
@@ -304,8 +312,14 @@ if (contentConfig.enableMath) rehypePlugins.push(rehypeKatex);
 // Encrypted block/post MUST be last rehype plugins — encrypt fully-rendered children
 if (contentConfig.enableEncryptedBlock) {
   rehypePlugins.push(rehypeEncryptedBlock);
-  rehypePlugins.push(rehypeEncryptedPost);
 }
+
+/*
+  Whole-post encryption must stay last: it serializes whatever is in the tree at this point, so any
+  plugin that adds markup has to run before it. The private-image figure is handled in remark, which
+  is why it needs no entry here.
+*/
+rehypePlugins.push(rehypeEncryptedPost);
 
 // Shiki transformers
 const shikiTransformers = [];

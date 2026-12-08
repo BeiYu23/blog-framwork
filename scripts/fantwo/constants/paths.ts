@@ -16,7 +16,7 @@ export const SITE_CONFIG_PATH = path.join(PROJECT_ROOT, 'config/site.yaml');
 export const BLOG_CONTENT_PATH = path.join(PROJECT_ROOT, 'src/content/blog');
 
 /** Every root-relative location the backup/restore/migrate operations touch. */
-export interface BeiyuWorkspace {
+export interface FantwoWorkspace {
   root: string;
   backupDir: string;
   contentDir: string;
@@ -24,7 +24,7 @@ export interface BeiyuWorkspace {
 }
 
 /** Derive a workspace from a project root; tests use a temporary root instead of the real project. */
-export function createWorkspace(root: string): BeiyuWorkspace {
+export function createWorkspace(root: string): FantwoWorkspace {
   const resolvedRoot = path.resolve(root);
   return {
     root: resolvedRoot,

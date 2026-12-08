@@ -33,7 +33,7 @@ export function ListApp({ showReturnHint = false, onComplete }: ListAppProps) {
         <Box marginTop={1}>
           <Text dimColor>备份目录: {BACKUP_DIR}</Text>
         </Box>
-        <Text dimColor>使用 'pnpm beiyu backup' 创建备份</Text>
+        <Text dimColor>使用 'pnpm fantwo backup' 创建备份</Text>
         {showReturnHint && (
           <Box marginTop={1}>
             <Text dimColor>按任意键返回主菜单...</Text>

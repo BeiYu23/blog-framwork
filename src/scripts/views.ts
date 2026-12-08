@@ -15,7 +15,7 @@ export interface ViewCounts {
 }
 
 /** Versioned so a change of providers cannot read a stale, incompatible value. */
-const CACHE_KEY = 'beiyu:views:v1';
+const CACHE_KEY = 'fantwo:views:v1';
 const REQUEST_TIMEOUT_MS = 5000;
 
 const num = (value: unknown): number | undefined => (typeof value === 'number' ? value : undefined);

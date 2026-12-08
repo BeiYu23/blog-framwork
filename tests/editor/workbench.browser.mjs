@@ -24,8 +24,8 @@ async function append(scope, text) {
 
 async function cachedSource(scope) {
   return scope.evaluate(() => {
-    const id = localStorage.getItem('beiyu-editor:active:v1');
-    return JSON.parse(localStorage.getItem(`beiyu-editor:draft:${id}`)).source;
+    const id = localStorage.getItem('fantwo-editor:active:v1');
+    return JSON.parse(localStorage.getItem(`fantwo-editor:draft:${id}`)).source;
   });
 }
 
@@ -107,9 +107,9 @@ try {
     await cms.getByRole('button', { name: 'posts', exact: true }).click();
     const row = cms.locator('tr').filter({ hasText: '浏览器验收文章' });
     await row.getByTitle('Edit post', { exact: true }).click();
-    const editor = cms.locator('iframe[title="Beiyu 写作室"]').contentFrame();
+    const editor = cms.locator('iframe[title="Fantwo 写作室"]').contentFrame();
     const reloadFrame = () =>
-      cms.locator('iframe[title="Beiyu 写作室"]').evaluate((frame) => {
+      cms.locator('iframe[title="Fantwo 写作室"]').evaluate((frame) => {
         // Reload from the stable parent so concurrent content HMR cannot destroy the evaluate context.
         frame.setAttribute('src', frame.src);
       });
@@ -188,7 +188,7 @@ try {
     await expect(editor.getByRole('button', { name: '保存到博客', exact: true })).toHaveCount(0);
     await cms.getByRole('button', { name: '← 返回文章列表', exact: true }).click();
     await cms.locator('tr').filter({ hasText: '浏览器验收文章' }).getByTitle('Edit post', { exact: true }).click();
-    const reopened = cms.locator('iframe[title="Beiyu 写作室"]').contentFrame();
+    const reopened = cms.locator('iframe[title="Fantwo 写作室"]').contentFrame();
     await expect(reopened.getByRole('button', { name: '保存到博客', exact: true })).toBeVisible();
     await expect(reopened.locator('.cm-content')).toContainText('外部工具更新');
     await expect(reopened.locator('.cm-content')).not.toContainText('冲突未覆盖');

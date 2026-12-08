@@ -16,7 +16,7 @@ function setup(t: TestContext, load: Parameters<ClientDirective>[0]) {
   const island = new Island();
   const options = { name: 'panel', value: 'bgm' } as Parameters<ClientDirective>[1];
   const start = () => panelDirective(load, options, island as unknown as HTMLElement);
-  const open = () => windowTarget.dispatchEvent(new Event('beiyu:bgm-open'));
+  const open = () => windowTarget.dispatchEvent(new Event('fantwo:bgm-open'));
   return { windowTarget, island, start, open };
 }
 
@@ -44,7 +44,7 @@ test('ready handshake catches a panel which opened before the directive register
   const { windowTarget, start, open } = setup(t, async () => async () => {
     mounts += 1;
   });
-  windowTarget.addEventListener('beiyu:bgm-ready', open);
+  windowTarget.addEventListener('fantwo:bgm-ready', open);
   start();
   await settle();
   assert.equal(mounts, 1);

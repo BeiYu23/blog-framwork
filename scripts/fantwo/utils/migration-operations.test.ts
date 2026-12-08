@@ -8,7 +8,7 @@ import { globSync } from 'glob';
 import matter from 'gray-matter';
 
 import { BLOG_CONTENT_GLOB_PATTERN, isBlogContentFile } from '../../../src/lib/content/glob';
-import { BACKUP_ITEMS, BACKUP_SCHEMA_VERSION, type BeiyuWorkspace, createWorkspace, MANIFEST_NAME } from '../constants';
+import { BACKUP_ITEMS, BACKUP_SCHEMA_VERSION, createWorkspace, type FantwoWorkspace, MANIFEST_NAME } from '../constants';
 import { applyContentMigration, planContentMigration, runContentMigration } from './migration-operations';
 import { getRestorePreview, restoreBackup } from './restore-operations';
 import { tarCreate } from './tar';
@@ -45,20 +45,20 @@ function writeBackupManifest(stage: string, presentDestinations: string[]): void
 }
 
 /** Restore tests run against a throwaway workspace instead of the project's real backups directory. */
-function createTestWorkspace(prefix: string): BeiyuWorkspace {
+function createTestWorkspace(prefix: string): FantwoWorkspace {
   const workspace = createWorkspace(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
   fs.mkdirSync(workspace.backupDir, { recursive: true });
   return workspace;
 }
 
-function createArchive(workspace: BeiyuWorkspace, stage: string, name: string): string {
+function createArchive(workspace: FantwoWorkspace, stage: string, name: string): string {
   const archive = path.join(workspace.backupDir, `${name}-${process.pid}-${Date.now()}.tar.gz`);
   tarCreate(archive, stage);
   return archive;
 }
 
 test('blog content glob excludes underscore-prefixed files and directories', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-content-glob-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-content-glob-'));
   try {
     for (const file of ['normal.md', 'note/visible.mdx', '_draft.md', '_draft/secret.md', 'note/_private/secret.mdx']) {
       const filePath = path.join(root, file);
@@ -84,7 +84,7 @@ test('blog content glob excludes underscore-prefixed files and directories', () 
 });
 
 test('content migration preserves URLs and is idempotent', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -118,7 +118,7 @@ test('content migration preserves URLs and is idempotent', () => {
 });
 
 test('default-locale path stays authoritative when a translation has a custom link', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-default-path-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-default-path-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -138,7 +138,7 @@ test('default-locale path stays authoritative when a translation has a custom li
 });
 
 test('translations without links follow the default-locale path instead of another translation custom link', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-translation-path-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-translation-path-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -163,7 +163,7 @@ test('translations without links follow the default-locale path instead of anoth
 });
 
 test('generated links preserve Astro legacy path slugs', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-path-slugs-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-path-slugs-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -192,7 +192,7 @@ test('generated links preserve Astro legacy path slugs', () => {
 });
 
 test('generated links preserve the legacy optional slug transliteration', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-transliterated-slugs-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-transliterated-slugs-'));
   try {
     const configPath = writeSiteConfig(root, true);
     const contentDir = path.join(root, 'src/content/blog');
@@ -208,7 +208,7 @@ test('generated links preserve the legacy optional slug transliteration', () => 
 });
 
 test('legacy slug fields preserve their pre-migration public URLs', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-legacy-slugs-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-legacy-slugs-'));
   try {
     const configPath = writeSiteConfig(root, true);
     const contentDir = path.join(root, 'src/content/blog');
@@ -227,7 +227,7 @@ test('legacy slug fields preserve their pre-migration public URLs', () => {
 });
 
 test('frontmatter block scalars may contain indented delimiter text', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-block-scalar-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-block-scalar-'));
   try {
     const configPath = writeSiteConfig(root, true);
     const contentDir = path.join(root, 'src/content/blog');
@@ -246,7 +246,7 @@ test('frontmatter block scalars may contain indented delimiter text', () => {
 });
 
 test('multi-line flow scalar slug fails safely instead of corrupting frontmatter', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-flow-scalar-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-flow-scalar-'));
   try {
     const configPath = writeSiteConfig(root, true);
     const contentDir = path.join(root, 'src/content/blog');
@@ -271,7 +271,7 @@ test('multi-line flow scalar slug fails safely instead of corrupting frontmatter
 });
 
 test('frontmatter delimiters allow trailing whitespace but must start in column zero', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-frontmatter-delimiter-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-frontmatter-delimiter-'));
   try {
     const configPath = writeSiteConfig(root, true);
     const contentDir = path.join(root, 'src/content/blog');
@@ -292,7 +292,7 @@ test('frontmatter delimiters allow trailing whitespace but must start in column 
 });
 
 test('content migration ignores underscore paths and their duplicate links', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-hidden-content-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-hidden-content-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -314,8 +314,8 @@ test('content migration ignores underscore paths and their duplicate links', () 
 });
 
 test('content migration rejects symlinks without writing their external targets', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-symlink-content-'));
-  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-symlink-external-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-symlink-content-'));
+  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-symlink-external-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -338,7 +338,7 @@ test('content migration rejects symlinks without writing their external targets'
 });
 
 test('generated links remain strings for YAML implicit scalar values', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-yaml-string-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-yaml-string-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -360,7 +360,7 @@ test('generated links remain strings for YAML implicit scalar values', () => {
 });
 
 test('invalid slug values block every write even when link exists', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-invalid-slug-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-invalid-slug-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -383,7 +383,7 @@ test('invalid slug values block every write even when link exists', () => {
 });
 
 test('duplicate links block every write', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-collision-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-collision-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -400,7 +400,7 @@ test('duplicate links block every write', () => {
 });
 
 test('apply rejects changes to previously unchanged inputs', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-unchanged-race-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-unchanged-race-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -419,7 +419,7 @@ test('apply rejects changes to previously unchanged inputs', () => {
 });
 
 test('apply rejects new content files added after planning', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-file-set-race-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-file-set-race-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -437,7 +437,7 @@ test('apply rejects new content files added after planning', () => {
 });
 
 test('apply rechecks content immediately before installing an atomic write', (context) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-immediate-race-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-immediate-race-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -463,7 +463,7 @@ test('apply rechecks content immediately before installing an atomic write', (co
     assert.equal(injected, true);
     assert.equal(fs.readFileSync(pendingFile, 'utf8'), concurrent);
     assert.equal(
-      fs.readdirSync(contentDir).some((entry) => entry.includes('.beiyu-migrate-')),
+      fs.readdirSync(contentDir).some((entry) => entry.includes('.fantwo-migrate-')),
       false,
     );
   } finally {
@@ -472,7 +472,7 @@ test('apply rechecks content immediately before installing an atomic write', (co
 });
 
 test('atomic migration writes preserve the source file mode', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-file-mode-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-file-mode-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -488,7 +488,7 @@ test('atomic migration writes preserve the source file mode', () => {
 });
 
 test('atomic migration supports source names near the filesystem component limit', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-long-name-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-long-name-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -505,7 +505,7 @@ test('atomic migration supports source names near the filesystem component limit
 });
 
 test('apply rolls back every installed atomic write when a later write fails', (context) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-write-rollback-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-write-rollback-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -549,7 +549,7 @@ test('apply rolls back every installed atomic write when a later write fails', (
 });
 
 test('apply reports both write and rollback failures', (context) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-migrate-rollback-failure-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-migrate-rollback-failure-'));
   try {
     const configPath = writeSiteConfig(root);
     const contentDir = path.join(root, 'src/content/blog');
@@ -590,9 +590,9 @@ test('apply reports both write and rollback failures', (context) => {
 });
 
 test('restore replaces user snapshots and migrates restored content', () => {
-  const workspace = createTestWorkspace('beiyu-restore-target-');
+  const workspace = createTestWorkspace('fantwo-restore-target-');
   const root = workspace.root;
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-stage-'));
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-stage-'));
 
   try {
     const contentDir = path.join(root, 'src/content/blog');
@@ -646,8 +646,8 @@ test('restore replaces user snapshots and migrates restored content', () => {
 
 // The restore command turns a preview with migration errors into a non-zero exit code.
 test('restore previews report the migration errors that fail a non-interactive restore', () => {
-  const workspace = createTestWorkspace('beiyu-restore-preview-error-');
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-preview-error-stage-'));
+  const workspace = createTestWorkspace('fantwo-restore-preview-error-');
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-preview-error-stage-'));
 
   try {
     writePost(path.join(stage, 'content/blog'), 'first.md', 'link: duplicate\n');
@@ -667,10 +667,10 @@ test('restore previews report the migration errors that fail a non-interactive r
 });
 
 test('restore rejects symlinked targets without deleting external files', () => {
-  const workspace = createTestWorkspace('beiyu-restore-symlink-target-');
+  const workspace = createTestWorkspace('fantwo-restore-symlink-target-');
   const root = workspace.root;
-  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-symlink-external-'));
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-symlink-stage-'));
+  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-symlink-external-'));
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-symlink-stage-'));
 
   try {
     fs.mkdirSync(path.join(root, 'src'), { recursive: true });

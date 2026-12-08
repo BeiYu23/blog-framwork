@@ -1,4 +1,4 @@
-# astro-beiyu 工程规范（上游 AGENTS.md 归档）
+# astro-fantwo 工程规范（上游 AGENTS.md 归档）
 
 > 本文件是上游仓库 `cosZone/astro-koharu` 自带 `AGENTS.md` 的归档副本，用于在本地保留主题作者的工程约定。
 > 工作区根目录的 `AGENTS.md` 是本博客项目自己的治理文件（不入 git）；本文件是**主题工程规范**，可以公开。
@@ -11,7 +11,7 @@ Guidance for AI coding agents (Claude Code, Codex, etc.) working in this reposit
 
 ## Project Overview
 
-astro-beiyu is an Astro-based blog rebuilt from Hexo, inspired by the Shoka theme. It uses React for interactive components, Tailwind CSS for styling, and maintains compatibility with legacy Hexo blog content.
+astro-fantwo is an Astro-based blog rebuilt from Hexo, inspired by the Shoka theme. It uses React for interactive components, Tailwind CSS for styling, and maintains compatibility with legacy Hexo blog content.
 
 ## Core Engineering Principles
 
@@ -74,19 +74,19 @@ pnpm lint             # Run Biome linter and formatter
 pnpm lint:fix         # Auto-fix linting issues
 pnpm knip             # Find unused files/dependencies
 
-# Beiyu CLI (Interactive TUI)
-pnpm beiyu              # Interactive menu
-pnpm beiyu backup       # Backup blog content and config (--full for complete backup)
-pnpm beiyu restore      # Restore from backup (--latest, --dry-run, --force)
-pnpm beiyu update       # Update theme from upstream (--check, --skip-backup, --force, --rebase, --clean)
-pnpm beiyu migrate      # Migrate legacy post links (--dry-run, --force; automatically backs up before writes)
-pnpm beiyu generate     # Generate content assets (interactive menu)
-pnpm beiyu generate lqips        # Generate LQIP image placeholders
-pnpm beiyu generate similarities # Generate semantic similarity vectors
-pnpm beiyu generate summaries    # Generate AI summaries (--model, --force)
-pnpm beiyu generate all          # Generate all content assets
-pnpm beiyu clean        # Clean old backups (--keep N to retain N most recent)
-pnpm beiyu list         # List all backups
+# Fantwo CLI (Interactive TUI)
+pnpm fantwo              # Interactive menu
+pnpm fantwo backup       # Backup blog content and config (--full for complete backup)
+pnpm fantwo restore      # Restore from backup (--latest, --dry-run, --force)
+pnpm fantwo update       # Update theme from upstream (--check, --skip-backup, --force, --rebase, --clean)
+pnpm fantwo migrate      # Migrate legacy post links (--dry-run, --force; automatically backs up before writes)
+pnpm fantwo generate     # Generate content assets (interactive menu)
+pnpm fantwo generate lqips        # Generate LQIP image placeholders
+pnpm fantwo generate similarities # Generate semantic similarity vectors
+pnpm fantwo generate summaries    # Generate AI summaries (--model, --force)
+pnpm fantwo generate all          # Generate all content assets
+pnpm fantwo clean        # Clean old backups (--keep N to retain N most recent)
+pnpm fantwo list         # List all backups
 ```
 
 **Note on Configuration Changes:** After modifying `config/site.yaml`, restart the dev server or rebuild. The YAML configuration is cached during build for performance.

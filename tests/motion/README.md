@@ -8,7 +8,7 @@ pnpm exec playwright test --config tests/motion/playwright.config.ts
 ```
 
 `MOTION_BASE_URL` overrides the default `http://127.0.0.1:4339`. `MOTION_OUTPUT_DIR` overrides the artifact directory,
-which defaults to `/tmp/astro-beiyu-motion-results`.
+which defaults to `/tmp/astro-fantwo-motion-results`.
 
 These targeted Chromium checks cover desktop and a 390px mobile viewport: system and saved site preferences (including legacy settings), all three motion levels,
 runtime changes, actual settings controls and Astro navigation, CSS visibility, scroll buttons, modal/drawer dismissal,

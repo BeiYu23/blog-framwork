@@ -4,7 +4,7 @@ import { handleEditorOGRequest } from './server/http';
 /** Register the opt-in writing room and its local metadata endpoint together. */
 export function editorIntegration(): AstroIntegration {
   return {
-    name: 'beiyu-editor',
+    name: 'fantwo-editor',
     hooks: {
       'astro:config:setup': ({ injectRoute }) => {
         injectRoute({ pattern: '/editor', entrypoint: './src/features/editor/pages/index.astro', prerender: true });

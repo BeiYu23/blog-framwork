@@ -3,7 +3,7 @@
   "displayName": "Blogify — Markdown 转博客",
   "description": "右键一篇 Markdown，让 AI 补 frontmatter、归类、打 tag，正文原样保留。接口可自定义。",
   "version": "0.2.0",
-  "publisher": "beiyu",
+  "publisher": "fantwo",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"

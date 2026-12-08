@@ -9,8 +9,8 @@ const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.me
 const workspaceYaml = readFileSync(new URL('../pnpm-workspace.yaml', import.meta.url), 'utf8');
 
 test('cms:install honors workspace build approvals and shares the root lockfile', () => {
-  const root = mkdtempSync(path.join(os.tmpdir(), 'beiyu-workspace-'));
-  const packageName = 'beiyu-cms-build-fixture';
+  const root = mkdtempSync(path.join(os.tmpdir(), 'fantwo-workspace-'));
+  const packageName = 'fantwo-cms-build-fixture';
 
   try {
     mkdirSync(path.join(root, 'cms'));
@@ -40,7 +40,7 @@ test('cms:install honors workspace build approvals and shares the root lockfile'
     writeFileSync(
       path.join(root, 'cms', 'package.json'),
       JSON.stringify({
-        name: 'astro-beiyu-cms',
+        name: 'astro-fantwo-cms',
         private: true,
         dependencies: { [packageName]: `file:../${packageName}-1.0.0.tgz` },
       }),

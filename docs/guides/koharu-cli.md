@@ -1,21 +1,21 @@
-# Beiyu CLI 使用指南
+# Fantwo CLI 使用指南
 
-[返回 README](../../README.md) · [完整使用指南](../../src/content/blog/tools/astro-koharu-guide.md#beiyu-cli)
+[返回 README](../../README.md) · [完整使用指南](../../src/content/blog/tools/astro-koharu-guide.md#fantwo-cli)
 
 先按 [README 的环境与安装说明](../../README.md#本地启动)安装依赖，再在仓库根目录运行以下命令。
 
 博客自带交互式 CLI 工具，方便管理博客内容：
 
 ```bash
-pnpm beiyu              # 交互式主菜单
-pnpm beiyu new          # 新建内容（文章/友链）
-pnpm beiyu backup       # 备份博客内容和配置
-pnpm beiyu restore      # 从备份恢复
-pnpm beiyu update       # 更新主题
-pnpm beiyu migrate      # 一键迁移历史文章数据
-pnpm beiyu generate     # 生成内容资产 (LQIP, 相似度, AI 摘要)
-pnpm beiyu clean        # 清理旧备份
-pnpm beiyu list         # 查看所有备份
+pnpm fantwo              # 交互式主菜单
+pnpm fantwo new          # 新建内容（文章/友链）
+pnpm fantwo backup       # 备份博客内容和配置
+pnpm fantwo restore      # 从备份恢复
+pnpm fantwo update       # 更新主题
+pnpm fantwo migrate      # 一键迁移历史文章数据
+pnpm fantwo generate     # 生成内容资产 (LQIP, 相似度, AI 摘要)
+pnpm fantwo clean        # 清理旧备份
+pnpm fantwo list         # 查看所有备份
 ```
 
 ## 新建内容
@@ -24,11 +24,11 @@ pnpm beiyu list         # 查看所有备份
 
 ```bash
 # 交互式选择创建类型
-pnpm beiyu new
+pnpm fantwo new
 
 # 或直接指定类型
-pnpm beiyu new post     # 新建博客文章（交互式输入标题、分类、标签等）
-pnpm beiyu new friend   # 新建友情链接（自动追加到 config/site.yaml）
+pnpm fantwo new post     # 新建博客文章（交互式输入标题、分类、标签等）
+pnpm fantwo new friend   # 新建友情链接（自动追加到 config/site.yaml）
 ```
 
 **新建文章功能**：
@@ -51,42 +51,42 @@ pnpm beiyu new friend   # 新建友情链接（自动追加到 config/site.yaml�
 
 ```bash
 # 基础备份（博客文章、配置、头像、.env）
-pnpm beiyu backup
+pnpm fantwo backup
 
 # 完整备份（包含所有图片和生成的资产）
-pnpm beiyu backup --full
+pnpm fantwo backup --full
 
 # 还原最新备份
-pnpm beiyu restore --latest
+pnpm fantwo restore --latest
 
 # 预览将要还原的文件（不实际还原）
-pnpm beiyu restore --dry-run
+pnpm fantwo restore --dry-run
 
 # 跳过确认提示
-pnpm beiyu restore --latest --force
+pnpm fantwo restore --latest --force
 
 # 清理旧备份，只保留最近 5 个
-pnpm beiyu clean --keep 5
+pnpm fantwo clean --keep 5
 ```
 
 ## 历史内容迁移
 
 从使用旧 `slug` 的版本升级或还原旧备份后，需要在运行 `pnpm dev` 或 `pnpm build` 前迁移文章链接。从旧版升级时，
-请先等 `pnpm beiyu update` 进程完全退出，再执行：
+请先等 `pnpm fantwo update` 进程完全退出，再执行：
 
 ```bash
-pnpm beiyu migrate --dry-run
-pnpm beiyu migrate
+pnpm fantwo migrate --dry-run
+pnpm fantwo migrate
 
 # 仅检查，需要迁移时返回非零状态（适合 CI）
-pnpm beiyu migrate --check
+pnpm fantwo migrate --check
 
 # 跳过确认提示（仍会自动备份）
-pnpm beiyu migrate --force
+pnpm fantwo migrate --force
 ```
 
 迁移会先自动创建基础备份，保留已有 `link`，将旧 `slug` 安全转换为 `link`，并为缺少两者的文章补充稳定链接。
-脚本可重复执行；发现重复链接或无法安全处理的 frontmatter 时会停止且不修改文件。通过 Beiyu CLI 还原旧备份时会自动执行同一迁移。
+脚本可重复执行；发现重复链接或无法安全处理的 frontmatter 时会停止且不修改文件。通过 Fantwo CLI 还原旧备份时会自动执行同一迁移。
 `pnpm dev` 和 `pnpm build` 也会先执行只读检查，在内容尚未迁移时停止并显示修复命令。
 
 ## 更新主题
@@ -95,28 +95,28 @@ pnpm beiyu migrate --force
 
 ```bash
 # 完整更新流程（默认会先备份）
-pnpm beiyu update
+pnpm fantwo update
 
 # 仅检查更新
-pnpm beiyu update --check
+pnpm fantwo update --check
 
 # 跳过备份直接更新
-pnpm beiyu update --skip-backup
+pnpm fantwo update --skip-backup
 
 # 跳过确认提示
-pnpm beiyu update --force
+pnpm fantwo update --force
 
 # 更新到指定版本（示例标签，请替换为你的目标版本）
-pnpm beiyu update --tag v7.7.4
+pnpm fantwo update --tag v7.7.4
 
 # clean 模式（零冲突，强制备份，适合首次迁移或冲突较多时）
-pnpm beiyu update --clean
+pnpm fantwo update --clean
 
 # rebase 模式（重写历史，强制备份，适合熟悉 git 的用户）
-pnpm beiyu update --rebase
+pnpm fantwo update --rebase
 
 # 预览操作（不实际执行）
-pnpm beiyu update --dry-run
+pnpm fantwo update --dry-run
 ```
 
 > **💡 更新模式说明：**
@@ -131,15 +131,15 @@ pnpm beiyu update --dry-run
 
 ```bash
 # 交互式选择生成类型
-pnpm beiyu generate
+pnpm fantwo generate
 
 # 或直接指定类型
-pnpm beiyu generate lqips        # 生成 LQIP 图片占位符
-pnpm beiyu generate similarities # 生成相似度向量
-pnpm beiyu generate summaries    # 生成 AI 摘要
-pnpm beiyu generate all          # 生成全部
+pnpm fantwo generate lqips        # 生成 LQIP 图片占位符
+pnpm fantwo generate similarities # 生成相似度向量
+pnpm fantwo generate summaries    # 生成 AI 摘要
+pnpm fantwo generate all          # 生成全部
 
 # AI 摘要可指定模型，或忽略缓存重新生成
-pnpm beiyu generate summaries --model <name>
-pnpm beiyu generate summaries --force
+pnpm fantwo generate summaries --model <name>
+pnpm fantwo generate summaries --force
 ```

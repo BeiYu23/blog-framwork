@@ -52,7 +52,7 @@ export function momentsRoutes(config: NormalizedMomentsConfig): AstroIntegration
   }
 
   return {
-    name: 'astro-beiyu:moment-routes',
+    name: 'astro-fantwo:moment-routes',
     hooks: {
       'astro:config:setup': ({ injectRoute }) => {
         for (const item of injected) injectRoute({ ...item, prerender: false });

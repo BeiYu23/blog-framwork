@@ -2,7 +2,7 @@
 export type BackupType = 'full' | 'basic';
 
 /** Manifest application name. */
-export const MANIFEST_NAME = 'astro-beiyu-backup';
+export const MANIFEST_NAME = 'astro-fantwo-backup';
 
 /** Backup schema version; archives without this field are treated as v1. */
 export const BACKUP_SCHEMA_VERSION = 2;

@@ -20,7 +20,7 @@ test('upstream still rejects a different host, owner or repository', () => {
   const expected = normalizeRemoteUrl('https://github.com/cosZone/astro-koharu.git');
   for (const remote of [
     'git@gitlab.com:cosZone/astro-koharu.git',
-    'git@github.com:someone/astro-beiyu.git',
+    'git@github.com:someone/astro-fantwo.git',
     'git@github.com:cosZone/another-repo.git',
   ]) {
     assert.notEqual(normalizeRemoteUrl(remote), expected, remote);

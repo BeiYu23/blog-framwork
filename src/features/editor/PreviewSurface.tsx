@@ -59,7 +59,7 @@ export default function PreviewSurface({ config, author }: Props) {
       if (
         event.source !== window.parent ||
         event.origin !== window.location.origin ||
-        event.data?.type !== 'beiyu-preview-source' ||
+        event.data?.type !== 'fantwo-preview-source' ||
         typeof event.data.source !== 'string'
       )
         return;
@@ -94,7 +94,7 @@ export default function PreviewSurface({ config, author }: Props) {
       }
     };
     window.addEventListener('message', receive);
-    window.parent.postMessage({ type: 'beiyu-preview-ready' }, window.location.origin);
+    window.parent.postMessage({ type: 'fantwo-preview-ready' }, window.location.origin);
     return () => {
       requested.current += 1;
       renderer.destroy();
@@ -103,7 +103,7 @@ export default function PreviewSurface({ config, author }: Props) {
   }, [config]);
 
   useEffect(() => {
-    window.parent.postMessage({ type: 'beiyu-preview-result', error }, window.location.origin);
+    window.parent.postMessage({ type: 'fantwo-preview-result', error }, window.location.origin);
   }, [error]);
 
   useEffect(() => {
@@ -116,12 +116,12 @@ export default function PreviewSurface({ config, author }: Props) {
     requestAnimationFrame(() => window.scrollTo({ top: position.current, behavior: 'instant' }));
     const resize = new ResizeObserver(() =>
       window.parent.postMessage(
-        { type: 'beiyu-preview-result', height: document.documentElement.scrollHeight, error },
+        { type: 'fantwo-preview-result', height: document.documentElement.scrollHeight, error },
         window.location.origin,
       ),
     );
     resize.observe(document.body);
-    window.parent.postMessage({ type: 'beiyu-preview-result', error }, window.location.origin);
+    window.parent.postMessage({ type: 'fantwo-preview-result', error }, window.location.origin);
     return () => {
       cleanup();
       cleanupImages();

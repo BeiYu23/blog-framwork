@@ -24,7 +24,7 @@ try {
       ({ markdown, previewMode }) => {
         document.querySelector('iframe[title="实际博文实时预览"]').contentWindow.postMessage(
           {
-            type: 'beiyu-preview-source',
+            type: 'fantwo-preview-source',
             source: markdown,
             mode: previewMode,
             dark: false,

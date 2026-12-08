@@ -37,6 +37,14 @@ const description = site.bio[0] ?? `${site.name} 的小天地`;
 /** A milestone on today's month-and-day reads as "today"; the rest stay plain dates. */
 const todayKey = new Date().toISOString().slice(5, 10);
 const isToday = (date: string) => date.slice(5, 10) === todayKey;
+
+/**
+ * Whether a photo is an encrypted container.
+ *
+ * Decided by file name so the build needs no bytes on disk: these files must bypass the image
+ * pipeline entirely, and the extension is the one signal available at build time.
+ */
+const isEncryptedPath = (src: string) => /\.imgc\.(webp|png|jpe?g|avif)$/i.test(src);
 ---
 
 <Layout locale={locale} title={title} description={description}>
@@ -109,6 +117,28 @@ const isToday = (date: string) => date.slice(5, 10) === todayKey;
             {site.photos.length > 0 && (
               <>
                 <Divider>相册</Divider>
+
+                {/*
+                  One password unlocks the whole shelf. Per-photo prompts would mean typing the same
+                  password six times, and the shelf is one subject — so one gate in front of it.
+
+                  The bar is rendered here rather than inside the gallery: it belongs to the shelf, not
+                  to any single photo, and keeping it out of the grid means the grid stays a grid.
+                */}
+                <div class="someone-unlock" data-gallery-unlock>
+                  <div class="someone-unlock-row">
+                    <input
+                      type="password"
+                      class="someone-unlock-input"
+                      placeholder="输入密码解锁相册"
+                      autocomplete="off"
+                      aria-label="相册密码"
+                    />
+                    <button type="button" class="someone-unlock-btn">解锁</button>
+                  </div>
+                  <p class="someone-unlock-hint" aria-live="polite" />
+                </div>
+
                 <section class="someone-gallery" data-gallery>
                   {site.photos.map((photo, index) => (
                     <button
@@ -117,18 +147,33 @@ const isToday = (date: string) => date.slice(5, 10) === todayKey;
                       data-gallery-index={index}
                       data-gallery-src={withBase(photo.src)}
                       data-gallery-alt={photo.caption || `${site.name} 的照片 ${index + 1}`}
+                      data-gallery-encrypted={isEncryptedPath(photo.src) ? '' : undefined}
                       aria-label={`查看第 ${index + 1} 张照片`}
-                      style={getLqipStyle(photo.src)}
                     >
-                      <ResponsiveImage
-                        src={photo.src}
-                        maxWidth={640}
-                        sizes="(max-width: 768px) 46vw, 240px"
-                        loading="lazy"
-                        decoding="async"
-                        alt={photo.caption || `${site.name} 的照片 ${index + 1}`}
-                        class="h-full w-full object-cover"
-                      />
+                      {/*
+                        Encrypted files must be served byte-for-byte: the ciphertext lives after the
+                        cover image, and any resize or re-encode would drop it. So these are plain
+                        `<img>` — the build pipeline must never touch them.
+                      */}
+                      {isEncryptedPath(photo.src) ? (
+                        <img
+                          src={withBase(photo.src)}
+                          alt={photo.caption || `${site.name} 的照片 ${index + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <ResponsiveImage
+                          src={photo.src}
+                          maxWidth={640}
+                          sizes="(max-width: 768px) 46vw, 240px"
+                          loading="lazy"
+                          decoding="async"
+                          alt={photo.caption || `${site.name} 的照片 ${index + 1}`}
+                          class="h-full w-full object-cover"
+                        />
+                      )}
                       {photo.caption && <span class="someone-gallery-caption">{photo.caption}</span>}
                     </button>
                   ))}
@@ -161,4 +206,5 @@ const isToday = (date: string) => date.slice(5, 10) === todayKey;
 
 <script>
   import '@scripts/someone-site';
+  import '@scripts/someone-gallery-unlock';
 </script>

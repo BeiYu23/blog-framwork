@@ -44,7 +44,7 @@ interface SanitizeKoharuContentOptions {
 }
 
 /**
- * Normalize Beiyu Suite rich text for rendering in Moments and RSS.
+ * Normalize Fantwo Suite rich text for rendering in Moments and RSS.
  *
  * Suite HTML is external input even when it comes from a configured instance,
  * so only Telegram formatting emitted by the public API is retained. Telegram

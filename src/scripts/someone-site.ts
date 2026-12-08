@@ -65,15 +65,20 @@ function setupGallery(root: HTMLElement): void {
   gallery.dataset.galleryBound = 'true';
 
   const items = [...gallery.querySelectorAll<HTMLElement>('[data-gallery-src]')];
-  const images = items.map((item) => ({
-    src: item.dataset.gallerySrc ?? '',
-    alt: item.dataset.galleryAlt ?? '',
-  }));
+
+  /*
+    Read the sources at click time, not at bind time.
+    The gallery unlock rewrites `data-gallery-src` to the decrypted image, so a snapshot taken here
+    would hand the lightbox the cover — the reader would see a full-screen cover and conclude the
+    unlock did nothing.
+  */
+  const currentImages = () => items.map((item) => ({ src: item.dataset.gallerySrc ?? '', alt: item.dataset.galleryAlt ?? '' }));
 
   gallery.addEventListener('click', (event) => {
     const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-gallery-index]');
     if (!target) return;
     const index = Number.parseInt(target.dataset.galleryIndex ?? '', 10);
+    const images = currentImages();
     if (Number.isNaN(index) || !images[index]) return;
     window.dispatchEvent(
       new CustomEvent('open-image-lightbox', {
@@ -83,7 +88,7 @@ function setupGallery(root: HTMLElement): void {
   });
 }
 
-function setup(): void {
+function someoneSiteSetup(): void {
   const root = document.querySelector<HTMLElement>('[data-someone-site]');
   if (!root || root.dataset.someoneBound === 'true') return;
   root.dataset.someoneBound = 'true';
@@ -91,5 +96,5 @@ function setup(): void {
   setupGallery(root);
 }
 
-setup();
-document.addEventListener('astro:page-load', setup);
+someoneSiteSetup();
+document.addEventListener('astro:page-load', someoneSiteSetup);

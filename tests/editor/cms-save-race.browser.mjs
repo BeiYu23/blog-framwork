@@ -19,7 +19,7 @@ try {
   await page.addInitScript(() => {
     window.cmsSaveMessages = [];
     window.addEventListener('message', (event) => {
-      if (event.data?.type === 'beiyu-cms-save') window.cmsSaveMessages.push(event.data);
+      if (event.data?.type === 'fantwo-cms-save') window.cmsSaveMessages.push(event.data);
     });
   });
   const source = '---\ntitle: CMS save race\n---\nBODY';
@@ -73,7 +73,7 @@ try {
   await page.goto(process.env.CMS_TEST_URL ?? 'http://localhost:4322');
   await page.getByRole('button', { name: 'posts', exact: true }).click();
   await page.getByTitle('Edit post', { exact: true }).click();
-  const editor = page.locator('iframe[title="Beiyu 写作室"]').contentFrame();
+  const editor = page.locator('iframe[title="Fantwo 写作室"]').contentFrame();
   const save = () => editor.getByRole('button', { name: '保存到博客', exact: true });
   const saving = () => editor.getByRole('button', { name: '保存中…', exact: true });
   const append = async (text) => {
@@ -86,9 +86,9 @@ try {
   const acknowledge = async (request, error) => {
     await page.evaluate(
       ({ request, error }) => {
-        const frame = document.querySelector('iframe[title="Beiyu 写作室"]');
+        const frame = document.querySelector('iframe[title="Fantwo 写作室"]');
         frame.contentWindow.postMessage(
-          { type: 'beiyu-cms-result', postId: request.postId, requestId: request.requestId, error },
+          { type: 'fantwo-cms-result', postId: request.postId, requestId: request.requestId, error },
           new URL(frame.src).origin,
         );
       },

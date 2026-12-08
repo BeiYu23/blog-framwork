@@ -59,7 +59,7 @@ function AppContent() {
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
             <div className="flex items-center gap-2">
               <Icon icon="ri:dashboard-3-line" className="size-6" />
-              <h1 className="font-semibold text-xl">Beiyu CMS</h1>
+              <h1 className="font-semibold text-xl">Fantwo CMS</h1>
               <span className="rounded bg-primary/10 px-2 py-0.5 font-medium text-primary text-xs">DEV</span>
             </div>
             <div className="flex items-center gap-2">

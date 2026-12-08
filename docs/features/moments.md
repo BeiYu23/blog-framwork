@@ -2,12 +2,12 @@
 
 碎碎念是一个可选的动态归档页面。它在请求时从
 [koharu-suite](https://github.com/cosZone/koharu-suite) 的公开读取 API 获取频道消息，同时保留
-astro-beiyu 现有文章的静态构建方式。功能默认关闭；未启用时不需要 suite、不读取
+astro-fantwo 现有文章的静态构建方式。功能默认关闭；未启用时不需要 suite、不读取
 `KOHARU_SUITE_URL`，也不会产生碎碎念路由。
 
 ## 开启功能
 
-先确保 koharu-suite 有一个可被浏览器和 astro-beiyu Node 容器共同访问的公开 HTTPS origin。
+先确保 koharu-suite 有一个可被浏览器和 astro-fantwo Node 容器共同访问的公开 HTTPS origin。
 不要在 URL 中放置管理员 token、数据库凭据或只在 Docker 内部可访问的主机名。
 
 在 `config/site.yaml` 中启用：

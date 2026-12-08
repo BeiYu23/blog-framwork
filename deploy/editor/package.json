@@ -1,5 +1,5 @@
 {
-  "name": "beiyu-editor-og-runtime",
+  "name": "fantwo-editor-og-runtime",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.2",

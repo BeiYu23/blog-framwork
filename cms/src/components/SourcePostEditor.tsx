@@ -32,7 +32,7 @@ export function SourcePostEditor({ postId, onClose, onSaved }: Props) {
     const open = async () => {
       if (opening || detached) return;
       if (baseline.current !== null) {
-        send({ type: 'beiyu-cms-open', postId, source: baseline.current, restoreDraftId: sessionDraftId.current });
+        send({ type: 'fantwo-cms-open', postId, source: baseline.current, restoreDraftId: sessionDraftId.current });
         return;
       }
       opening = true;
@@ -42,7 +42,7 @@ export function SourcePostEditor({ postId, onClose, onSaved }: Props) {
         if (!response.ok) throw new Error(data.error || '无法读取文章');
         if (cancelled) return;
         baseline.current = data.source;
-        send({ type: 'beiyu-cms-open', postId, source: data.source });
+        send({ type: 'fantwo-cms-open', postId, source: data.source });
       } catch (failure) {
         if (!cancelled) setError(failure instanceof Error ? failure.message : '无法读取文章');
       } finally {
@@ -51,18 +51,18 @@ export function SourcePostEditor({ postId, onClose, onSaved }: Props) {
     };
     const receive = async (event: MessageEvent) => {
       if (event.origin !== editorOrigin || event.source !== frame.current?.contentWindow) return;
-      if (event.data?.type === 'beiyu-editor-ready') {
+      if (event.data?.type === 'fantwo-editor-ready') {
         await open();
         return;
       }
-      if (event.data?.type === 'beiyu-cms-detach' && event.data.postId === postId) {
+      if (event.data?.type === 'fantwo-cms-detach' && event.data.postId === postId) {
         detached = true;
         sessionDraftId.current = null;
         return;
       }
       if (
         !detached &&
-        event.data?.type === 'beiyu-cms-opened' &&
+        event.data?.type === 'fantwo-cms-opened' &&
         event.data.postId === postId &&
         typeof event.data.draftId === 'string'
       ) {
@@ -72,7 +72,7 @@ export function SourcePostEditor({ postId, onClose, onSaved }: Props) {
         return;
       }
       if (
-        event.data?.type !== 'beiyu-cms-save' ||
+        event.data?.type !== 'fantwo-cms-save' ||
         event.data.postId !== postId ||
         typeof event.data.source !== 'string' ||
         typeof event.data.requestId !== 'string' ||
@@ -83,7 +83,7 @@ export function SourcePostEditor({ postId, onClose, onSaved }: Props) {
         return;
       const { requestId } = event.data;
       if (saving) {
-        send({ type: 'beiyu-cms-result', postId, requestId, error: '上一版本仍在保存，请稍后再次保存当前修改。' });
+        send({ type: 'fantwo-cms-result', postId, requestId, error: '上一版本仍在保存，请稍后再次保存当前修改。' });
         return;
       }
       saving = true;
@@ -102,12 +102,12 @@ export function SourcePostEditor({ postId, onClose, onSaved }: Props) {
           );
         if (cancelled) return;
         baseline.current = data.source;
-        send({ type: 'beiyu-cms-result', postId, requestId });
+        send({ type: 'fantwo-cms-result', postId, requestId });
         onSavedRef.current?.();
       } catch (failure) {
         if (!cancelled)
           send({
-            type: 'beiyu-cms-result',
+            type: 'fantwo-cms-result',
             postId,
             requestId,
             error: failure instanceof Error ? failure.message : '保存失败',
@@ -146,7 +146,7 @@ export function SourcePostEditor({ postId, onClose, onSaved }: Props) {
       <iframe
         ref={frame}
         src={`${DEV_SERVER_URL}/editor`}
-        title="Beiyu 写作室"
+        title="Fantwo 写作室"
         allow="clipboard-write"
         className="min-h-0 w-full flex-1 border-0"
         sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-modals"

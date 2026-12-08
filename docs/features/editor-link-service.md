@@ -46,10 +46,10 @@ OG 镜像使用独立的 `deploy/editor/package.json` 与冻结锁文件，仅�
 已有 nginx 或其他静态托管无需重建博客部署，可以只构建并运行 OG 镜像：
 
 ```sh
-docker build -f deploy/editor/Dockerfile -t beiyu-editor-og:local .
-docker run -d --name beiyu-editor-og --restart unless-stopped --init \
+docker build -f deploy/editor/Dockerfile -t fantwo-editor-og:local .
+docker run -d --name fantwo-editor-og --restart unless-stopped --init \
   --read-only --tmpfs /tmp:size=16m,mode=1777 --memory=256m \
-  -p 127.0.0.1:4323:4323 beiyu-editor-og:local
+  -p 127.0.0.1:4323:4323 fantwo-editor-og:local
 ```
 
 然后把博客域名的 `/api/editor/og` 反代到该端口，示例如下。纯 CDN 托管也需要在该域名的入口配置这条路由；仅上传静态文件不会自动提供抓取能力。
@@ -98,11 +98,11 @@ location = /api/editor/og {
 独立部署示例：
 
 ```sh
-docker build -f deploy/editor/Dockerfile -t beiyu-editor-og:local .
-docker run -d --name beiyu-editor-og --restart unless-stopped --init \
+docker build -f deploy/editor/Dockerfile -t fantwo-editor-og:local .
+docker run -d --name fantwo-editor-og --restart unless-stopped --init \
   --read-only --tmpfs /tmp:size=16m,mode=1777 --memory=256m \
   -e EDITOR_OG_ALLOWED_ORIGINS='*' \
-  -p 127.0.0.1:4323:4323 beiyu-editor-og:local
+  -p 127.0.0.1:4323:4323 fantwo-editor-og:local
 ```
 
 在 `https://og.example.com` 的入口把 `/api/editor/og` 反代到 `127.0.0.1:4323`，可以复用上面的 nginx 配置。这里的域名是示例，需要替换为实际域名并配置 HTTPS。容器本身不处理 TLS。保持实例公开可读；Vercel 登录保护等需要登录的入口不能作为供他人调用的公共实例。

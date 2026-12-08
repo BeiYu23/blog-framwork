@@ -11,6 +11,15 @@ type DirectiveNode = Node & {
   };
 };
 
+/**
+ * Directives that are meant to become elements, not literal text.
+ *
+ * Everything else is ordinary prose that happens to start with a colon — `:::note` written in a
+ * tutorial, a code sample, a quoted error message — and turning those into elements would silently
+ * change what the author wrote. This list is the explicit exception.
+ */
+const REAL_DIRECTIVES = new Set(['encrypted', 'private-image']);
+
 /** Keep ordinary colon text literal when remark-directive is enabled for encrypted blocks. */
 export function remarkLiteralDirectives() {
   return (tree: Root, file: VFile) => {
@@ -19,7 +28,7 @@ export function remarkLiteralDirectives() {
       if (index === undefined || !parent) return;
       if (!['textDirective', 'leafDirective', 'containerDirective'].includes(node.type)) return;
       const directive = node as DirectiveNode;
-      if (node.type === 'containerDirective' && directive.name === 'encrypted') return;
+      if (directive.name && REAL_DIRECTIVES.has(directive.name)) return;
 
       const start = directive.position?.start.offset;
       const end = directive.position?.end.offset;

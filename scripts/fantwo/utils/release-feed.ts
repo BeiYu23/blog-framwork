@@ -18,7 +18,7 @@ export async function fetchReleaseInfo(version: string): Promise<ReleaseInfo | n
       signal: controller.signal,
       headers: {
         Accept: 'application/vnd.github.v3+json',
-        'User-Agent': 'astro-beiyu-cli',
+        'User-Agent': 'astro-fantwo-cli',
       },
     });
 

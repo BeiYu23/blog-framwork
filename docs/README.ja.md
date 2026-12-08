@@ -1,8 +1,8 @@
-# astro-beiyu
+# astro-fantwo
 
 **Language:** [中文](../README.md) | [English](./README.en.md) | **日本語**
 
-![astro-beiyu のピンクとブルーのブログ画面](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
+![astro-fantwo のピンクとブルーのブログ画面](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
 
 かわいい / アニメ風 / ピンクブルー配色のブログテーマ。ACG、フロントエンド、手帳系の個人サイトに最適で、優れたパフォーマンスを実現します。
 
@@ -57,7 +57,7 @@
 | 快適に読む | ライト・ダークテーマ、モバイルの章タイトルと目次、読書進捗と所要時間。Pagefind 検索、LQIP 画像プレースホルダー。`motion` は 3 段階の動きと桜の演出を設定でき、OS の動きを減らす設定に対応 |
 | 多言語で公開する | 中国語・英語・日本語・韓国語の UI 辞書、記事翻訳、言語切り替え、hreflang、言語別 RSS。[i18n 設定](../src/content/blog/tools/astro-koharu-guide.md#多语言支持i18n)を参照 |
 | 読者と交流する | Waline / Giscus / Remark42 / Twikoo コメント、[リンク集のグループ](./features/friend-link-groups.md)、お知らせ、Umami。BGM、Bangumi コレクション、クリスマス演出も設定可能 |
-| コンテンツ用データを生成する | [Beiyu CLI](./guides/beiyu-cli.md)で新規作成・バックアップ・復元・更新・移行。LQIP、意味的類似度による関連記事、AI 要約も任意で生成 |
+| コンテンツ用データを生成する | [Fantwo CLI](./guides/fantwo-cli.md)で新規作成・バックアップ・復元・更新・移行。LQIP、意味的類似度による関連記事、AI 要約も任意で生成 |
 | ブログを拡張する | 記事全体・ブロック単位の AES-256-GCM 暗号化。任意の[ひとこと（Moments）](./features/moments.ja.md)で koharu-suite の公開チャンネルを取り込み、詳細・検索・ページ送り・RSS を提供 |
 
 <!-- 新機能の紹介画像用：design/readme-visual-brief.md を参照。新しい画像はリポジトリに保存し、既存のスクリーンショットは維持。 -->
@@ -67,7 +67,7 @@
 インストール後、リポジトリのルートで最初の記事を作成します。
 
 ```bash
-pnpm beiyu new post
+pnpm fantwo new post
 ```
 
 タイトル・カテゴリ・タグを入力すると `src/content/blog/` にファイルが作られます。Markdown ファイルを直接作成することもできます。
@@ -76,14 +76,14 @@ pnpm beiyu new post
 ---
 title: はじめての記事
 date: 2026-10-09
-link: hello-beiyu
+link: hello-fantwo
 tags: [日常]
 ---
 
 覚えておきたいことを、今日から少しずつ。
 ```
 
-`pnpm dev` を起動して `http://localhost:4321/post/hello-beiyu` を開きます。
+`pnpm dev` を起動して `http://localhost:4321/post/hello-fantwo` を開きます。
 
 ブラウザで執筆する場合は `config/site.yaml` の `editor.enabled: true` を確認し、開発サーバーを再起動して `http://localhost:4321/editor/` を開いてください。公開の執筆ルームは現在のブラウザに下書きを保存します。ブログのファイルへ保存したい場合は、別のターミナルで次を実行します。
 
@@ -99,12 +99,12 @@ pnpm cms
 
 ```bash
 git clone https://github.com/cosZone/astro-koharu.git
-cd astro-beiyu
+cd astro-fantwo
 pnpm install
 pnpm dev
 ```
 
-`http://localhost:4321` を開きます。ルートの workspace は共通の lockfile でブログと CMS の依存関係をインストールします。ブログのみなら `pnpm --filter astro-beiyu install`、CMS のみなら `pnpm cms:install` を使えます。
+`http://localhost:4321` を開きます。ルートの workspace は共通の lockfile でブログと CMS の依存関係をインストールします。ブログのみなら `pnpm --filter astro-fantwo install`、CMS のみなら `pnpm cms:install` を使えます。
 
 [config/site.yaml](../config/site.yaml) でサイト名・作者・ドメイン・アバター・ナビゲーションを変更し、サンプル記事を自分の記事に置き換えてください。設定変更後は開発サーバーの再起動または再ビルドが必要です。手順は[クイックスタート](../GETTING-STARTED.md)を参照してください。
 
@@ -120,7 +120,7 @@ pnpm preview
 | 静的ブログ（標準） | `dist/` を Vercel、Netlify、静的ファイルサーバーで公開。Docker は nginx を使用 | ブログ用バックエンドは不要 |
 | ひとこと（任意） | Astro Node standalone。Docker は `pnpm docker:up:dynamic` を使用 | `moments.enabled: true`、公開 `KOHARU_SUITE_URL`、稼働中の koharu-suite サービス |
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-beiyu&repository-name=astro-beiyu)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-fantwo&repository-name=astro-fantwo)
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/cosZone/astro-koharu)
 
 標準の Docker デプロイ：
@@ -139,7 +139,7 @@ pnpm docker:up
 | サイト情報・ナビゲーション・コメント・音楽・動き・任意機能 | [サイト設定](../config/site.yaml)と[使い方ガイド](../src/content/blog/tools/astro-koharu-guide.md) |
 | カテゴリ・シリーズ・落款の翻訳 | [コンテンツ翻訳](../config/i18n-content.yaml)。翻訳記事は `src/content/blog/<locale>/` に配置 |
 | 執筆ルーム・記事プロパティ・CMS の原文保存 | [執筆ルームガイド](./features/editor.md) |
-| バックアップ・復元・更新・旧リンクの移行・データ生成 | [Beiyu CLI ガイド](./guides/beiyu-cli.md) |
+| バックアップ・復元・更新・旧リンクの移行・データ生成 | [Fantwo CLI ガイド](./guides/fantwo-cli.md) |
 | ひとことのチャンネル・動的デプロイ | [ひとことガイド](./features/moments.ja.md)と[デプロイガイド](./overview/11-deployment-adapters.md) |
 | テーマ開発への参加 | [コントリビューションガイド](../CONTRIBUTING.md) |
 
@@ -147,7 +147,7 @@ pnpm docker:up
 
 ## 利用前に知っておくこと
 
-- **旧記事の移行**：旧 `slug` は `link` へ移行が必要です。更新プロセスの終了後、起動・ビルド前に `pnpm beiyu migrate --dry-run` と `pnpm beiyu migrate` を実行します。[移行手順](./guides/beiyu-cli.md#历史内容迁移)を参照してください。
+- **旧記事の移行**：旧 `slug` は `link` へ移行が必要です。更新プロセスの終了後、起動・ビルド前に `pnpm fantwo migrate --dry-run` と `pnpm fantwo migrate` を実行します。[移行手順](./guides/fantwo-cli.md#历史内容迁移)を参照してください。
 - **執筆ルームと CMS**：公開エディターはリポジトリへ公開しません。下書きはダウンロードして保管し、ファイル管理にはローカル CMS を使います。執筆ルームの UI と構文ガイドは現在中国語で、画像は URL で挿入します。
 - **原文と暗号化**：記事操作を有効にすると frontmatter を含む Markdown 原文が公開されます。暗号化記事・暗号化ブロックを含む記事の原文は公開しません。AES-256-GCM のパスワードはビルド時の暗号化に使用し、クライアントへ配布せず、読者が入力します。
 - **外部サービス**：コメント、音楽 API、Bangumi、Umami、リンク取得は各サービスに依存します。AI 要約と意味ベクトルは任意の生成処理です。
@@ -177,7 +177,7 @@ pnpm docker:up
 - Markdown 拡張 - リンク埋め込み機能 - [サンプル](https://blog.cosine.ren/post/my-claude-code-record-2)
   ![リンク埋め込み](https://r2.cosine.ren/i/2026/01/6804aa167fd4cf7022a9b511d52017ce.webp)
 - Markdown 拡張 - [@antv/infographic](https://github.com/antvis/Infographic) で美しいインフォグラフィックを作成
-  [インフォグラフィックガイド](https://beiyu.cosine.ren/post/infographic-guide)
+  [インフォグラフィックガイド](https://fantwo.cosine.ren/post/infographic-guide)
   ![インフォグラフィック構文](https://r2.cosine.ren/i/2026/01/581893e18557bcb837177cb2d6fb7af7.webp)
 - スタイル付き RSS フィードページ - [サンプル](https://blog.cosine.ren/rss.xml)
   ![RSS フィード](https://r2.cosine.ren/i/2026/01/4476f67d1acea2e0991cc70d1d3cf6a1.webp)
@@ -200,7 +200,7 @@ pnpm docker:up
 
 使用フォント：[Chill Round](https://chinese-font.netlify.app/zh-cn/fonts/hcqyt/ChillRoundFRegular)
 
-astro-beiyu の開発にインスピレーションとリファレンスを提供してくれた以下のプロジェクトに感謝します：
+astro-fantwo の開発にインスピレーションとリファレンスを提供してくれた以下のプロジェクトに感謝します：
 
 - [mx-space](https://github.com/mx-space)
 - [Hexo テーマ Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/)

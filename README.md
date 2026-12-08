@@ -1,325 +1,356 @@
-# astro-beiyu
+# astro-fantwo
 
 **Language:** **中文** | [English](./docs/README.en.md) | [日本語](./docs/README.ja.md)
 
-![astro-beiyu 粉蓝配色博客预览](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
+一个基于 Astro 的静态博客框架：粉蓝配色、萌系风格，面向个人站。
 
-一个萌系 / 二次元 / 粉蓝配色的博客主题，适合 ACG、前端、手账向个人站，性能优异。
+除常规博客能力外，它内置三件别的框架少见的东西：
 
-> **本项目基于 [astro-koharu](https://github.com/cosZone/astro-koharu) 修改而来。**
-> 主题的设计与大部分能力来自上游。本仓库在其之上重命名了项目自有的 CLI 与标识，
-> 并新增了首页横板、[专属小站](#专属小站someone)、[加密文章](./docs/encrypted-posts.md)、
-> Blogify 插件等特性。上游许可证为 **AGPL-3.0**，详见 [LICENSE](./LICENSE)。
->
-> 仍保留上游命名的只有外部依赖：`@coszone/koharu-astro`（npm 包）、
-> `koharu-suite`（可选的碎碎念服务）——它们不在本仓库内，改名会让依赖装不上。
+- **[专属小站](#专属小站someone)** — 给一个人建的页面，不只是一个分类
+- **[加密内容](#加密内容)** — 文章和图片都能加密，静态站也能藏住隐私
+- **[Blogify 插件](#blogify--markdown-转博客插件)** — 右键 Markdown，AI 补 frontmatter
 
-> 命名灵感来源于 “小春日和”（こはるびより）指的是晚秋到初冬这段时期，持续的一段似春天般温暖的晴天。也就是中文中的"小阳春"。
+---
 
-博客整体设计灵感来自 Hexo 的 [Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/) 主题，用更现代的技术栈打造属于你的个人博客。
+## 出处与许可证
 
-本仓库已清理为示例仓库，主题开发者的博客可查看 https://blog.cosine.ren/ 喜欢的话欢迎 star ～
+本项目基于 [astro-koharu](https://github.com/cosZone/astro-koharu) 修改而来。主题的设计与大部分基础能力来自上游；本仓库重命名了项目自有的 CLI 与标识，并新增了上面三块功能。
 
-[快速开始](./GETTING-STARTED.md) · [完整使用指南](./src/content/blog/tools/astro-koharu-guide.md) · [反馈与建议](https://github.com/cosZone/astro-koharu/issues)
+**许可证 AGPL-3.0**，详见 [LICENSE](./LICENSE)。使用、修改和部署前请先读它。
 
-> **许可证：AGPL-3.0。** 使用、修改和部署前请阅读 [LICENSE](./LICENSE)。
+仍保留上游命名的只有外部依赖，它们不在本仓库内，改名会让依赖装不上：
 
-持续迭代中
-
-- 基于 **Astro**，静态输出，加载轻快
-- 萌系 / 二次元 / 粉蓝配色，适合 ACG、前端、手账向个人站
-- 支持多分类、多标签，但不会强迫你用复杂信息架构
-- 尽可能的减少性能开销
-- 使用 pagefind 实现无后端的全站搜索
-- LQIP（低质量图片占位符），图片加载前显示渐变色占位
-
-## 页面与动效
-
-以下动图录自本仓库的示例站点。
-
-<table>
-  <tr>
-    <td width="50%"><img src="./docs/assets/showcase/home.webp" alt="封面樱花飘落，下滑后头部收成浮动胶囊" /><br /><sub>封面樱花飘落，下滑后头部收成浮动胶囊</sub></td>
-    <td width="50%"><img src="./docs/assets/showcase/theme.webp" alt="圆形扩散，切换到夜樱深色主题" /><br /><sub>圆形扩散，切换到夜樱深色主题</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="./docs/assets/showcase/pages.webp" alt="点击导航时花瓣迸发、指示条滑动，归档、分类、友链与周刊之间平滑过渡" /><br /><sub>点击导航时花瓣迸发、指示条滑动，归档、分类、友链与周刊之间平滑过渡</sub></td>
-    <td width="50%"><img src="./docs/assets/showcase/toc.webp" alt="丝线目录跟随阅读进度" /><br /><sub>丝线目录跟随阅读进度</sub></td>
-  </tr>
-</table>
-<table>
-  <tr>
-    <td width="76%"><img src="./docs/assets/showcase/editor.webp" alt="写作室：边写边预览" /><br /><sub>写作室：边写边预览</sub></td>
-    <td width="24%"><img src="./docs/assets/showcase/mobile.webp" alt="移动端抽屉，可拖拽关闭" /><br /><sub>移动端抽屉，可拖拽关闭</sub></td>
-  </tr>
-</table>
-
-## 能用它做什么
-
-| 场景 | 功能与入口 |
+| 保留项 | 是什么 |
 | --- | --- |
-| 写文章 | [写作室](./docs/features/editor.md)：Markdown 源码与博客效果实时预览、可搜索的语法手册、文章属性、浏览器草稿、导入与导出；本地 CMS 复用同一编辑器保存到文件 |
-| 写丰富的正文 | GFM、代码高亮、数学公式、Mermaid、Infographic、链接卡片；Shoka 提醒块、折叠、标签卡、文字特效、隐藏文字、注音、练习题和音视频，可按需开关；见[语法指南](./src/content/blog/tools/astro-koharu-guide.md#markdown-增强) |
-| 标注与分享文章 | [文章落款](./src/content/blog/tools/astro-koharu-guide.md#文章落款)标注创作方式、剧透或过时提醒，支持归档筛选；[文章操作](./src/content/blog/tools/astro-koharu-guide.md#文章操作复制-markdown-与在写作室打开)可复制、下载完整 Markdown 或导入写作室 |
-| 组织内容 | 多级分类、标签、归档、草稿、置顶；[特色系列](./src/content/blog/tools/astro-koharu-guide.md#系列文章系统)有独立页面与首页高亮，自定义页面可直接放在 `src/pages/` |
-| 舒适阅读 | 深浅主题、移动端章节标题与目录、阅读进度和时长；Pagefind 搜索、LQIP 图片占位；`motion` 提供三档动效、樱花效果，并尊重系统减少动态效果设置 |
-| 多语言发布 | 内置中文、英文、日文、韩文 UI 字典；内容翻译、语言切换、hreflang、按语言订阅 RSS；见 [i18n 配置](./src/content/blog/tools/astro-koharu-guide.md#多语言支持i18n) |
-| 和读者互动 | Waline / Giscus / Remark42 / Twikoo 评论、[友链分组](./docs/features/friend-link-groups.md)、公告、Umami 统计；可配置 BGM、Bangumi 收藏与圣诞效果 |
-| 生成内容资产 | [Beiyu CLI](./docs/guides/beiyu-cli.md)管理新建、备份、还原、更新和迁移；可生成 LQIP、语义相似度推荐与 AI 摘要 |
-| 扩展博客 | 整篇或局部 AES-256-GCM 加密；可选[碎碎念](./docs/features/moments.md)接入 koharu-suite 公开频道，提供详情、搜索、分页与 RSS |
-| 为一个人建站 | `/someone` 专属小站：资料、在一起天数、纪念时间线、相册、相关文章；该分类的所有入口自动指向它，见[专属小站](#专属小站someone) |
+| `@coszone/koharu-astro` | npm 包，碎碎念功能用 |
+| `koharu-suite` | 可选的碎碎念后端服务 |
+| `cosZone/astro-koharu` | 上游仓库链接 |
+| `astro-koharu-guide.md` | 上游的使用指南文件 |
 
-![功能概览：写作室边写边预览，文章页带目录与落款，文章操作可复制、下载 Markdown 并切换语言](./docs/assets/readme-feature-overview.zh.webp)
+---
 
-![写丰富的正文：提醒块、标签卡、信息图、Mermaid、折叠、练习题与公式](./docs/assets/readme-feature-markdown.zh.webp)
+## 快速开始
 
-![整理与个性化：写作日历、归档、系列周刊、全站搜索、友链分组、夜樱深色与设置面板](./docs/assets/readme-feature-organize.zh.webp)
-
-![追番与歌单：Bangumi 收藏海报墙与网易云歌单播放器](./docs/assets/readme-feature-media.zh.webp)
-
-## 写作与管理
-
-安装后，在仓库根目录创建第一篇文章：
+需要 **Node.js ≥ 22.20.0** 和 **pnpm 10.28.2**。
 
 ```bash
-pnpm beiyu new post
+git clone https://github.com/BeiYu23/blog-framwork.git
+cd blog-framwork
+pnpm install
+pnpm dev          # http://localhost:4321
 ```
 
-按提示输入标题、分类和标签，文章会写入 `src/content/blog/`。也可以直接新建 Markdown 文件：
+接着改 `config/site.yaml` 里的站点名、作者、域名、头像，用自己的内容替换 `src/content/blog/` 下的两篇示例文章。
+
+**改完 `config/site.yaml` 必须重启 dev** —— YAML 在构建期被缓存，热更新读不到。
+
+### 常用命令
+
+| 命令 | 作用 |
+| --- | --- |
+| `pnpm dev` | 开发服务器 |
+| `pnpm build` | 生产构建到 `dist/` |
+| `pnpm check` | 类型检查 |
+| `pnpm lint` | Biome 检查（`pnpm lint:fix` 自动修） |
+| `pnpm test` | 全部测试 |
+| `pnpm fantwo new post` | 交互式新建文章 |
+
+---
+
+## 写文章
+
+文章放在 `src/content/blog/`，按分类分目录：
+
+```
+src/content/blog/
+├── life/          → 分类「随笔」
+├── note/          → 分类「笔记」
+│   └── front-end/ → 嵌套分类「前端」
+└── someone/       → 分类「某人」（首页单独展示）
+```
+
+目录名是 URL slug，中文分类名在 `config/site.yaml` 的 `categoryMap` 里映射：
+
+```yaml
+categoryMap:
+  随笔: life
+  笔记: note
+  某人: someone
+```
+
+frontmatter：
 
 ```markdown
 ---
 title: 我的第一篇文章
-date: 2026-10-09
-link: hello-beiyu
+link: life/hello          # 必填，等于 分类目录/文件名（不带 .md）
+date: 2026-01-01 09:00:00
+categories:
+  - 随笔                   # 写中文，不是 slug
 tags: [生活]
+description: 一句话摘要
+cover: /img/images/1.webp  # 不写则从随机池取
 ---
 
-今天开始记录一点有意思的事。
+正文。
 ```
 
-运行 `pnpm dev` 后打开 `http://localhost:4321/post/hello-beiyu`。
+**`link` 漏了会被构建拦住**，补上即可。文件名不要用中文或空格。
 
-想在浏览器里写作，在 `config/site.yaml` 中确认 `editor.enabled: true`，重启开发服务器后打开 `http://localhost:4321/editor/`。公开写作室将草稿存在当前浏览器；需要保存到博客文件时，在另一个终端运行：
-
-```bash
-pnpm cms
-```
-
-打开 `http://localhost:4322`，在 CMS 中选择文章，进入同一个写作室编辑并保存。公开写作室与本地 CMS 的使用边界见[写作室指南](./docs/features/editor.md)。
+---
 
 ## 专属小站（`/someone`）
 
-给一个人建的小站：她的资料、在一起天数、纪念时间线、相册，以及和她相关的文章。
-它不是一个分类页，而是一个独立的页面，`/someone`。
+给一个人建的页面：她的资料、在一起天数、纪念时间线、相册，以及和她相关的文章。
 
-全部内容在 `config/site.yaml` 的 `someoneSite:` 段，改内容不用动代码：
+它不是分类页，而是一个独立页面。所有内容在 `config/site.yaml` 的 `someoneSite:` 段：
 
 ```yaml
 someoneSite:
   enabled: true
   name: 她
   avatar: /img/images/16.webp
-  since: 2026-01-01 # 在一起的日子 → 「在一起 第 N 天」实时计数
-  birthday: ''
+  since: 2026-01-01          # → 「在一起 第 N 天」实时计数
   bio:
     - 想对她说的话，一行一条
-  photos: # 相册，点击走全站灯箱（缩放 / 滑动 / 键盘导航）
-    - src: /img/images/1.webp
+  photos:                     # 相册，点击走全站灯箱
+    - src: /img/private/someone-1.imgc.webp
       caption: ''
-  milestones: # 纪念日，自动按时间排序，当天高亮「今天」
+  milestones:                 # 纪念日，自动按时间排序，当天高亮
     - date: 2026-01-01
       title: 在一起
 ```
 
+天数和纪念日倒数是**浏览器端实时算**的，静态站上不会过期。
+
 ### 该分类的入口全部指向小站
 
-被展示的那个分类（`homeShowcase.someoneCategory`，默认「某人」）的所有链接都会指向 `/someone`：
+`homeShowcase.someoneCategory` 指定的那个分类（默认「某人」），所有链接都指向 `/someone`：
 
 - 文章页的分类面包屑
 - 文章卡片的分类标签
 - 分类树与分类列表页
 
-同时**不再生成** `/categories/<该分类>` 列表页 —— 小站已经列了同样的文章，还带她的资料；
-留着那个页面只会多一个只能手敲 URL 访问的重复内容，并进 sitemap 和搜索索引。
+同时**不再生成** `/categories/<该分类>` —— 小站已经列了同样的文章还带她的资料，留着只会多一个只能手敲 URL 访问的重复页，还会进 sitemap 和搜索索引。
 
-这两条规则都挂在 `someoneSite.enabled` 上：把它改成 `false`，分类页和普通分类链接会一起恢复，不用改代码。
-嵌套分类（`<该分类>/notes`）不受影响，它们是另一个分类。
+把 `someoneSite.enabled` 改成 `false`，两条规则同时失效，分类页恢复。
 
-## 本地启动
+---
 
-需要 **Node.js ≥ 22.20.0** 和 **pnpm 10.28.2**（以 [package.json](./package.json) 为准）。
+## 加密内容
 
-```bash
-git clone https://github.com/BeiYu23/blog-framwork.git
-cd blog-framwork
-pnpm install
-pnpm dev
+静态站也能藏住隐私。密码只在构建期和浏览器里出现，从不外传。
+
+### 加密文章
+
+```
+vault/                  ← 明文，git 忽略
+  diary.md
+.env.local              ← 密码，git 忽略
+src/content/blog/...    ← 密文，提交
 ```
 
-访问 `http://localhost:4321`。根目录 workspace 同时安装主站和 CMS 的依赖，共用一份 lockfile；仅安装主站可用 `pnpm --filter astro-beiyu install`，仅安装 CMS 可用 `pnpm cms:install`。
+`vault/diary.md`：
 
-接着修改 [config/site.yaml](./config/site.yaml) 中的站点名称、作者、域名、头像与导航，用自己的内容替换示例文章。配置修改后需重启开发服务器或重新构建；步骤见[快速开始](./GETTING-STARTED.md)。
+```markdown
+---
+title: 某天的事
+keyRef: default
+categories: someone
+---
+
+正文随便写。
+```
+
+`.env.local`：
+
+```bash
+BLOGIFY_KEY_DEFAULT=你的密码
+```
+
+然后 `pnpm encrypt-post vault/diary.md default`。构建时也会自动跑 `encrypt-post --all`。
+
+算法 PBKDF2-HMAC-SHA256 ×100k + AES-256-GCM。详见 [加密文章文档](./docs/encrypted-posts.md)。
+
+### 加密图片
+
+`tools/imgcrypt/` 把一张隐私图藏在一张封面图后面。**加密后的文件仍是合法图片**——浏览器、缩略图、CDN 都照常工作，看到的是封面：
+
+```
+┌────────────────────┬──────────┬──────────┐
+│ 封面图（可正常显示）  │  密文     │ trailer  │
+└────────────────────┴──────────┴──────────┘
+                       ↑ magic number 紧跟封面
+```
+
+```bash
+# 藏一张图
+node tools/imgcrypt/bin/imgcrypt.mjs hide \
+  --secret private.png --cover public.webp --out photo.imgc.webp
+
+# 解出来
+node tools/imgcrypt/bin/imgcrypt.mjs reveal --in photo.imgc.webp --out private.png
+```
+
+在文章里用：
+
+```markdown
+:::private-image{src="/img/private/photo.imgc.webp" alt="海边" caption="2026 夏"}
+:::
+```
+
+页面只输出一个**空的** `<figure>`，封面 `<img>` 和密码框由浏览器挂上——构建产物里没有任何暴露「这里藏了东西」的标记。
+
+相册里则是**一个密码框解锁整组照片**。
+
+> **封面是公开的。** 选一张不敏感的图做封面，**绝不能**用被隐藏的那张——那样等于没加密。
+
+> **加密图不要用图片压缩工具处理。** 密文追加在封面之后，任何缩放或重编码都会丢掉它。
+
+详见 [imgcrypt 文档](./tools/imgcrypt/README.md)。
+
+### 安全边界
+
+密文是公开的，可以被下载后离线破解，不限次数、不锁定、不留痕迹。
+
+**防线是密码强度，不是算法。** AES-256-GCM 无法攻破，攻击者只能猜密码。一个有规律的 10 位密码在字典攻击下可能几分钟就被破。
+
+---
+
+## Blogify — Markdown 转博客插件
+
+`tools/blogify/` 是一个 VS Code 插件：右键一篇 Markdown，AI 补 frontmatter、分类和 tag，**正文原样保留**。
+
+```
+右键 .md → Blogify: 生成博客文章
+```
+
+- 分类选择器扫描内容目录下的文件夹，新建目录即新分类
+- 三种接口：OpenAI 兼容 / Anthropic / 完全自定义
+- 失败一律可见：发请求前预检配置，错误信息带实际请求地址
+
+```bash
+cd tools/blogify && pnpm install && pnpm compile
+code --extensionDevelopmentPath="$PWD"
+```
+
+详见 [Blogify 文档](./tools/blogify/README.md)。
+
+---
+
+## 其他能力
+
+| 场景 | 说明 |
+| --- | --- |
+| 分类与标签自动映射 | `js`→`JavaScript`、`cpp`→`C++` 等 65 条内置词表，构建时自动生成映射表；改 `config/taxonomy.yaml` 可覆盖 |
+| 首页横板 | 新闻轮播 + 精选分类 + 头像卡 + 分类条，全部由 `config/site.yaml` 的 `homeShowcase:` 驱动 |
+| 分类封面三种模式 | `fixed` 指定图 / `post` 跟随文章封面 / `random` 从池子抽（按分类哈希，不抖动） |
+| 侧栏 | 双头像、句签无缝滚动、日历、运行天数、访问量（三个 provider 依次回退） |
+| 开屏图 | 横竖双图，窄屏自动切换；`hero.fullScreen: true` 时铺满视口 |
+| 写作室 | 浏览器内 Markdown 编辑器，实时预览 |
+| 丰富正文 | GFM、代码高亮、数学公式、Mermaid、Shoka 提醒块 / 折叠 / 标签卡 / 注音 / 练习题 |
+| 搜索 | Pagefind 静态搜索，无后端 |
+| 多语言 | 中英日韩 UI 字典，内容翻译、hreflang、按语言 RSS |
+
+完整列表见[上游使用指南](./src/content/blog/tools/astro-koharu-guide.md)。
+
+---
 
 ## 部署
 
-> **本仓库不含任何 CI，也不部署站点。** 它是框架：克隆的人用它搭自己的博客，
-> 由自己的托管平台（EdgeOne / Vercel / GitHub Pages…）触发构建和发布。
+> **本仓库不含任何 CI，也不部署站点。** 克隆的人用它搭自己的博客，由自己的托管平台（EdgeOne / Vercel / GitHub Pages…）触发构建和发布。
 
 ```bash
-pnpm build
-pnpm preview
+pnpm build      # 产出 dist/
+pnpm preview    # 本地预览
 ```
 
-### 部署到不同主机（站点根 / 子路径）
+### 站点根 / 子路径
 
-一个代码库可以同时部署到多种主机，不需要改源码，只靠两个环境变量：
+靠两个环境变量区分，不需要改源码：
 
 | 变量 | 作用 | 不设时 |
 | --- | --- | --- |
-| `SITE_URL` | 覆盖 `config/site.yaml` 的 `site.url`，决定 canonical、sitemap、RSS、robots.txt 里的绝对地址 | 用 `config/site.yaml` 的值 |
-| `PUBLIC_BASE_PATH` | 决定站内链接的前缀（Astro `base`） | 从 `site` 的路径段自动推导 |
-
-因为 `PUBLIC_BASE_PATH` 不设时会从 `SITE_URL`（或 YAML 的 `site.url`）的路径段推导，
-所以 `https://user.github.io/my-blog` 会自动得到 `/my-blog/` 前缀，不会出现
-「HTML 里写 `/my-blog/x`、canonical 却写域名根」那种不一致。
+| `SITE_URL` | 覆盖 `site.url`，决定 canonical / sitemap / RSS 的绝对地址 | 用 `config/site.yaml` 的值 |
+| `PUBLIC_BASE_PATH` | 站内链接前缀（Astro `base`） | 从 `SITE_URL` 的路径段自动推导 |
 
 ```bash
-# GitHub Pages 项目页（子路径 /my-blog/）
-MSYS2_ENV_CONV_EXCL=PUBLIC_BASE_PATH PUBLIC_BASE_PATH=/my-blog/ \
-  SITE_URL=https://user.github.io/my-blog pnpm build
-
-# EdgeOne / Vercel / 自定义域名的独立站点（根路径 /）
+# 独立域名（根路径）
 SITE_URL=https://blog.example.com pnpm build
 
-# 完全默认（读 config/site.yaml 的 site.url 并自动推导 base）
-pnpm build
+# GitHub Pages 项目页（子路径自动推导）
+SITE_URL=https://user.github.io/my-blog pnpm build
 ```
 
-> Windows Git Bash 注意：用 `MSYS2_ENV_CONV_EXCL=PUBLIC_BASE_PATH` 豁免这个变量；
+**根路径部署不要设 `PUBLIC_BASE_PATH`** —— 设了会把所有链接推到 `/xxx/` 下而 404。
+
+> Windows Git Bash 用 `MSYS2_ENV_CONV_EXCL=PUBLIC_BASE_PATH` 豁免这个变量。
 > `MSYS_NO_PATHCONV=1` 会连 pnpm 自身的 shim 一起豁免，导致 pnpm 启动失败。
 
-### GitHub Pages（自行部署时）
-
-把 `dist/` 发布到 GitHub Pages 项目页时，站点跑在 `/<仓库名>/` 子路径下：
-
-- 本仓库不提供流水线。在你自己的仓库里写一个：checkout → pnpm install → `pnpm build` →
-  `actions/upload-pages-artifact`（`path: dist`）→ `actions/deploy-pages`。
-- **仓库设置必须做一次**：Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
-- 所有站内绝对路径必须经 `withBase()` / `import.meta.env.BASE_URL`，否则 Pages 上会 404。
-
-### EdgeOne / 其他静态托管
-
-EdgeOne Pages（Makers）等平台给的是独立域名、站点在根路径，构建配置这样填：
+### EdgeOne
 
 | 项 | 值 |
 | --- | --- |
-| 框架预设 | `Astro` |
+| 框架预设 | Astro |
 | 根目录 | `/` |
 | 输出目录 | `dist` |
 | 安装命令 | `pnpm install --frozen-lockfile` |
 | 构建命令 | `pnpm build` |
-| 环境变量 | `SITE_URL` = 你的站点地址（如 `https://blog.example.com`） |
+| 环境变量 | `SITE_URL` = 你的站点地址（**不要**设 `PUBLIC_BASE_PATH`）|
 
-**不要**在这里设 `PUBLIC_BASE_PATH` —— 根路径部署不需要前缀，设了会把链接全部推到 `/xxx/` 下而 404。
-`NODE_VERSION` 建议显式设成 `22` 或 `24`（`package.json` 要求 `node >= 22.20.0`）。
+用加密内容时，把 `BLOGIFY_KEY_DEFAULT` 也配进环境变量，否则构建会因缺密钥失败。
 
-| 模式 | 部署方式 | 要求 |
-| --- | --- | --- |
-| 静态博客（默认） | 将 `dist/` 部署到 Vercel、Netlify 或静态文件服务器；Docker 使用 nginx | 无需博客后端 |
-| 碎碎念（可选） | Astro Node standalone；Docker 使用 `pnpm docker:up:dynamic` | `moments.enabled: true`、公开 `KOHARU_SUITE_URL` 与可用的 koharu-suite 服务 |
+### GitHub Pages
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-beiyu&repository-name=astro-beiyu)
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/cosZone/astro-koharu)
+在**你自己的仓库**里写一个流水线：checkout → pnpm install → `pnpm build` → `upload-pages-artifact`（`path: dist`）→ `deploy-pages`。仓库设置里把 Pages Source 选成 **GitHub Actions**。
 
-默认 Docker 部署：
+---
 
-```bash
-cp .env.example .env
-pnpm docker:up
+## 配置
+
+| 文件 | 管什么 |
+| --- | --- |
+| `config/site.yaml` | 站点信息、分类、系列、功能开关、首页横板、专属小站、加密图片池 |
+| `config/i18n-content.yaml` | 分类与系列的多语言翻译 |
+| `config/taxonomy.yaml` | 分类 / 标签展示名的手工覆盖（可选） |
+| `.env.local` | 加密密码（git 忽略） |
+
+---
+
+## 约定与陷阱
+
+- **换行必须是 LF**。`.gitattributes` 已声明 `* text=auto eol=lf`，不要删；新克隆若报大量格式错，先 `git add --renormalize .`
+- **`src/lib` 不允许 import `@constants/site-config`**，依赖方向是 pages → components → hooks → lib → constants
+- **root 页面新增 `.astro` 必须同步加 `src/pages/[lang]/` 镜像**，否则构建失败
+- Astro 模板里不要在 JSX 属性列表中间写 `//` 注释，会被当成属性名
+- 非中文 locale 关闭后，`src/content/blog/{en,ja,ko}/` 不再生成路由
+
+---
+
+## 目录
+
+```
+config/            站点配置
+src/content/blog/  文章
+src/pages/         路由（[lang]/ 为多语言镜像）
+src/components/    Astro / React 组件
+src/lib/           纯函数与数据层
+src/styles/        样式
+public/            静态资源
+scripts/           Fantwo CLI 与生成脚本
+tools/imgcrypt/    图片加密
+tools/blogify/     VS Code 插件
+docs/              文档
 ```
 
-静态与动态部署、端口、环境变量和重建方式见[部署指南](./docs/overview/11-deployment-adapters.md)。写作室可以静态托管；Vercel 自动提供链接预览抓取函数，其他静态平台需配置独立[链接预览服务](./docs/features/editor-link-service.md)才能抓取新链接卡片。
+---
 
-## 配置与文档
+## 鸣谢
 
-| 想调整什么 | 去哪里看 |
-| --- | --- |
-| 站点信息、导航、评论、音乐、动效与可选功能 | [站点配置](./config/site.yaml)与[完整使用指南](./src/content/blog/tools/astro-koharu-guide.md) |
-| 分类、系列和落款的多语言文案 | [内容翻译配置](./config/i18n-content.yaml)；翻译文章放在 `src/content/blog/<locale>/` |
-| 写作室、文章属性、CMS 原文保存 | [写作室指南](./docs/features/editor.md) |
-| 备份、还原、更新、历史链接迁移与内容生成 | [Beiyu CLI 指南](./docs/guides/beiyu-cli.md) |
-| 碎碎念频道与动态部署 | [碎碎念指南](./docs/features/moments.md)与[部署指南](./docs/overview/11-deployment-adapters.md) |
-| 参与主题开发 | [贡献指南](./CONTRIBUTING.md) |
+主题设计与基础能力来自 [astro-koharu](https://github.com/cosZone/astro-koharu)，整体设计灵感来自 Hexo 的 [Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/) 主题。
 
-## 使用前了解
-
-- **升级旧版本**：旧文章的 `slug` 需要迁移为 `link`。更新进程退出后、启动或构建前，运行 `pnpm beiyu migrate --dry-run` 和 `pnpm beiyu migrate`；详见 [CLI 迁移说明](./docs/guides/beiyu-cli.md#历史内容迁移)。
-- **写作室与 CMS**：公开写作室不会发布到仓库，浏览器草稿应下载备份；本地 CMS 用于本机文件管理。写作室当前界面与语法说明为中文，图片通过 URL 插入。
-- **原文与加密**：启用文章操作时，公开 Markdown 包含 frontmatter；整篇加密或含加密块的文章不提供原文。AES-256-GCM 密码只在构建时用于加密，不传给客户端；读者需自行输入密码。
-- **外部服务**：评论、音乐 API、Bangumi、Umami 和链接抓取依赖各自服务；AI 摘要、语义向量是可选生成步骤。
-- **性能**：下方截图是历史示例，效果会受内容、配置与部署影响。请对自己的站点重新测量。
-
-## 界面预览
-
-以下保留原有演示图，部分截图早于当前版本。
-
-![博客交互演示](https://r2.cosine.ren/i/2025/12/417b098dffce2ced9c0ff6009e5213df.gif)
-
-[性能优异](https://pagespeed.web.dev/analysis/https-blog-cosine-ren/w6qzrwbp9b?hl=zh-cn&form_factor=desktop)：目标是 PC 的全绿，但是随着功能迭代不可避免的需要反复检查！
-
-![历史性能报告（2025 年 12 月）](https://r2.cosine.ren/i/2025/12/e93f40c340a626c4ab72212a84cf6d5d.webp)
-
-欢迎在 [issue 区域](https://github.com/cosZone/astro-koharu/issues)提 issue，不过这毕竟是个人项目，喜欢的也欢迎 fork 出去改。
-
-![博客页面预览一](https://r2.cosine.ren/i/2026/01/f1c239b4adf7771f10b954c389d87a74.webp)
-![博客页面预览二](https://r2.cosine.ren/i/2026/01/c962f82503abf68eb1f21b835873f241.webp)
-
-## 特色功能演示图片
-
-- 图片加载前显示渐变色占位，提升视觉体验 - [介绍文章](https://blog.cosine.ren/post/astro-lqip-implementation)
-  ![LQIP](https://r2.cosine.ren/i/2025/12/40e44c8ac166183d5f823d7aa81fa792.webp)
-- 使用 view-transition 实现的流畅的深色模式切换主题过渡动画。
-  ![主题过渡动画](https://r2.cosine.ren/i/2025/12/418c7602ce115660bed9db66739370d5.gif)
-- Markdown 增强 - 链接嵌入功能 - [示例](https://blog.cosine.ren/post/my-claude-code-record-2)
-  ![链接嵌入功能](https://r2.cosine.ren/i/2026/01/6804aa167fd4cf7022a9b511d52017ce.webp)
-- Markdown 增强 - 使用 [@antv/infographic](https://github.com/antvis/Infographic) 创建各种精美的信息图表。
-  [Infographic 信息图指南](https://beiyu.cosine.ren/post/infographic-guide)
-  ![信息图语法](https://r2.cosine.ren/i/2026/01/581893e18557bcb837177cb2d6fb7af7.webp)
-- 有样式的 RSS 订阅源链接 - [示例](https://blog.cosine.ren/rss.xml)
-  ![RSS 订阅源链接](https://r2.cosine.ren/i/2026/01/4476f67d1acea2e0991cc70d1d3cf6a1.webp)
-- 公告系统
-- Shoka 兼容 Markdown 语法 - 提醒块、折叠块、标签卡、文字特效、隐藏文字、注音标注、练习题等
-- 音视频播放器 - 支持音乐歌单和视频播放，通过 [Meting](https://github.com/metowolf/meting) API 解析，推荐自部署
-
-## 使用本主题的博客
-
-> 学习[纸鹿的博客](https://github.com/L33Z22L11/blog-v3)，我也弄一个放谁在用我的主题的区域。\
-> 欢迎加入 Q 群 598022684 进行讨论，或者在我的[前端频道](https://t.me/cosine_front_end)的评论区群聊讨论。
-
-| 博客名称                                  | 作者       | 仓库                                                            | 特色功能 or 备注             |
-| ----------------------------------------- | ---------- | --------------------------------------------------------------- | ---------------------------- |
-| **[余弦の博客](http://blog.cosine.ren/)** | **cosine** | [cosZone/astro-koharu](https://github.com/cosZone/astro-koharu) | 本主题                       |
-| [雪花的博客](https://xhblog.top/)         | XueHua-s   | [XueHua-s/astro-snow](https://github.com/XueHua-s/astro-snow)   | 精简了很多功能，增加了起始页 |
-| [Ksable's 小屋](https://blog.ksable.top/) | Ksable    | [God-2077/astro-blog](https://github.com/God-2077/astro-blog) | 修改 / 新增了部分功能 |
-
-## 🙏 鸣谢
-
-使用字体[寒蝉全圆体](https://chinese-font.netlify.app/zh-cn/fonts/hcqyt/ChillRoundFRegular)
-
-感谢以下项目对 astro-beiyu 的开发提供的灵感及参考：
-
-- [mx-space](https://github.com/mx-space)
-- [Hexo 主题 Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/)
-- [waterwater.moe](https://github.com/lawvs/lawvs.github.io)
-- [yfi.moe](https://github.com/yy4382/yfi.moe)
-- [4ark.me](https://github.com/gd4Ark/gd4Ark.github.io)
-- [纸鹿摸鱼处](https://blog.zhilu.site/)
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=cosZone/astro-koharu&type=date&legend=top-left)](https://www.star-history.com/#cosZone/astro-koharu&type=date&legend=top-left)
+---
 
 ## License
 
-[GNU Affero General Public License version 3 (AGPL-3.0)](./LICENSE)
+**AGPL-3.0** — 见 [LICENSE](./LICENSE)。

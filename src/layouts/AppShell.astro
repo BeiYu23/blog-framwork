@@ -61,6 +61,11 @@ const { post, siderType, isPostPage, articleTools = true } = Astro.props;
   import { setupPetalBurst } from '@lib/sakura/petal-burst';
   import { setupScrollReveal } from '@lib/scroll-reveal';
   import { setupScrollbarActivity } from '@lib/scrollbar-activity';
+
+  // Private images live wherever a `:::private-image` block appears, so the mount runs from the shell
+  // rather than from the article page: a page that never renders one pays nothing beyond the
+  // selector check, and the decoder itself is only fetched when someone actually asks to unlock.
+  import '@scripts/private-image';
   import { setupTouchPrefetch } from '@lib/touch-prefetch';
   import { openModal, type ImageLightboxData } from '@store/modal';
 

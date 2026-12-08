@@ -449,7 +449,7 @@ export function UpdateApp({
               {updateInfo.isDowngrade && !stateOptions.dryRun && (
                 <Box marginTop={1}>
                   <Text color="yellow">提示: 执行降级前请务必先备份您的博客内容</Text>
-                  <Text dimColor>{'  '}pnpm beiyu backup # 执行备份</Text>
+                  <Text dimColor>{'  '}pnpm fantwo backup # 执行备份</Text>
                 </Box>
               )}
               {showReturnHint && (
@@ -554,7 +554,7 @@ export function UpdateApp({
                 ⚠ 您的提交历史已与上游同步
               </Text>
               <Text color="yellow">{'  '}如需恢复，请执行:</Text>
-              <Text color="cyan">{'  '}pnpm beiyu restore --latest</Text>
+              <Text color="cyan">{'  '}pnpm fantwo restore --latest</Text>
             </Box>
           )}
           {/* 升级时显示 Release 链接 */}
@@ -580,7 +580,7 @@ export function UpdateApp({
               {backupFile ? (
                 <>
                   <Text>{'  '}执行以下命令恢复备份:</Text>
-                  <Text color="cyan">{'  '}pnpm beiyu restore --latest</Text>
+                  <Text color="cyan">{'  '}pnpm fantwo restore --latest</Text>
                 </>
               ) : (
                 <Text color="red">{'  '}您未执行备份，请手动恢复 src/content/blog 和 config/site.yaml</Text>
@@ -590,7 +590,7 @@ export function UpdateApp({
           <Box marginTop={1} flexDirection="column">
             <Text dimColor>后续步骤:</Text>
             {(updateInfo?.isDowngrade || stateOptions.rebase) && backupFile && (
-              <Text dimColor>{'  '}pnpm beiyu restore --latest # 恢复备份</Text>
+              <Text dimColor>{'  '}pnpm fantwo restore --latest # 恢复备份</Text>
             )}
             <Text dimColor>{'  '}pnpm dev # 启动开发服务器测试</Text>
           </Box>

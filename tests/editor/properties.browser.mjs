@@ -10,8 +10,8 @@ const errors = [];
 
 async function cachedSource(page) {
   return page.evaluate(() => {
-    const id = localStorage.getItem('beiyu-editor:active:v1');
-    return JSON.parse(localStorage.getItem(`beiyu-editor:draft:${id}`) ?? 'null')?.source ?? '';
+    const id = localStorage.getItem('fantwo-editor:active:v1');
+    return JSON.parse(localStorage.getItem(`fantwo-editor:draft:${id}`) ?? 'null')?.source ?? '';
   });
 }
 

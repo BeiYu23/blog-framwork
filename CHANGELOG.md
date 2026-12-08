@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file. See [conven
 ## [2.3.2](https://github.com/cosZone/astro-koharu/compare/v2.2.0..v2.3.2) - 2026-01-19
 
 - Fixes #53：修复分类、标签、文章 URL 中特殊字符的编码问题
-- 增强 Beiyu CLI：新增 `new` 命令创建文章/友链；`update` 支持指定版本更新/回退与 Release 信息展示
+- 增强 Fantwo CLI：新增 `new` 命令创建文章/友链；`update` 支持指定版本更新/回退与 Release 信息展示
   ![](https://r2.cosine.ren/i/2026/01/68ddb04e6e59cded79cf423a120ceeef.gif)
   ![](https://r2.cosine.ren/i/2026/01/c950141278a157c5166b24535936cd53.gif)
 
@@ -47,7 +47,7 @@ All notable changes to this project will be documented in this file. See [conven
 
 ### Features
 
-- **Beiyu CLI**: add interactive TUI tool for blog management with backup, restore, update, generate, clean, and list commands - ([7909b64](https://github.com/cosZone/astro-koharu/commit/7909b64)) - yusixian
+- **Fantwo CLI**: add interactive TUI tool for blog management with backup, restore, update, generate, clean, and list commands - ([7909b64](https://github.com/cosZone/astro-koharu/commit/7909b64)) - yusixian
 - **YAML Config**: migrate configuration from `_config.yml` to `config/site.yaml` with full type safety - ([467b8a3](https://github.com/cosZone/astro-koharu/commit/467b8a3)) - yusixian
 
 ### Refactor
@@ -216,7 +216,7 @@ All notable changes to this project will be documented in this file. See [conven
 ### Documentation
 
 - update README - ([87e26e5](https://github.com/cosZone/astro-koharu/commit/87e26e5e22a244275b90c7a031a8a6375cc13f9d)) - yusixian
-- add comprehensive overview, architecture, content system, routing, component patterns, UI components, state management, theme system, animation system, styling, and markdown documentation for astro-beiyu project - ([911f40b](https://github.com/cosZone/astro-koharu/commit/911f40b7caa3f1ea837e90e815e228b5c4fadb45)) - yusixian
+- add comprehensive overview, architecture, content system, routing, component patterns, UI components, state management, theme system, animation system, styling, and markdown documentation for astro-fantwo project - ([911f40b](https://github.com/cosZone/astro-koharu/commit/911f40b7caa3f1ea837e90e815e228b5c4fadb45)) - yusixian
 - update CLAUDE.md instructions, add overview and architecture documentation, and enhance content system details - ([2805e2f](https://github.com/cosZone/astro-koharu/commit/2805e2f3a774fda436fa96de10bd9fd6a7133e6b)) - yusixian
 - typo - ([11a9e17](https://github.com/cosZone/astro-koharu/commit/11a9e17cca6fbab1bd88a0d6f92746b532508ad7)) - yusixian
 - remove proposal documents - ([28558f2](https://github.com/cosZone/astro-koharu/commit/28558f2595446df10d85d60540f32f513b272400)) - yusixian

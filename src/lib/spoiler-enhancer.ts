@@ -232,7 +232,7 @@ let observingMotion = false;
 
 function replaceSpoiler(spoiler: HTMLElement, isStatic: boolean) {
   const active = document.activeElement;
-  spoiler.dispatchEvent(new Event('beiyu:before-spoiler-replace', { bubbles: true }));
+  spoiler.dispatchEvent(new Event('fantwo:before-spoiler-replace', { bubbles: true }));
   const replacement = document.createElement(isStatic ? 'span' : 'spoiler-span');
   const focusedTarget =
     active === spoiler ? replacement : active instanceof HTMLElement && spoiler.contains(active) ? active : null;
@@ -322,7 +322,7 @@ export function enhanceSpoilers(root: ParentNode = document) {
   const replacements = syncSpoilerMotion(root);
   enhanceSpoilersInBrowser(root);
   for (const { replacement, focusedTarget } of replacements) {
-    replacement.dispatchEvent(new Event('beiyu:spoiler-replaced', { bubbles: true }));
+    replacement.dispatchEvent(new Event('fantwo:spoiler-replaced', { bubbles: true }));
     if (focusedTarget) restoreSpoilerFocus(replacement, focusedTarget);
   }
 }

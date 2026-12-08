@@ -1,0 +1,25 @@
+{
+  "name": "@fantwo/imgcrypt",
+  "version": "0.1.0",
+  "description": "把隐私图片加密成一个可正常显示的封面图：封面之后追加密文，带 magic number 识别。",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "imgcrypt": "./bin/imgcrypt.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./codec": "./src/codec.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

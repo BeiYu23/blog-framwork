@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import { BACKUP_ITEMS, BACKUP_SCHEMA_VERSION, type BeiyuWorkspace, createWorkspace, MANIFEST_NAME } from '../constants';
+import { BACKUP_ITEMS, BACKUP_SCHEMA_VERSION, createWorkspace, type FantwoWorkspace, MANIFEST_NAME } from '../constants';
 import { getBackupList, getRestorableBackupList } from './backup';
 import { validateBackupSource } from './backup-operations';
 import { getRestorePreview, restoreBackup } from './restore-operations';
@@ -12,17 +12,17 @@ import { tarCreate, tarExtract } from './tar';
 import { validateBackupArchive, withValidatedBackupArchiveSnapshot } from './validation';
 
 /** Every test runs against a throwaway workspace so the project's real backups are never touched. */
-function createTestWorkspace(prefix: string): BeiyuWorkspace {
+function createTestWorkspace(prefix: string): FantwoWorkspace {
   const workspace = createWorkspace(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
   fs.mkdirSync(workspace.backupDir, { recursive: true });
   return workspace;
 }
 
-function removeWorkspace(workspace: BeiyuWorkspace): void {
+function removeWorkspace(workspace: FantwoWorkspace): void {
   fs.rmSync(workspace.root, { recursive: true, force: true });
 }
 
-function createArchive(workspace: BeiyuWorkspace, stage: string): string {
+function createArchive(workspace: FantwoWorkspace, stage: string): string {
   const archive = path.join(workspace.backupDir, `backup-safety-${process.pid}-${Date.now()}-${Math.random()}.tar.gz`);
   tarCreate(archive, stage);
   return archive;
@@ -73,8 +73,8 @@ function writePost(root: string, relativePath: string, link: string): void {
 }
 
 test('backup archives are private and historical v1 manifests remain valid', () => {
-  const workspace = createTestWorkspace('beiyu-backup-v1-');
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-v1-stage-'));
+  const workspace = createTestWorkspace('fantwo-backup-v1-');
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-v1-stage-'));
   try {
     writeBasicManifest(stage, [], null);
     const archive = createArchive(workspace, stage);
@@ -88,10 +88,10 @@ test('backup archives are private and historical v1 manifests remain valid', () 
 });
 
 test('validation and extraction use one private immutable archive snapshot', () => {
-  const workspace = createTestWorkspace('beiyu-backup-snapshot-');
-  const originalStage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-snapshot-original-'));
-  const replacementStage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-snapshot-replacement-'));
-  const extractDir = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-snapshot-extract-'));
+  const workspace = createTestWorkspace('fantwo-backup-snapshot-');
+  const originalStage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-snapshot-original-'));
+  const replacementStage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-snapshot-replacement-'));
+  const extractDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-snapshot-extract-'));
   let snapshotPath = '';
 
   try {
@@ -128,7 +128,7 @@ test('validation and extraction use one private immutable archive snapshot', () 
 });
 
 test('every historical basic manifest layout resolves to current restore targets', () => {
-  const workspace = createTestWorkspace('beiyu-backup-layout-');
+  const workspace = createTestWorkspace('fantwo-backup-layout-');
   const layouts = [
     ['content/blog', 'config/site.yaml', 'pages/about.md', 'img/avatar.webp', 'env'],
     ['content/blog', 'config/site.yaml', 'pages/about.md', 'img', 'env'],
@@ -140,7 +140,7 @@ test('every historical basic manifest layout resolves to current restore targets
 
   try {
     for (const destinations of layouts) {
-      const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-layout-stage-'));
+      const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-layout-stage-'));
       stages.push(stage);
       writeLegacyManifest(stage, destinations);
       const archive = createArchive(workspace, stage);
@@ -159,8 +159,8 @@ test('every historical basic manifest layout resolves to current restore targets
 });
 
 test('historical file-level backup items restore to their original project paths', () => {
-  const workspace = createTestWorkspace('beiyu-legacy-restore-target-');
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-legacy-restore-stage-'));
+  const workspace = createTestWorkspace('fantwo-legacy-restore-target-');
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-legacy-restore-stage-'));
 
   try {
     fs.mkdirSync(path.join(stage, 'config'), { recursive: true });
@@ -194,8 +194,8 @@ test('historical file-level backup items restore to their original project paths
 });
 
 test('historical full image snapshots supersede the overlapping avatar item', () => {
-  const workspace = createTestWorkspace('beiyu-legacy-full-target-');
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-legacy-full-stage-'));
+  const workspace = createTestWorkspace('fantwo-legacy-full-target-');
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-legacy-full-stage-'));
 
   try {
     const destinations = [
@@ -233,8 +233,8 @@ test('historical full image snapshots supersede the overlapping avatar item', ()
 });
 
 test('backup source validation rejects contract mismatches and nested symlinks', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-source-contract-'));
-  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-source-external-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-source-contract-'));
+  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-source-external-'));
   const directoryItem = BACKUP_ITEMS.find((item) => item.dest === 'content/blog');
   const fileItem = BACKUP_ITEMS.find((item) => item.dest === 'env');
 
@@ -261,9 +261,9 @@ test('backup source validation rejects contract mismatches and nested symlinks',
 });
 
 test('restore rejects missing or inconsistent manifests before preview', () => {
-  const workspace = createTestWorkspace('beiyu-backup-manifest-');
-  const missingStage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-missing-manifest-'));
-  const inconsistentStage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-backup-inconsistent-manifest-'));
+  const workspace = createTestWorkspace('fantwo-backup-manifest-');
+  const missingStage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-missing-manifest-'));
+  const inconsistentStage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-backup-inconsistent-manifest-'));
   try {
     fs.writeFileSync(path.join(missingStage, 'unexpected.txt'), 'unexpected');
     const missingArchive = createArchive(workspace, missingStage);
@@ -290,9 +290,9 @@ test('restore rejects missing or inconsistent manifests before preview', () => {
 });
 
 test('restore rejects archive items whose type disagrees with the backup contract', () => {
-  const workspace = createTestWorkspace('beiyu-restore-type-target-');
-  const directoryAsFileStage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-dir-as-file-'));
-  const fileAsDirectoryStage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-file-as-dir-'));
+  const workspace = createTestWorkspace('fantwo-restore-type-target-');
+  const directoryAsFileStage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-dir-as-file-'));
+  const fileAsDirectoryStage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-file-as-dir-'));
 
   try {
     writePost(path.join(workspace.root, 'src/content/blog'), 'old.md', 'old');
@@ -320,9 +320,9 @@ test('restore rejects archive items whose type disagrees with the backup contrac
 });
 
 test('restore rejects symlink archive entries before extraction', () => {
-  const workspace = createTestWorkspace('beiyu-restore-archive-symlink-target-');
-  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-archive-symlink-external-'));
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-archive-symlink-stage-'));
+  const workspace = createTestWorkspace('fantwo-restore-archive-symlink-target-');
+  const external = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-archive-symlink-external-'));
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-archive-symlink-stage-'));
 
   try {
     fs.mkdirSync(path.join(stage, 'content'), { recursive: true });
@@ -341,8 +341,8 @@ test('restore rejects symlink archive entries before extraction', () => {
 });
 
 test('content migration errors leave every existing restore target unchanged', () => {
-  const workspace = createTestWorkspace('beiyu-restore-migration-error-');
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-migration-stage-'));
+  const workspace = createTestWorkspace('fantwo-restore-migration-error-');
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-migration-stage-'));
   try {
     writePost(path.join(workspace.root, 'src/content/blog'), 'old.md', 'old');
     writePost(path.join(stage, 'content/blog'), 'first.md', 'duplicate');
@@ -354,7 +354,7 @@ test('content migration errors leave every existing restore target unchanged', (
     assert.equal(fs.existsSync(path.join(workspace.root, 'src/content/blog/old.md')), true);
     assert.equal(fs.existsSync(path.join(workspace.root, 'src/content/blog/first.md')), false);
     assert.equal(
-      fs.readdirSync(workspace.root).some((entry) => entry.startsWith('.beiyu-restore-')),
+      fs.readdirSync(workspace.root).some((entry) => entry.startsWith('.fantwo-restore-')),
       false,
     );
   } finally {
@@ -364,8 +364,8 @@ test('content migration errors leave every existing restore target unchanged', (
 });
 
 test('a commit failure rolls back targets already switched to restored candidates', () => {
-  const workspace = createTestWorkspace('beiyu-restore-rollback-');
-  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'beiyu-restore-rollback-stage-'));
+  const workspace = createTestWorkspace('fantwo-restore-rollback-');
+  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'fantwo-restore-rollback-stage-'));
   const originalRenameSync = fs.renameSync;
   let injected = false;
 
@@ -398,7 +398,7 @@ test('a commit failure rolls back targets already switched to restored candidate
     assert.equal(fs.readFileSync(path.join(workspace.root, 'public/img/old.txt'), 'utf8'), 'old');
     assert.equal(fs.existsSync(path.join(workspace.root, 'public/img/new.txt')), false);
     assert.equal(
-      fs.readdirSync(workspace.root).some((entry) => entry.startsWith('.beiyu-restore-')),
+      fs.readdirSync(workspace.root).some((entry) => entry.startsWith('.fantwo-restore-')),
       false,
     );
   } finally {

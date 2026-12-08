@@ -1,0 +1,132 @@
+/*
+  :::private-image — an image whose real content is behind a password.
+
+  What a reader without the password sees is the cover: a real image, laid out like any other figure.
+  Nothing about the layout announces that a picture is hidden — the lock only appears as a small bar
+  under the stage, so a post that merely contains one is not obviously "the one with the secrets".
+*/
+
+.private-image {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.private-image-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  /*
+    The cover is a normal image, but a 4000px photo would otherwise stretch the whole article column.
+    Capping the stage keeps a figure readable without touching the image's own responsiveness.
+  */
+  max-width: min(100%, 42rem);
+}
+
+.private-image-cover,
+.private-image-revealed {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+  The cover is dimmed a little so the lock reads as "something is behind this", without turning it
+  into a black box: the point is that a cover is still a picture.
+*/
+.private-image-cover {
+  filter: saturate(0.85) brightness(0.92);
+  transition: filter 300ms var(--ease-out-quart);
+}
+
+.private-image.is-unlocked .private-image-revealed {
+  animation: private-image-reveal 320ms var(--ease-out-quart);
+}
+
+@keyframes private-image-reveal {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+.private-image-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.private-image-input {
+  min-width: 0;
+  padding: 0.4375rem 0.75rem;
+  border: 1px solid hsl(var(--primary) / 0.25);
+  border-radius: 0.625rem;
+  background: color-mix(in oklab, var(--gradient-bg-start) 70%, transparent);
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+}
+
+.private-image-input:focus-visible {
+  outline: 2px solid hsl(var(--primary) / 0.6);
+  outline-offset: 1px;
+}
+
+.private-image-btn {
+  padding: 0.4375rem 0.875rem;
+  border: none;
+  border-radius: 0.625rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 200ms var(--ease-out-quart);
+}
+
+.private-image-btn:is(:hover, :focus-visible) {
+  opacity: 0.88;
+}
+
+.private-image-btn:focus-visible {
+  outline: 2px solid hsl(var(--primary) / 0.6);
+  outline-offset: 2px;
+}
+
+.private-image-hint {
+  flex-basis: 100%;
+  min-height: 1.125rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.private-image-hint[data-tone="error"] {
+  color: hsl(var(--destructive));
+}
+
+.private-image-caption {
+  /*
+    A figcaption is a flex item here, and `align-items: center` on the column gives it the width of its
+    content — which for a caption is one glyph per line. An explicit full width fixes that; `max-width`
+    keeps a long caption from running the measure out.
+  */
+  width: 100%;
+  max-width: 42rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .private-image-cover,
+  .private-image.is-unlocked .private-image-revealed {
+    transition: none;
+    animation: none;
+  }
+}

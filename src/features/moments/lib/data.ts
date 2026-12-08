@@ -15,7 +15,7 @@ export async function getMomentsChannels(): Promise<MomentsChannels> {
   if (!momentsConfig.enabled) return { all: [], visible: [] };
 
   const result = await requestKoharu('channels.list', async () => {
-    const collection = await getLiveCollection('beiyuChannels');
+    const collection = await getLiveCollection('fantwoChannels');
     if (collection.error) throw collection.error;
     return collection;
   });

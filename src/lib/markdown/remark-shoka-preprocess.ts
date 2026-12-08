@@ -22,7 +22,9 @@ import remarkMath from 'remark-math';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import type { VFile } from 'vfile';
+import { remarkEncryptedDirective } from './remark-encrypted-directive';
 import { remarkLiteralDirectives } from './remark-literal-directives';
+import { remarkPrivateImageDirective } from './remark-private-image-directive';
 import { preprocessShokaSyntax } from './shoka-preprocessor';
 
 interface RemarkShokaPreprocessOptions {
@@ -31,6 +33,7 @@ interface RemarkShokaPreprocessOptions {
   enableSuperSub?: boolean;
   enableMath?: boolean;
   enableEncryptedBlock?: boolean;
+  enablePrivateImage?: boolean;
 }
 
 export function remarkShokaPreprocess(options?: RemarkShokaPreprocessOptions) {
@@ -42,6 +45,16 @@ export function remarkShokaPreprocess(options?: RemarkShokaPreprocessOptions) {
   if (options?.enableEncryptedBlock) {
     // remarkDirective must be in re-parse pipeline so :::encrypted survives re-parsing
     pipeline.use(remarkDirective).use(remarkLiteralDirectives);
+    // …and the directive → element conversion has to run here as well. `runSync` below executes only
+    // the transformers attached to this pipeline, so a directive that parses but is never converted
+    // still reaches the renderer as literal text.
+    pipeline.use(remarkEncryptedDirective);
+  } else if (options?.enablePrivateImage) {
+    pipeline.use(remarkDirective).use(remarkLiteralDirectives);
+  }
+
+  if (options?.enablePrivateImage) {
+    pipeline.use(remarkPrivateImageDirective);
   }
 
   return (tree: Root, file: VFile) => {
